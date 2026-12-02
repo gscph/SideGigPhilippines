@@ -52,8 +52,8 @@ Aircon not cold? Leaking gripo? Tiles, roof, wiring, termites, or groceries to p
 <b>For households</b>
 • See the price first. Every Kuya and Ate shows their average price per service.
 • Post what you need, with photos, the day and your budget. Workers nearby send their price, and you pick one.
-• Close to home. Results start with your town and barangay.
-• See what we checked: ID, NBI or police clearance, a verified number, reviews and work photos.
+• Close to home. Results start with your town.
+• See what we checked (ID, NBI or police clearance, a verified number), plus reviews and work photos.
 • Chat in the app. Phone numbers stay hidden until you pick an offer.
 • Pay after the work is done, at the price you both agreed.
 

@@ -6,7 +6,7 @@ Rules this copy follows (from `docs/play-store.md` and the Terms):
 - Service words only: never *job, hire, employment, employer, recruit* or *minimum wage*.
 - Never vouch for a worker. We say what we check ("ID check", "badges"), not that someone is safe or trusted.
 - Name the three towns: **Angono, Antipolo, Taytay**.
-- No commission. Households pay the worker after the work, at the price both agree on.
+- Households pay the worker after the work, at the price both agree on.
 
 ---
 
@@ -17,13 +17,13 @@ Rules this copy follows (from `docs/play-store.md` and the Terms):
 The short line under the Page name.
 
 ```
-Find a Manong, Kuya o Ate near you in Angono, Antipolo & Taytay. Kita ang presyo. Walang komisyon.
+Find a Manong, Kuya o Ate near you in Angono, Antipolo & Taytay. Kita ang presyo.
 ```
 (98 characters)
 
 English version, if you'd rather:
 ```
-Skilled workers near you in Angono, Antipolo & Taytay. See prices, chat, pay after. No commission.
+Skilled workers near you in Angono, Antipolo & Taytay. See prices, chat, pay after.
 ```
 (98 characters)
 
@@ -32,7 +32,7 @@ Skilled workers near you in Angono, Antipolo & Taytay. See prices, chat, pay aft
 The longer About text ("Page description").
 
 ```
-Tarbaho connects homes in Angono, Antipolo and Taytay with skilled workers nearby: aircon, construction, errands, drivers, car mechanic and pest control. See their prices, chat in the app, pay after the work. Free, walang komisyon.
+Tarbaho connects homes in Angono, Antipolo and Taytay with skilled workers nearby: aircon, construction, errands, drivers, car mechanic and pest control. See their prices, chat in the app, pay after the work. Free.
 ```
 (231 characters)
 
@@ -53,14 +53,14 @@ Tarbaho: Local Skilled Workers
 
 ### Short description (limit 80)
 ```
-Aircon, construction, errands & more in Rizal. See prices first. No commission.
+Aircon, construction, errands & more in Rizal. See prices first.
 ```
 (79 characters)
 
 ### Full description (limit 4,000)
 
 ```
-Need your aircon cleaned, a leak fixed or someone to pay your bills? Tarbaho shows you the skilled workers near you in Angono, Antipolo and Taytay, with their prices up front. Chat in the app, agree on a price, and pay the worker after the service. No commission, ever.
+Need your aircon cleaned, a leak fixed or someone to pay your bills? Tarbaho shows you the skilled workers near you in Angono, Antipolo and Taytay, with their prices up front. Chat in the app, agree on a price, and pay the worker after the service.
 
 WHAT YOU CAN FIND
 • Aircon Technician: cleaning, repair, leaks, freon, install, transfer, PMS
@@ -80,7 +80,7 @@ FOR HOUSEHOLDS
 FOR SKILLED WORKERS
 • Make your profile in a few minutes: your trade, your price, the towns you go to.
 • See requests from households near you and send your offer.
-• Keep everything you earn. Tarbaho takes no commission.
+• You set your own price per service.
 • Add badges: a government ID or an NBI or police clearance. Badges help you show up higher in search.
 
 WHAT WE CHECK
@@ -114,7 +114,7 @@ Home services in Rizal
 
 ### Promotional text (limit 170, can change any time without a review)
 ```
-Now open in Angono, Antipolo and Taytay. Find aircon, construction, errands and more near you. See prices up front, pay after the work. No commission.
+Now open in Angono, Antipolo and Taytay. Find aircon, construction, errands and more near you. See prices up front, pay after the work.
 ```
 (150 characters)
 
