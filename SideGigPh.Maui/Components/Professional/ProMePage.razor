@@ -4,12 +4,12 @@
 <MePage Title="@T.Get(Copy.ProPreviewTitle)">
     <MudStack HtmlTag="section" Spacing="4">
         <ProfileLevelChip Level="Progress.Level" />
-        <ProCard Listing="Workspace.Listing" Reviews="Workspace.ReviewSummary" />
+        <ListingPreview Listing="Workspace.Listing" Reviews="Workspace.ReviewSummary" />
         <MudStack Row="true" Spacing="2" Wrap="Wrap.Wrap">
             <MudButton Variant="Variant.Outlined" Color="@(Progress.Photo == ProfileMark.Missing ? Color.Error : Color.Dark)"
                        Size="Size.Small" Class="rounded-pill px-4"
                        StartIcon="@Icons.Material.Rounded.PhotoCamera" Disabled="_busy" OnClick="ChangePhotoAsync">
-                @T.Get(Workspace.ProfilePhotoUrl is null ? Copy.SelfieTake : Copy.SelfieNew)
+                <BusyText Busy="_uploading" Text="@T.Get(Workspace.ProfilePhotoUrl is null ? Copy.SelfieTake : Copy.SelfieNew)" />
             </MudButton>
             <MudButton Variant="Variant.Outlined" Color="Color.Dark" Size="Size.Small" Class="rounded-pill px-4"
                        StartIcon="@Icons.Material.Rounded.Badge" Href="@AuthRoutes.EditName(ProRoutes.Me)">

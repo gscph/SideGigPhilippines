@@ -8,25 +8,13 @@
 /// </summary>
 public static class Copy
 {
-    // --- Brand taglines (Tarbaho) -------------------------------------------
-    /// <summary>The Seeker line under the logo; {0} = a rotating honorific, plural in English (<see cref="Honorifics"/>).</summary>
-    public static readonly LocalizedText SeekerTagline = new("Find {0} nearby", "May {0} para diyan");
-
+    // --- Brand tagline (Tarbaho) --------------------------------------------
     /// <summary>
-    /// The main splash line: the launch splash's line and the first busy-splash line for both sides, held 3 s (brief item 16). True as worded: IDs are read with AI help and
+    /// The launch splash's line (brief item 16). True as worded: IDs are read with AI help and
     /// a person decides, and only some workers have the badge, so it never says every worker is verified (legal L3:
     /// the app never vouches for a worker).
     /// </summary>
     public static readonly LocalizedText TrustTagline = new("AI-assisted ID checks", "May ID check, tulong ng AI");
-
-    /// <summary>The Skilled Worker lines that take turns on the busy splash (<see cref="RoleSplashLines"/>).</summary>
-    public static readonly IReadOnlyList<LocalizedText> ProTaglines =
-    [
-        new("Get customers near you", "May customer malapit sa'yo"),
-        new("Customers come to you", "Ikaw ang hahanapin ng customer"),
-        new("No commission, ever", "Walang commission, sa'yo lahat"),
-        new("Earn more for your family", "Umextra para sa pamilya"),
-    ];
 
     // --- Role fork --------------------------------------------------------
     // Service words, never job/hire/employment words: Tarbaho is a directory of independent workers, not an employer
@@ -168,6 +156,13 @@ public static class Copy
     public static readonly LocalizedText WorkPhotoOpen = new("Open photo {0} of {1}", "Buksan ang photo {0} sa {1}");
     public static readonly LocalizedText WorkPhotoCount = new("{0} of {1}", "{0} sa {1}");
     public static readonly LocalizedText ProProfileNoReviews = new("No reviews yet", "Wala pang review");
+    /// <summary>Read aloud by a screen reader while a profile, a chat or search results load (skeletons, never a loading screen).</summary>
+    public static readonly LocalizedText ProfileLoading = new("Loading the profile", "Nilo-load ang profile");
+    public static readonly LocalizedText ReviewsLoading = new("Loading the reviews", "Nilo-load ang mga review");
+    public static readonly LocalizedText PhotoUploading = new("Uploading the photo", "Ina-upload ang photo");
+    public static readonly LocalizedText PhotosLoading = new("Loading the photos", "Nilo-load ang mga photo");
+    public static readonly LocalizedText ChatLoading = new("Loading the chat", "Nilo-load ang chat");
+    public static readonly LocalizedText ResultsLoading = new("Looking for skilled workers", "Naghahanap ng skilled worker");
     public static readonly LocalizedText ProNotFoundTitle = new("Skilled worker not found", "Di mahanap ang skilled worker");
     public static readonly LocalizedText ProNotFound = new("This listing isn't available anymore.", "Wala na 'tong listing.");
     public static readonly LocalizedText ContactPro = new("Contact", "Contact");

@@ -14,7 +14,6 @@ public partial class ProReviewsPage : ComponentBase
 {
     [Inject] private SeekerWorkspace Workspace { get; set; } = default!;
     [Inject] private AppText T { get; set; } = default!;
-    [Inject] private BusyIndicator Busy { get; set; } = default!;
 
     [Parameter] public string Id { get; set; } = string.Empty;
 
@@ -26,7 +25,7 @@ public partial class ProReviewsPage : ComponentBase
     protected override async Task OnParametersSetAsync()
     {
         _loading = true;
-        await Busy.RunAsync(async () => _reviews = await Workspace.GetReviewsAsync(Id));
+        _reviews = await Workspace.GetReviewsAsync(Id);
         _loading = false;
     }
 

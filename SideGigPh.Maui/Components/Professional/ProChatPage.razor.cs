@@ -20,7 +20,6 @@ public partial class ProChatPage : ComponentBase, IDisposable
     [Inject] private IScrollManager Scroll { get; set; } = default!;
     [Inject] private NavigationManager Nav { get; set; } = default!;
     [Inject] private ILogger<ProChatPage> Logger { get; set; } = default!;
-    [Inject] private BusyIndicator Busy { get; set; } = default!;
     [Inject] private JobBoard Board { get; set; } = default!;
     [Inject] private PickedContact Contact { get; set; } = default!;
     [Inject] private AppVisibility Visibility { get; set; } = default!;
@@ -82,7 +81,7 @@ public partial class ProChatPage : ComponentBase, IDisposable
         _loaded = false;
         _watch?.Dispose();
         _jobWatch?.Dispose();
-        await Busy.RunAsync(LoadAsync);
+        await LoadAsync();
         if (_chat is null)
         {
             Nav.NavigateTo(ProRoutes.Inbox, replace: true);

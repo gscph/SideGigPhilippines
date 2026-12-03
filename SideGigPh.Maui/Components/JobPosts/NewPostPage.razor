@@ -118,7 +118,7 @@
                     {
                         <MudButton Variant="Variant.Outlined" Color="Color.Dark" FullWidth="true" Disabled="_busy"
                                    StartIcon="@Icons.Material.Filled.AddAPhoto" OnClick="AddPhotosAsync">
-                            @T.Get(Copy.PostPhotosAdd)
+                            <BusyText Busy="_uploading" Text="@T.Get(Copy.PostPhotosAdd)" />
                         </MudButton>
                         <MudText Typo="Typo.caption" Color="Color.Secondary">@T.Format(Copy.PostPhotosHint, JobBoard.MaxPhotos)</MudText>
                     }
@@ -133,8 +133,8 @@
 
             <MudPaper Square="true" Elevation="0" Class="sticky-footer px-6 py-4 border-t border-solid mud-border-lines-default">
                 <MudButton Variant="Variant.Filled" Color="Color.Primary" Size="Size.Large" FullWidth="true"
-                           Disabled="_busy" OnClick="PostAsync">
-                    @T.Get(Editing ? Copy.PostSaveChanges : Copy.PostSend)
+                           Disabled="@(_busy && !_sending)" OnClick="PostAsync">
+                    <BusyText Busy="_sending" Text="@T.Get(Editing ? Copy.PostSaveChanges : Copy.PostSend)" />
                 </MudButton>
                 @if (T.PostStillNeeded(_draft, Today) is { } needed)
                 {

@@ -20,7 +20,6 @@ public partial class ThreadPage : ComponentBase, IDisposable
     [Inject] private IScrollManager Scroll { get; set; } = default!;
     [Inject] private ILogger<ThreadPage> Logger { get; set; } = default!;
     [Inject] private ChatAlerts Alerts { get; set; } = default!;
-    [Inject] private BusyIndicator Busy { get; set; } = default!;
     [Inject] private JobBoard Board { get; set; } = default!;
     [Inject] private PickedContact Contact { get; set; } = default!;
     [Inject] private AppVisibility Visibility { get; set; } = default!;
@@ -80,7 +79,7 @@ public partial class ThreadPage : ComponentBase, IDisposable
         _error = null;
         _jobWatch?.Dispose();
         _watch?.Dispose();
-        await Busy.RunAsync(LoadAsync);
+        await LoadAsync();
         _loading = false;
     }
 

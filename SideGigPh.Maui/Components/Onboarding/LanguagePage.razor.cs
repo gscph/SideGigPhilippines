@@ -17,6 +17,9 @@ public partial class LanguagePage : ComponentBase
 
     [Inject] private IOnboardingStore Store { get; set; } = default!;
     [Inject] private AppBrand Brand { get; set; } = default!;
+
+    /// <summary>"Tarbaho - Powered by AI": the brand's credit (<see cref="AppBrand.SplashCredit"/>), the same in both languages.</summary>
+    private string BrandLine => Brand.SplashCredit is { } credit ? $"{Brand.Name} - {credit.English}" : Brand.Name;
     [Inject] private AppText T { get; set; } = default!;
     [Inject] private NavigationManager Nav { get; set; } = default!;
 

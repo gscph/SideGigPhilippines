@@ -61,7 +61,20 @@
             break;
 
         case SeekerStep.Finding:
-            @* Nothing of its own: the brand splash (BusyOverlay) covers it while the answers are saved. *@
+            @* The next page's shape in gray while the answers are saved: the results, or the post form's card. *@
+            <MudContainer MaxWidth="MaxWidth.Small" Class="pa-4">
+                @if (Answers.WantsToPost())
+                {
+                    <MudStack Spacing="4" role="status" aria-label="@T.Get(Copy.PostNewTitle)">
+                        <MudSkeleton Width="70%" Height="40px" />
+                        <MudSkeleton SkeletonType="SkeletonType.Rectangle" Height="240px" Class="app-rounded" />
+                    </MudStack>
+                }
+                else
+                {
+                    <ResultsSkeleton />
+                }
+            </MudContainer>
             break;
     }
 }

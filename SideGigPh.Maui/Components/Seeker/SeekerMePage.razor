@@ -5,7 +5,7 @@
     <ProfileCard Name="@Workspace.Answers.ReviewerName" PhotoUrl="@Workspace.ProfilePhotoUrl">
         <MudButton Variant="Variant.Text" Class="app-link-button" StartIcon="@Icons.Material.Rounded.PhotoCamera"
                    Disabled="_busy" OnClick="ChangePhotoAsync">
-            @T.Get(Workspace.ProfilePhotoUrl is null ? Copy.ProfilePhotoAdd : Copy.ProfilePhotoChange)
+            <BusyText Busy="_busy" Text="@T.Get(Workspace.ProfilePhotoUrl is null ? Copy.ProfilePhotoAdd : Copy.ProfilePhotoChange)" />
         </MudButton>
         <PhotoAddNotice Result="_photoResult" />
     </ProfileCard>

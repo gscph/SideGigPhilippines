@@ -15,7 +15,6 @@ public partial class WorkPhotosPage : ComponentBase
 {
     [Inject] private SeekerWorkspace Workspace { get; set; } = default!;
     [Inject] private AppText T { get; set; } = default!;
-    [Inject] private BusyIndicator Busy { get; set; } = default!;
     [Inject] private NavigationManager Nav { get; set; } = default!;
     [Inject] private IJSRuntime JS { get; set; } = default!;
 
@@ -27,13 +26,16 @@ public partial class WorkPhotosPage : ComponentBase
     private IReadOnlyList<string> _photos = [];
     private int _selected;
     private bool _leaving;
+    private bool _loading = true;
 
     private string? Title => _photos.Count > 1 ? T.Format(Copy.WorkPhotoCount, _selected + 1, _photos.Count) : null;
 
     protected override async Task OnParametersSetAsync()
     {
         // The profile just loaded this listing, so it usually comes from the workspace's cache.
-        await Busy.RunAsync(async () => _photos = (await Workspace.GetProAsync(Id))?.WorkPhotoUrls ?? []);
+        _loading = true;
+        _photos = (await Workspace.GetProAsync(Id))?.WorkPhotoUrls ?? [];
+        _loading = false;
         _selected = _photos.Count == 0 ? 0 : Math.Clamp(Index, 0, _photos.Count - 1);
     }
 

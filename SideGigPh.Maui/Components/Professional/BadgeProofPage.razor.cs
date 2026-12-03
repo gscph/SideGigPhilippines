@@ -16,7 +16,6 @@ public partial class BadgeProofPage : ComponentBase
 {
     [Inject] private ProBadges Badges { get; set; } = default!;
     [Inject] private IPhotoPicker Picker { get; set; } = default!;
-    [Inject] private BusyIndicator Busy { get; set; } = default!;
     [Inject] private NavigationManager Navigation { get; set; } = default!;
     [Inject] private AppText T { get; set; } = default!;
 
@@ -25,6 +24,7 @@ public partial class BadgeProofPage : ComponentBase
 
     private bool _consent;
     private bool _busy;
+    private bool _uploading;
     private BadgeSubmitResult? _result;
     private LocalizedText? _problem;
     private string? _shownKind;
@@ -77,11 +77,11 @@ public partial class BadgeProofPage : ComponentBase
         _busy = true;
         try
         {
-            // The camera first, outside the loading screen: the splash covers only the upload.
+            // The camera first; the button's spinner covers only the upload.
             var pick = await Picker.TakeDocumentPhotoAsync();
-            _result = pick.Status == PhotoPickStatus.Picked
-                ? await Busy.RunAsync(() => Badges.SubmitAsync(Badge, _consent, pick, retake))
-                : await Badges.SubmitAsync(Badge, _consent, pick, retake);
+            _uploading = pick.Status == PhotoPickStatus.Picked;
+            StateHasChanged();
+            _result = await Badges.SubmitAsync(Badge, _consent, pick, retake);
             _problem = _result switch
             {
                 BadgeSubmitResult.Sent or BadgeSubmitResult.NoPhoto => null,
@@ -100,7 +100,7 @@ public partial class BadgeProofPage : ComponentBase
         }
         finally
         {
-            _busy = false;
+            _busy = _uploading = false;
         }
     }
 }

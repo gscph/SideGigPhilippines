@@ -7,5 +7,5 @@
     <PhotoAddNotice Result="_result" />
 
     <WorkPhotoGrid Photos="Workspace.WorkPhotos" Slots="ProWorkspace.MaxWorkPhotos" Label="@T.Get(Copy.PhotosTitle)"
-                   CanRemove="Workspace.CanRemoveWorkPhoto" Disabled="_busy" OnAdd="AddAsync" OnRemove="RemoveAsync" />
+                   CanRemove="Workspace.CanRemoveWorkPhoto" Disabled="_busy" Uploading="_uploading" OnAdd="AddAsync" OnRemove="RemoveAsync" />
 </MudStack>

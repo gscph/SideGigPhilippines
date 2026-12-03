@@ -12,7 +12,6 @@ public partial class WorkPhotosEditor : ComponentBase
 {
     [Inject] private ProWorkspace Workspace { get; set; } = default!;
     [Inject] private AppText T { get; set; } = default!;
-    [Inject] private BusyIndicator Busy { get; set; } = default!;
     [Inject] private IPhotoPicker Picker { get; set; } = default!;
 
     /// <summary>The gallery changed (a photo added or removed), so the page can update what depends on the count.</summary>
@@ -20,10 +19,11 @@ public partial class WorkPhotosEditor : ComponentBase
 
     private PhotoAddResult? _result;
     private bool _busy;
+    private bool _uploading;
 
     private bool IsFull => Workspace.WorkPhotos.Count >= ProWorkspace.MaxWorkPhotos;
 
-    // The phone's photo picker shows over the page; the splash covers only the upload.
+    // The phone's photo picker shows over the page; a gray tile in the grid stands in for the upload.
     private async Task AddAsync()
     {
         if (_busy)
@@ -35,11 +35,13 @@ public partial class WorkPhotosEditor : ComponentBase
         try
         {
             var pick = await Picker.PickAsync(Workspace.WorkPhotoRoom);
-            _result = await Busy.RunAsync(() => Workspace.AddWorkPhotosAsync(pick));
+            _uploading = pick.Status == PhotoPickStatus.Picked;
+            StateHasChanged();
+            _result = await Workspace.AddWorkPhotosAsync(pick);
         }
         finally
         {
-            _busy = false;
+            _busy = _uploading = false;
         }
 
         await OnChanged.InvokeAsync();
