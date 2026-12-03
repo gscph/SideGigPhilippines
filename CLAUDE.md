@@ -250,8 +250,11 @@ changing that area.**
   token and silent push (`HandleApnsToken` / `HandleRemoteNotification`, `UIBackgroundModes` `remote-notification`).
   Load the `maui-firebase-auth` skill.
 - **Legal and store rules** ([`docs/legal/`](docs/legal/README.md)): the Privacy Policy, Terms and data page are
-  `docs/legal/*.md`, served as public web pages by `LegalFunctions` (`GET legal/privacy|terms|data`, embedded at
-  build; no `[placeholders]`) and linked from `AppBrand.Legal` (sign-in `LegalConsent` line, Me page). **Delete
+  `docs/legal/*.md`, served as public web pages by `LegalFunctions` (`GET legal/privacy|terms|data|help`, `help` = common
+  questions in English and Taglish, embedded at build; no `[placeholders]`) and linked from `AppBrand.Legal` (sign-in
+  `LegalConsent` line, Me page); **web links outside the app open in the in-app browser** (`MainPage` `UrlLoading` →
+  skeleton `IDeviceLinks`: Custom Tabs / Safari view), and Me's "About Tarbaho" (`AppBrand.About`) has Help, Share
+  (share sheet) and Rate (Play Store, Android). **Delete
   account** (Me, `IAppAccount.DeleteAccountAsync` → `DELETE users/me/account`: every row about the person incl.
   reviews about them, their photos, then the Firebase account via the Admin SDK `IAccountDeleter`) is separate from
   Start over. **Report and block** (`ReportPage`, 🚩 on profiles, reviews and chats; `SafetyStore`, tables `Reports`,

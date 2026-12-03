@@ -76,6 +76,14 @@ public static class CommonCopy
     public static readonly LocalizedText LegalAgree = new("By continuing, you agree to our", "Kapag nagtuloy ka, sang-ayon ka sa aming");
     public static readonly LocalizedText LegalAnd = new("and", "at");
 
+    // --- About the app (AppBrand.About, MePage) ------------------------------
+    public static readonly LocalizedText AboutTitle = new("About {0}", "Tungkol sa {0}");
+    public static readonly LocalizedText AboutHelp = new("Help and common questions", "Tulong at mga madalas itanong");
+    public static readonly LocalizedText AboutShare = new("Share {0} with friends", "I-share ang {0} sa mga kaibigan");
+    public static readonly LocalizedText AboutRate = new("Rate {0}", "I-rate ang {0}");
+    public static readonly LocalizedText AboutRateHint = new("Your review helps others find us", "Makakatulong ang review mo para makita kami ng iba");
+    public static readonly LocalizedText AboutLinkFailed = new("That didn't open. Please try again.", "Hindi nabuksan. Subukan ulit.");
+
     // --- Sign-in (Components/Auth) ----------------------------------------
     public static readonly LocalizedText AuthTitle = new("Log in or sign up", "Mag-log in o mag-sign up");
     /// <summary>{0} = the app name.</summary>

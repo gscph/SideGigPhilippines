@@ -8,6 +8,7 @@ The three public pages, what the app does to meet the Play Store and App Store r
 | Privacy Policy | [`privacy-policy.md`](privacy-policy.md) | https://api.tarbaho.com/api/legal/privacy |
 | Terms of Service | [`terms-of-service.md`](terms-of-service.md) | https://api.tarbaho.com/api/legal/terms |
 | Your data / delete your account | [`data-handling.md`](data-handling.md) | https://api.tarbaho.com/api/legal/data |
+| Help and common questions (not legal; Me → About Tarbaho → Help) | [`help.md`](help.md) | https://api.tarbaho.com/api/legal/help |
 
 `SideGigPh.Api` embeds the three Markdown files and serves them as HTML (`LegalFunctions`), so editing a file and
 running *Deploy API* (Actions, by hand) after the merge publishes the page. They must stay free of `[placeholders]`
