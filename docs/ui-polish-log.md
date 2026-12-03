@@ -13,3 +13,13 @@ listed here.
 - **Why:** Airbnb's pill tells you what the search covers before you tap; ours said nothing about the town, the
   one thing the launch town pre-picks. Code: `Seeker/SearchPill`, `SearchSheetText.HomeNote`,
   `Copy.SheetAnyService`; test in `SearchSheetTests`.
+
+## 2. Me page: a real page title, and Save only when there is something to save
+
+- **Before:** the Me tab's title was a small `h6` while Inbox and the other tabs use the big bold `h4`; the
+  Seeker's name box had a full-width filled Save button that sat greyed out almost all the time, taking the
+  screen's one filled-button slot for nothing.
+- **After:** both Me pages open with the same big `h4` title as every other tab (`MePage`, skeleton). Save appears
+  only once the name was changed, and after saving it turns into a small green "Saved" check (`role="status"`).
+- **Why:** Airbnb's Profile tab opens on a big bold title like its other tabs; a disabled primary button reads as
+  "something is wrong here". Code: `MobileAppTheme/Components/Shared/MePage.razor`, `Seeker/SeekerMePage.razor`.
