@@ -13,7 +13,13 @@
                         <MudText Typo="Typo.body2">@Stars</MudText>
                     </MudStack>
                 </MudStack>
-                <MudText Typo="Typo.body2" Color="Color.Secondary" Class="one-line">@Hit.Pro.DisplayName</MudText>
+                <MudStack Row="true" Spacing="1" AlignItems="AlignItems.Center">
+                    <MudText Typo="Typo.body2" Color="Color.Secondary" Class="one-line app-min-w-0">@Hit.Pro.DisplayName</MudText>
+                    @if (Hit.Pro.Badges.Count > 0)
+                    {
+                        <MudIcon Icon="@Icons.Material.Rounded.Verified" Color="Color.Tertiary" Size="Size.Small" Class="flex-shrink-0" aria-hidden="true" />
+                    }
+                </MudStack>
                 @if (Facts is { } facts)
                 {
                     <MudText Typo="Typo.body2" Color="Color.Secondary" Class="one-line">@facts</MudText>
