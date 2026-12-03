@@ -4,8 +4,8 @@ using MobileAppTheme.Localization;
 namespace MobileAppTheme.Components.Shared;
 
 /// <summary>
-/// A collapsible home-page section, Slack style: the title links to the full page ("Recent
-/// inquiries ›") and the chevron on the right shows or hides the content.
+/// A home-page section, Airbnb style: a bold heading on the left and, when the section has a full page, an underlined
+/// "Show all" on the right that opens it.
 /// </summary>
 public partial class HomeSection : ComponentBase
 {
@@ -13,12 +13,8 @@ public partial class HomeSection : ComponentBase
 
     [Parameter, EditorRequired] public string Title { get; set; } = string.Empty;
 
-    /// <summary>The full page for this section; the title links there when set.</summary>
+    /// <summary>The full page for this section; "Show all" links there when set.</summary>
     [Parameter] public string? Href { get; set; }
 
     [Parameter] public RenderFragment? ChildContent { get; set; }
-
-    private bool _expanded = true;
-
-    private void Toggle() => _expanded = !_expanded;
 }

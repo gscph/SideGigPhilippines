@@ -11,7 +11,7 @@ public static class CommonCopy
     public static readonly LocalizedText Next = new("Next", "Next");
     public static readonly LocalizedText Back = new("Back", "Back");
     public static readonly LocalizedText NavProfile = new("Profile", "Profile");
-    public static readonly LocalizedText ShowSection = new("Show or hide", "Ipakita o itago");
+    public static readonly LocalizedText ShowAll = new("Show all", "Tingnan lahat");
     public static readonly LocalizedText Cancel = new("Cancel", "Huwag na lang");
     public static readonly LocalizedText Close = new("Close", "Isara");
     public static readonly LocalizedText Progress = new("Progress", "Progress");
