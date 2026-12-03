@@ -34,49 +34,137 @@ Other options (all ≤ 140):
 
 ## Google Play: store listing
 
-**App name (≤ 30):** `Tarbaho`
+Written for the Testers Community ASO report (Dec 2026, score 54/100). It scores the listing against one search
+phrase, **home services app**: it should be in the title, the short description and 2–4 times in the full
+description. It also asks for a full description over 3,000 characters, labelled sections with bullets, benefits
+before features, and no emoji. Its own suggested short description said "No commissions"; that stays out (rule above).
 
-**Short description (≤ 80):**
-> Find a skilled Kuya or Ate near you, with the price shown first.
+**App name (≤ 30):** `Tarbaho: Home Services App` (26)
 
-(Taglish option: `Maghanap ng Kuya o Ate malapit sa'yo, kita agad ang presyo.`)
+(Option with a town word in place of "App": `Tarbaho: Home Services Rizal` (28).)
 
-**Full description** (Play shows `<b>` and line breaks; paste as is):
+**Short description (≤ 80, 79):**
+> Home services app for Rizal: a skilled Kuya or Ate near you, price shown first.
+
+**Full description** (≤ 4,000, 3,637 characters; Play shows `<b>` and line breaks; paste as is):
 
 ```
-<b>May sira sa bahay? May Kuya diyan.</b>
-Find skilled Kuya and Ate in Angono, Antipolo and Taytay, Rizal, with their price shown first.
+<b>Tarbaho is the home services app for Angono, Antipolo and Taytay, Rizal.</b>
+Find a skilled Kuya or Ate near you for aircon cleaning, plumbing, electrical, carpentry, pest control, errands and more, and see their price before you message anyone.
 
-Aircon not cold? Leaking gripo? Tiles, roof, wiring, termites, or groceries to pick up? Open Tarbaho and see who is nearby, what they usually charge, and what other households said.
+Aircon not cold? Leaking gripo? Tiles, roof, wiring, termites, or groceries to pick up? Open Tarbaho and see who is nearby, what they usually charge, and what other households said about their work. Save time asking around: prices, reviews and work photos are in one place.
 
-<b>For households</b>
-• See the price first. Every Kuya and Ate shows their average price per service.
-• Post what you need, with photos, the day and your budget. Workers nearby send their price, and you pick one.
-• Close to home. Results start with your town.
-• See what we checked (ID, NBI or police clearance, a verified number), plus reviews and work photos.
-• Chat in the app. Phone numbers stay hidden until you pick an offer.
-• Pay after the work is done, at the price you both agreed.
+<b>Why households use Tarbaho</b>
+• Know the price first. Every Kuya and Ate shows their average price per service, so you can compare before you message anyone.
+• Close to home. Results start with your own town, then the towns nearby.
+• See what we checked: a verified mobile number, plus badges for a government ID or an NBI or police clearance, each checked by a person on our team.
+• Reviews from real use. Reviews come from chats and finished services in the app.
+• Your number stays private. You chat in the app, and phone numbers show only after you pick someone.
+• Pay after the work is done, at the price you both agreed on.
 
-<b>For skilled workers</b>
-• Free to list. You set your own price per service.
-• See requests near you and send your price in one tap.
-• A selfie and your number, and you're live. No CV, no office visit.
-• Add work photos and badges (ID, NBI or police clearance) to be seen more.
+<b>How it works for households</b>
+1. Pick your language (English or Taglish) and your town.
+2. Search for the service you need, or post a request with photos, the day you need it and your budget.
+3. Compare skilled workers by price, reviews, years of experience and work photos.
+4. Chat in the app, or pick one of the offers workers send to your request.
+5. When the work is done, mark it done and leave a review.
 
-<b>Services</b>
-• Aircon Technician
+<b>Why skilled workers use Tarbaho</b>
+• Free to list. You set your own average price per service.
+• More customers near you. Households in your towns find you in search, and you see their requests nearby.
+• Send your price in one tap: take the household's budget, or offer your own price with a short note.
+• Go live in minutes. A selfie and your verified number. No CV, no office visit.
+• Be seen more. Work photos and badges (ID, NBI or police clearance) move you up in search.
+
+<b>How it works for skilled workers</b>
+1. Pick your trade and the services you do.
+2. Type your average price and tick the towns you go to.
+3. Take a selfie and confirm your mobile number.
+4. Publish your profile, then open Requests to see what households near you need.
+5. Do the work, get paid by the household directly, and collect reviews.
+
+<b>Services you can find</b>
+• Aircon Technician: cleaning, repair, leaks, freon, installation, transfer, PMS
 • Construction: foreman, carpentry, electrical, plumbing, masonry, tiles, welding, roofing and gutter, steelman, helper
-• Errands: house cleaning, grocery, bills, PasaBuy, documents, parcels, car cleaning, gardening
-• Driver (On-Call): family driver for the day, out-of-town trips, airport transfer, motorcycle rider
+• Errands: house cleaning, grocery, bills payment, PasaBuy, documents, parcels, car cleaning, gardening
+• Driver (On-Call): family driver for the day, out-of-town trips, airport transfer (NAIA), motorcycle rider
 • Car Mechanic (Mekaniko)
-• Pest Control: termites (anay), cockroaches, rats, mosquitoes, bed bugs, ants
-Don't see yours? Pick "Others" and type it.
+• Pest Control: termites (anay), cockroaches (ipis), rats (daga), mosquitoes (lamok), bed bugs (surot), ants (langgam), whole-house treatment
+Don't see what you need? Pick "Others" and type it.
 
-<b>English or Taglish.</b> Pick your language on the first screen.
+<b>Payment</b>
+Tarbaho does not handle money. The household pays the skilled worker directly after the work, in cash or however you both agree, at the price you agreed on in the chat.
 
-<b>Report and block.</b> Report or block anyone from a profile, review or chat. We answer reports within 5 business days.
+<b>Report and block</b>
+Report or block anyone from a profile, a review or a chat. We answer reports within 5 business days.
+
+<b>Made for Rizal</b>
+A home services app for Filipino households and skilled workers, in English or Taglish. Now open in Angono, Antipolo and Taytay, with more towns soon.
 
 Tarbaho is a directory. Households and skilled workers deal with each other directly.
+```
+
+### Filipino listing (Play Console → Store listing → Manage translations → Filipino `fil`)
+
+Each language is its own listing on Play, and an English-only listing ranks lower for phones set to Filipino. Same
+app name as the English listing.
+
+**Short description (≤ 80, 75):**
+> Home services app sa Rizal: Kuya o Ate malapit sa'yo, kita agad ang presyo.
+
+**Full description** (3,127 characters):
+
+```
+<b>Tarbaho: ang home services app ng Angono, Antipolo at Taytay, Rizal.</b>
+Maghanap ng skilled na Kuya o Ate malapit sa'yo para sa linis ng aircon, tubero, electrician, karpintero, pest control, errands at iba pa. Kita mo agad ang presyo bago ka mag-message.
+
+Hindi na malamig ang aircon? Tumutulo ang gripo? Tiles, bubong, wiring, anay, o pa-grocery? Buksan ang Tarbaho: makikita mo kung sino ang malapit, magkano sila kadalasan, at ano ang sabi ng ibang households. Hindi mo na kailangang magtanong-tanong.
+
+<b>Para sa households</b>
+• Kita agad ang presyo. Bawat Kuya at Ate ay may average na presyo kada serbisyo.
+• Malapit lang. Una sa listahan ang mga taga-bayan mo.
+• Kita mo ang na-check namin: verified na number, at badges para sa government ID o NBI o police clearance, na tinitingnan ng isang tao sa team namin.
+• Reviews galing sa mga chat at tapos na serbisyo sa app.
+• Private ang number mo. Sa app kayo mag-chat; lalabas lang ang number pag may napili ka na.
+• Bayad pag tapos na ang gawa, sa presyong napag-usapan ninyo.
+
+<b>Paano gamitin (households)</b>
+1. Piliin ang language (English o Taglish) at ang bayan mo.
+2. Hanapin ang serbisyong kailangan mo, o mag-post na may picture, araw at budget.
+3. Ikumpara ang presyo, reviews, taon ng experience at picture ng gawa.
+4. Mag-chat sa app, o pumili sa mga offer na dumating sa post mo.
+5. Pag tapos na, i-mark as done at mag-iwan ng review.
+
+<b>Para sa skilled workers</b>
+• Libre mag-lista. Ikaw ang bahala sa presyo mo.
+• Dagdag kliyente malapit sa'yo. Makikita ka sa search, at kita mo ang mga request sa inyong lugar.
+• Mag-offer sa isang tap: kunin ang budget nila o ibigay ang sarili mong presyo.
+• Live ka agad. Selfie at verified na number lang. Walang CV, walang pupuntahang opisina.
+• Mas makikita ka. Ang picture ng gawa at badges (ID, NBI o police clearance) ay nagpapataas sa'yo sa search.
+
+<b>Paano gamitin (skilled workers)</b>
+1. Piliin ang trade mo at ang mga serbisyong ginagawa mo.
+2. Ilagay ang average mong presyo at ang mga bayang pinupuntahan mo.
+3. Mag-selfie at i-confirm ang mobile number mo.
+4. I-publish ang profile mo, tapos tingnan ang Requests.
+5. Gawin ang serbisyo, magpabayad nang direkta, at mag-ipon ng reviews.
+
+<b>Mga serbisyo</b>
+• Aircon Technician: linis, repair, tulo, freon, kabit, lipat, PMS
+• Construction: foreman, karpintero, electrical, tubero, mason, tiles, welding, bubong at alulod, steelman, helper
+• Errands: linis bahay, grocery, bayad bills, PasaBuy, papeles, parcel, linis kotse, hardin
+• Driver (On-Call): family driver, out-of-town, hatid-sundo sa NAIA, motorcycle rider
+• Car Mechanic (Mekaniko)
+• Pest Control: anay, ipis, daga, lamok, surot, langgam, buong bahay
+Wala ang kailangan mo? Piliin ang "Others" at i-type.
+
+<b>Bayad</b>
+Hindi humahawak ng pera ang Tarbaho. Direkta kang magbabayad sa Kuya o Ate pag tapos na ang gawa, cash o kung paano ninyo napag-usapan.
+
+<b>Report at block</b>
+Puwede mong i-report o i-block ang kahit sino mula sa profile, review o chat. Sumasagot kami sa loob ng 5 business days.
+
+Ang Tarbaho ay isang directory. Direkta ang usapan ng households at skilled workers.
 ```
 
 ---
