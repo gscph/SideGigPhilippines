@@ -80,3 +80,18 @@ listed here.
   `MobileAppTheme/wwwroot/mobile-app-theme.css`.
 - **Found, not fixed yet:** on the emulator, with the keyboard open the pinned chat box sits behind the keyboard
   (the page does not shrink), so you can't see what you type. Not caused by this change; next iteration's job.
+
+## 8. The keyboard never covers the chat box (Android)
+
+- **Before:** on Android 15+ (seen on the API 36 emulator) the keyboard opened over the app without shrinking it:
+  the chat's pinned box, and any sticky Next button, sat behind the keyboard, so people typed blind. Android
+  draws apps edge to edge from 15 and stops resizing them for the keyboard, and MAUI's
+  `SafeAreaRegions.SoftInput` on `MainPage` did not shrink the `BlazorWebView` either (the WebView kept its full
+  height, 136–2337 px, with the keyboard up).
+- **After:** `Platforms/Android/KeyboardSpace` reads the keyboard's height from the window insets on each layout
+  pass and gives the WebView that much bottom margin (less the navigation bar the safe area already leaves out),
+  then 0 when the keyboard closes. With the keyboard up the WebView is 136–1518 px and the chat box sits right on
+  top of the keyboard; closed, it is back to 2337. `MainPage` keeps only the `Container` safe area.
+- **Why:** a box you can't see while typing is the worst chat bug there is; every top app keeps the composer on the
+  keyboard. Code: `Platforms/Android/KeyboardSpace.cs`, `MainPage.xaml.cs`, CLAUDE.md theming line. Not yet seen on
+  a real phone (the A15 was unplugged); iOS unchanged (its WebView does this itself).
