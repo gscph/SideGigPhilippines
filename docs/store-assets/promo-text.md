@@ -24,7 +24,7 @@ the store listing; `screenshots.js` makes the phone, tablet and foldable screens
 **Developer name:** Tarbaho
 
 **Short text (≤ 140):**
-> Find a skilled Kuya or Ate near you, with prices shown first. Got skills? List them free and set your own price. Angono, Rizal.
+> Find a skilled Kuya or Ate near you, with prices upfront. Got skills? List them free and set your own price. Angono, Rizal.
 
 Other options (all ≤ 140):
 - `Need a hand at home? Find a skilled Kuya or Ate nearby. Got skills? Offer them and set your own price. Tarbaho, Rizal.`
@@ -43,10 +43,10 @@ before features, and no emoji. Its own suggested short description said "No comm
 
 (Option with a town word in place of "App": `Tarbaho: Home Services Rizal` (28).)
 
-**Short description (≤ 80, 79):**
-> Home services app for Rizal: a skilled Kuya or Ate near you, price shown first.
+**Short description (≤ 80, 80):**
+> Home services app for Rizal: a skilled Kuya or Ate near you, see prices upfront.
 
-**Full description** (≤ 4,000, 3,637 characters; Play shows `<b>` and line breaks; paste as is):
+**Full description** (≤ 4,000, 3,638 characters; Play shows `<b>` and line breaks; paste as is):
 
 ```
 <b>Tarbaho is the home services app for Angono, Antipolo and Taytay, Rizal.</b>
@@ -55,7 +55,7 @@ Find a skilled Kuya or Ate near you for aircon cleaning, plumbing, electrical, c
 Aircon not cold? Leaking gripo? Tiles, roof, wiring, termites, or groceries to pick up? Open Tarbaho and see who is nearby, what they usually charge, and what other households said about their work. Save time asking around: prices, reviews and work photos are in one place.
 
 <b>Why households use Tarbaho</b>
-• Know the price first. Every Kuya and Ate shows their average price per service, so you can compare before you message anyone.
+• See the price upfront. Every Kuya and Ate shows their average price per service, so you can compare before you message anyone.
 • Close to home. Results start with your own town, then the towns nearby.
 • See what we checked: a verified mobile number, plus badges for a government ID or an NBI or police clearance, each checked by a person on our team.
 • Reviews from real use. Reviews come from chats and finished services in the app.
@@ -209,4 +209,4 @@ Use these on Facebook, barangay group chats and posters. Put the Play Store link
 
 ## App Store (later, iOS): promotional text (≤ 170)
 
-> Find a skilled Kuya or Ate near you in Angono, Antipolo and Taytay, with prices shown first. Got skills? List them free and set your own price.
+> Find a skilled Kuya or Ate near you in Angono, Antipolo and Taytay, with prices upfront. Got skills? List them free and set your own price.
