@@ -143,3 +143,15 @@ listed here.
 - **Why:** an empty screen should say what's empty and offer one clear next step, like Airbnb's empty Messages tab;
   offering a search that can't load is a dead end. Code: `MobileAppTheme/Components/Shared/EmptyState`,
   `Inbox/InboxPage`, `Professional/ProInboxPage`, `Copy.cs`, MobileAppTheme README.
+
+## 13. Post tab: the big button where it helps, a quiet one once posts are there
+
+- **Before:** a full-width filled "Post what you need" sat under the title on every visit: above an empty list's
+  gray line, above "No internet", and above posts whose own cards carry the screen's main action ("See N offers"),
+  so the tab often had two filled buttons.
+- **After:** with no posts, the empty state says "Nothing posted yet" / "Wala ka pang post" over what to do and
+  carries the filled button itself (`EmptyState` child, from iteration 12), hidden offline where only Try again
+  helps. With posts, the same button is outlined in ink above the list. Checked offline on the Galaxy A15.
+- **Why:** Airbnb's empty Trips tab is a title, one line and one button; once there is content, the content leads.
+  One filled button per screen (CLAUDE.md). Code: `JobPosts/MyPostsPage.razor`, `Copy.PostsEmptyTitle` /
+  `PostsEmpty`.

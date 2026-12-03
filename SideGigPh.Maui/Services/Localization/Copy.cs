@@ -308,7 +308,8 @@ public static class Copy
     // Service words only (CLAUDE.md, Legal): "what you need done", never job / hire.
     public static readonly LocalizedText PostsTitle = new("What you need done", "Mga ipapagawa mo");
     public static readonly LocalizedText PostsWhy = new("Post it once. Workers of that trade near you will see it.", "Isang post lang. Makikita 'to ng mga worker na malapit sa'yo.");
-    public static readonly LocalizedText PostsEmpty = new("Nothing posted yet. Say what you need done and your budget.", "Wala ka pang post. Sabihin mo kung ano'ng ipapagawa mo at magkano ang budget.");
+    public static readonly LocalizedText PostsEmptyTitle = new("Nothing posted yet", "Wala ka pang post");
+    public static readonly LocalizedText PostsEmpty = new("Say what you need done and your budget. Workers near you send their price.", "Sabihin mo kung ano'ng ipapagawa mo at magkano ang budget. Magpapadala ng presyo ang mga worker na malapit sa'yo.");
     public static readonly LocalizedText PostsNew = new("Post what you need", "Mag-post ng ipapagawa");
     public static readonly LocalizedText HomePostTitle = new("Post what you need done", "I-post ang ipapagawa mo");
     public static readonly LocalizedText HomePostWhy = new("Workers near you send their price", "Mga worker na malapit ang magse-send ng price");
