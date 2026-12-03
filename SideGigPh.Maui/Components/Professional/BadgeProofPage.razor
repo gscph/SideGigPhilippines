@@ -57,7 +57,7 @@
         <MudPaper Elevation="0" Square="true" Class="app-sticky-action py-2">
             <MudButton Variant="Variant.Filled" Color="Color.Primary" Size="Size.Large" FullWidth="true"
                        StartIcon="@Icons.Material.Rounded.PhotoCamera"
-                       Disabled="@(_busy || !_consent)" OnClick="SendAsync">
+                       Disabled="@((_busy && !_uploading) || !_consent)" OnClick="SendAsync">
                 <BusyText Busy="_uploading" Text="@T.Get(Copy.BadgeTakePhoto)" />
             </MudButton>
         </MudPaper>

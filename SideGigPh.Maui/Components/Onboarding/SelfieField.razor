@@ -5,7 +5,7 @@
     }
     <SelfieGuide ShowPicture="@(!Workspace.Draft.HasProfilePhoto)" />
     <MudButton Variant="@(Workspace.Draft.HasProfilePhoto ? Variant.Outlined : Variant.Filled)" Color="Color.Primary" Size="Size.Large"
-               FullWidth="true" StartIcon="@Icons.Material.Rounded.PhotoCamera" Disabled="_busy" OnClick="TakeSelfieAsync">
+               FullWidth="true" StartIcon="@Icons.Material.Rounded.PhotoCamera" Disabled="@(_busy && !_uploading)" OnClick="TakeSelfieAsync">
         <BusyText Busy="@(_uploading && _unsent is null)" Text="@T.Get(Workspace.Draft.HasProfilePhoto ? Copy.SelfieRetake : Copy.SelfieTake)" />
     </MudButton>
     <PhotoAddNotice Result="_photoResult" Selfie="true" />

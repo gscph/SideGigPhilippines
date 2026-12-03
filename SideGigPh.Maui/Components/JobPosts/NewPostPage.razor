@@ -133,7 +133,7 @@
 
             <MudPaper Square="true" Elevation="0" Class="sticky-footer px-6 py-4 border-t border-solid mud-border-lines-default">
                 <MudButton Variant="Variant.Filled" Color="Color.Primary" Size="Size.Large" FullWidth="true"
-                           Disabled="_busy" OnClick="PostAsync">
+                           Disabled="@(_busy && !_sending)" OnClick="PostAsync">
                     <BusyText Busy="_sending" Text="@T.Get(Editing ? Copy.PostSaveChanges : Copy.PostSend)" />
                 </MudButton>
                 @if (T.PostStillNeeded(_draft, Today) is { } needed)

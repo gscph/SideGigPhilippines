@@ -24,6 +24,9 @@ public partial class SelfieField : ComponentBase
     /// <summary>A photo was saved as theirs.</summary>
     [Parameter] public EventCallback OnSaved { get; set; }
 
+    /// <summary>True while a selfie uploads, false when it ends: the question holds Next and Back meanwhile.</summary>
+    [Parameter] public EventCallback<bool> OnUploading { get; set; }
+
     private PhotoAddResult? _photoResult;
     private bool _busy;
     private bool _uploading;
@@ -73,6 +76,7 @@ public partial class SelfieField : ComponentBase
         }
 
         _busy = _uploading = true;
+        await OnUploading.InvokeAsync(true);
         try
         {
             var result = await Workspace.SetProfilePhotoAsync(pick);
@@ -87,6 +91,7 @@ public partial class SelfieField : ComponentBase
         finally
         {
             _busy = _uploading = false;
+            await OnUploading.InvokeAsync(false);
         }
 
         if (_photoResult.Added > 0)

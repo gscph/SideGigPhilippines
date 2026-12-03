@@ -56,8 +56,8 @@
             @* One thing to do: a selfie. The camera (and its permission prompt) opens only on a tap, after the reason is read;
                the question moves on once it's saved. Next shows only for a photo they already have (coming back to this question). *@
             <InterviewStep Illustration="@AppImages.Selfie" Title="@T.Get(Copy.SetupPhoto)" Why="@(Draft.HasProof ? null : T.Get(Copy.SelfieWhy))" Progress="Progress"
-                           OnBack="GoBack" OnNext="PhotoNext">
-                <SelfieField OnSaved="AdvanceAsync" />
+                           OnBack="GoBack" OnNext="PhotoNext" Busy="_selfieUploading">
+                <SelfieField OnSaved="SelfieSavedAsync" OnUploading="@(uploading => _selfieUploading = uploading)" />
             </InterviewStep>
             break;
 

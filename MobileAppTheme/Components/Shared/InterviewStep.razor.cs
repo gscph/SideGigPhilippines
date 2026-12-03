@@ -37,8 +37,17 @@ public partial class InterviewStep : ComponentBase
 
     [Parameter] public bool CanContinue { get; set; } = true;
 
-    /// <summary>The step is saving: Next shows a small spinner in place of its label and can't be tapped again.</summary>
+    /// <summary>
+    /// The step is saving: Next keeps its color with a small spinner in place of its label, and neither Next nor Back
+    /// does anything until it ends (a late save would otherwise move the person on from wherever they went).
+    /// </summary>
     [Parameter] public bool Busy { get; set; }
+
+    private EventCallback BackCallback => OnBack.HasDelegate ? EventCallback.Factory.Create(this, BackAsync) : default;
+
+    private Task BackAsync() => Busy ? Task.CompletedTask : OnBack.InvokeAsync();
+
+    private Task NextAsync() => Busy ? Task.CompletedTask : OnNext.InvokeAsync();
 
     /// <summary>Defaults to <c>CommonCopy.Next</c>.</summary>
     [Parameter] public string? NextLabel { get; set; }

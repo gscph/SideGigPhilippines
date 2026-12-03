@@ -13,7 +13,7 @@
             <MudAlert Severity="Severity.Error" Variant="Variant.Text" Dense="true" role="alert">@Error</MudAlert>
         }
         <MudButton Variant="Variant.Filled" Color="Color.Error" Size="Size.Large" FullWidth="true"
-                   Disabled="Busy" OnClick="() => OnConfirm.InvokeAsync()">
+                   OnClick="ConfirmAsync">
             <BusyText Busy="Busy" Text="@ConfirmText" />
         </MudButton>
         <MudButton Variant="Variant.Text" Color="Color.Dark" Class="app-link-button align-self-center" Disabled="Busy" OnClick="() => _asking = false">

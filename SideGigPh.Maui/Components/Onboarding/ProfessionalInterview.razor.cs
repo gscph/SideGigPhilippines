@@ -43,6 +43,9 @@ public partial class ProfessionalInterview : ComponentBase
     private ProStep _step = ProStep.Skills;
     private bool _finishing;
 
+    // A selfie is uploading: the question holds Next and Back until it ends.
+    private bool _selfieUploading;
+
     // Whether the number question is asked (OnboardingSteps.AsksNumber), and whether its code box is showing.
     private bool _asksNumber;
     private bool _codeSent;
@@ -61,6 +64,9 @@ public partial class ProfessionalInterview : ComponentBase
     private bool CanSaveRate => WorkerPrice.IsValid(_rate);
 
     // Next only for a photo they already had; a new one moves on by itself.
+    /// <summary>The selfie saved: move on, but only if the person is still on the selfie question.</summary>
+    private Task SelfieSavedAsync() => _step == ProStep.Photo ? AdvanceAsync() : Task.CompletedTask;
+
     private EventCallback PhotoNext => Draft.HasProof ? EventCallback.Factory.Create(this, AdvanceAsync) : default;
 
     private EventCallback OtherTradeNext => _pickedOtherTrade ? EventCallback.Factory.Create(this, PickOtherTradeAsync) : default;
