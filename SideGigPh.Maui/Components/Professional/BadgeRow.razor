@@ -6,8 +6,8 @@
             <MudText Typo="Typo.body2" Color="Color.Secondary">@Note</MudText>
             @if (State == BadgeState.Approved)
             {
-                <MudChip T="string" Color="Color.Success" Variant="Variant.Text" Size="Size.Small"
-                         Icon="@Icons.Material.Rounded.CheckCircle" Class="ma-0 align-self-start">@T.Get(Copy.BadgeStateApproved)</MudChip>
+                <MudChip T="string" Color="Color.Tertiary" Variant="Variant.Text" Size="Size.Small"
+                         Icon="@Icons.Material.Rounded.Verified" Class="ma-0 align-self-start">@T.Get(Copy.BadgeStateApproved)</MudChip>
             }
             else if (State == BadgeState.Pending)
             {
