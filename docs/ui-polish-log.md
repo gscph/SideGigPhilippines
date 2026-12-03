@@ -56,3 +56,13 @@ listed here.
 - **Why:** an empty screen is an invitation to act; Airbnb's no-results screen is a bold "No exact matches" plus
   what to change. Code: `MobileAppTheme/Components/Shared/EmptyState`, `Search/SearchPage.razor`,
   `Copy.ResultsEmpty` / `ResultsEmptyHint`, `HonorificsTests`.
+
+## 6. My posts: each post shows its own job's picture
+
+- **Before:** every post on the household's Post tab opened with the same megaphone, so a list of posts read as
+  copies of one card, while the worker saw the same posts with each job's own picture.
+- **After:** a post with no photo shows its service's picture (a plug for Electrical, sparkles for Aircon
+  cleaning; the plus for "Others"), the same on both sides. `PostThumb` takes the `ServiceId` and has no megaphone
+  default any more, so no new screen can forget it. Checked on the emulator.
+- **Why:** Airbnb lists lead with the thing's own picture; a picture per job lets people who read little tell posts
+  apart at a glance. Code: `Components/Shared/PostThumb`, its five callers in `JobPosts/`, docs/architecture.md.

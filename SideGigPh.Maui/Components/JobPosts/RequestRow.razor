@@ -1,6 +1,6 @@
 <MudLink Href="@JobPostRoutes.Request(Item.Post.Id)" Underline="Underline.None" Color="Color.Inherit" Class="d-block py-3">
     <MudStack Row="true" Spacing="3" AlignItems="AlignItems.Center">
-        <PostThumb PhotoUrl="@Item.Post.PhotoUrls.FirstOrDefault()" Fallback="@AppImages.For(Item.Post.ServiceId)" />
+        <PostThumb PhotoUrl="@Item.Post.PhotoUrls.FirstOrDefault()" ServiceId="@Item.Post.ServiceId" />
         <MudStack Spacing="0" Class="flex-1 app-min-w-0">
             <MudStack Row="true" Spacing="2" AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween">
                 <MudText Typo="Typo.subtitle1" Class="one-line">@T.PostTitle(Item.Post)</MudText>
