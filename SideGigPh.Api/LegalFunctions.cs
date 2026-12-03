@@ -8,7 +8,8 @@ using Microsoft.Azure.Functions.Worker;
 namespace SideGigPh.Api;
 
 /// <summary>
-/// The public legal pages: <c>GET legal/privacy</c>, <c>legal/terms</c>, <c>legal/data</c>. Web pages anyone can open
+/// The public legal pages: <c>GET legal/privacy</c>, <c>legal/terms</c>, <c>legal/data</c>, and the help page
+/// <c>legal/help</c> (common questions, the Me page's "Help" row). Web pages anyone can open
 /// without signing in, as Google Play and the App Store require (the store listings, the sign-in screen and the Me page
 /// link here). The text is <c>docs/legal/*.md</c>, embedded at build and turned into HTML once per process.
 /// </summary>
@@ -20,6 +21,7 @@ public sealed class LegalFunctions
         ("privacy", "privacy-policy.md", "Privacy Policy"),
         ("terms", "terms-of-service.md", "Terms of Service"),
         ("data", "data-handling.md", "Your Data"),
+        ("help", "help.md", "Help"),
     ];
 
     private static readonly Lazy<FrozenDictionary<string, string>> Html = new(() =>

@@ -43,7 +43,7 @@ const feature = page(1024, 500, `
     <div style="font-size:100px;font-weight:700;letter-spacing:-2px;line-height:1">Tarbaho</div>
   </div>
   <div style="margin-top:26px;font-size:40px;font-weight:600">Skilled Kuya and Ate near you</div>
-  <div style="margin-top:14px;font-size:26px;color:${tint}">Prices shown first · No commissions</div>
+  <div style="margin-top:14px;font-size:26px;color:${tint}">Prices shown first · Angono · Antipolo · Taytay</div>
 </div>`);
 
 const browsers = ['C:/Program Files/Google/Chrome/Application/chrome.exe','C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'];

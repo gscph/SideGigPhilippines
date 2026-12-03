@@ -79,7 +79,7 @@ public class ApiWiringTests(ApiTestHost api)
     [IntegrationFact]
     public async Task LegalPages_AreWebPagesForAnyone()
     {
-        foreach (var (page, mustSay) in new[] { ("privacy", "Privacy Policy"), ("terms", "Terms of Service"), ("data", "Delete your account") })
+        foreach (var (page, mustSay) in new[] { ("privacy", "Privacy Policy"), ("terms", "Terms of Service"), ("data", "Delete your account"), ("help", "Help and common questions") })
         {
             using var response = await api.Client().GetAsync($"legal/{page}");
 

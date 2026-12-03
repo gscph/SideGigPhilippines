@@ -5,6 +5,24 @@
 
     <LanguagePicker Value="Account.Language" ValueChanged="Account.SetLanguageAsync" />
 
+    @if (Brand.About is { } about)
+    {
+        <MudStack HtmlTag="section" Spacing="0">
+            <MudText Typo="Typo.subtitle1" HtmlTag="h2">@T.Format(CommonCopy.AboutTitle, Brand.Name)</MudText>
+            <MenuRow Href="@about.HelpUrl" Icon="@Icons.Material.Rounded.HelpOutline" Text="@T.Get(CommonCopy.AboutHelp)" />
+            <MenuRow OnClick="ShareAppAsync" Icon="@Icons.Material.Rounded.Share" Text="@T.Format(CommonCopy.AboutShare, Brand.Name)" />
+            @if (Links.CanRate)
+            {
+                <MenuRow OnClick="RateAppAsync" Icon="@Icons.Material.Rounded.StarOutline" Text="@T.Format(CommonCopy.AboutRate, Brand.Name)"
+                         SecondaryText="@T.Get(CommonCopy.AboutRateHint)" />
+            }
+            @if (_linkError is not null)
+            {
+                <MudText Typo="Typo.body2" Color="Color.Error" Class="pt-2">@_linkError</MudText>
+            }
+        </MudStack>
+    }
+
     @if (Brand.Legal is { } legal)
     {
         <MudStack HtmlTag="section" Spacing="0">

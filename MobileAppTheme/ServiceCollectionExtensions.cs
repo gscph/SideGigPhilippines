@@ -38,6 +38,7 @@ public static class ServiceCollectionExtensions
         services.TryAddSingleton<IPhotoStore, FilePhotoStore>();
         services.TryAddSingleton<IDeviceLocation, DeviceLocation>();
         services.TryAddSingleton<IMapLauncher, DeviceMapLauncher>();
+        services.TryAddSingleton<IDeviceLinks, DeviceLinks>();
         services.TryAddSingleton<IPushNotifications, NoPushNotifications>();
 
         services.TryAddSingleton<IIdentityProvider, NoIdentityProvider>();
