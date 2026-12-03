@@ -44,3 +44,15 @@ listed here.
   (`body2`) either way, so rows don't jump in height. New skeleton helper `.app-strong` in "MudBlazor gaps".
 - **Why:** Airbnb's and every mail app's Inbox show unread by weight, not only by a dot, which is easy to miss for
   people who scan quickly. Code: `Components/Chats/ChatRow`, `mobile-app-theme.css`.
+
+## 5. No results: a clear title and a next step
+
+- **Before:** a search with nobody found showed one gray line, "No Kuyas here yet… soon!", which promised nothing
+  real and said nothing about what to do; the post card under it had no lead-in.
+- **After:** a bold "No Kuyas here yet" / "Wala pang Kuya dito" (honorific kept) over a gray "Try another service,
+  or post what you need done below." (`Copy.ResultsEmptyHint`), then the post card. The skeleton `EmptyState`
+  gained an optional `Title` for empty screens that need a next step (offline it still says only "No internet").
+  Checked on the emulator (Aircon Technician in Angono).
+- **Why:** an empty screen is an invitation to act; Airbnb's no-results screen is a bold "No exact matches" plus
+  what to change. Code: `MobileAppTheme/Components/Shared/EmptyState`, `Search/SearchPage.razor`,
+  `Copy.ResultsEmpty` / `ResultsEmptyHint`, `HonorificsTests`.

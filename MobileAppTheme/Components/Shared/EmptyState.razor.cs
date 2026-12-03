@@ -6,7 +6,7 @@ namespace MobileAppTheme.Components.Shared;
 
 /// <summary>
 /// An empty list, Airbnb style: an outlined icon in a soft brand-tinted circle above a short gray line
-/// ("No messages yet…"), centered with room around it. A failed read comes back as an empty list, so while the phone
+/// ("No messages yet…"), or a bold <see cref="Title"/> over that line, centered with room around it. A failed read comes back as an empty list, so while the phone
 /// is offline (<see cref="INetworkStatus"/>) it says "No internet" instead of "nothing here", which would read as no
 /// workers, no messages or a lost post. With <see cref="OnRetry"/> it also shows Try again, and reloads by itself as
 /// soon as the connection is back.
@@ -20,6 +20,12 @@ public partial class EmptyState : ComponentBase, IDisposable
     [Parameter, EditorRequired] public string Icon { get; set; } = string.Empty;
 
     [Parameter, EditorRequired] public string Text { get; set; } = string.Empty;
+
+    /// <summary>
+    /// A bold line above <see cref="Text"/> for an empty screen that needs a next step ("No Kuyas here yet" over "Try
+    /// another service…"); then <see cref="Text"/> says what to do. Hidden while offline, like the text.
+    /// </summary>
+    [Parameter] public string? Title { get; set; }
 
     /// <summary>Reads the list again: Try again while offline, and on its own when the connection comes back.</summary>
     [Parameter] public EventCallback OnRetry { get; set; }

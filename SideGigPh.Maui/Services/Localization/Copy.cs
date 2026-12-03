@@ -139,7 +139,8 @@ public static class Copy
     public static readonly LocalizedText ResultDone = new("{0} done", "{0} tapos na");
     public static readonly LocalizedText ResultPerService = new("avg per service", "average per service");
     /// <summary>{0} = the trade's honorific, plural in English (<see cref="Honorifics"/>).</summary>
-    public static readonly LocalizedText ResultsEmpty = new("No {0} here yet… soon!", "Wala pang {0} dito… soon!");
+    public static readonly LocalizedText ResultsEmpty = new("No {0} here yet", "Wala pang {0} dito");
+    public static readonly LocalizedText ResultsEmptyHint = new("Try another service, or post what you need done below.", "Subukan ang ibang service, o i-post ang kailangan mo sa baba.");
     public static readonly LocalizedText FitsBudget = new("Fits your budget", "Pasok sa budget mo");
     public static readonly LocalizedText AboveBudget = new("Above your budget", "Lampas sa budget mo");
 
