@@ -79,6 +79,16 @@ public class MeetLocationTests
             .And.EndWith("&marker=14.529123,121.15");
     }
 
+    // The chat's map frame loads inside the app; every other web address is a page the in-app browser shows (MainPage).
+    [Fact]
+    public void OnlyTheMapFrame_IsAFrame()
+    {
+        MapLinks.IsFrame(new Uri(MapLinks.Frame(new GeoPoint(14.529123, 121.15)))).Should().BeTrue();
+        MapLinks.IsFrame(new Uri(MapLinks.Web(new GeoPoint(14.529123, 121.15)))).Should().BeFalse();
+        MapLinks.IsFrame(new Uri("https://www.openstreetmap.org/")).Should().BeFalse();
+        MapLinks.IsFrame(new Uri("https://api.tarbaho.com/api/legal/privacy")).Should().BeFalse();
+    }
+
     [Fact]
     public async Task TheBoard_SendsThePlace_OnlyFromTheHousehold_AndOnlyInThePhilippines()
     {

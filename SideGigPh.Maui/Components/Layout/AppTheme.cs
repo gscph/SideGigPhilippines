@@ -56,6 +56,16 @@ public static class AppTheme
         TermsUrl: MauiProgram.ApiUrl + "legal/terms",
         DataUrl: MauiProgram.ApiUrl + "legal/data");
 
+    /// <summary>
+    /// The Me page's "About Tarbaho" rows: the help page (<c>GET legal/help</c>, <c>docs/legal/help.md</c>), and what the
+    /// share sheet sends (a line and the landing page, which links the stores). Rating opens the Play Store (Android).
+    /// </summary>
+    public static readonly AboutLinks About = new(
+        HelpUrl: MauiProgram.ApiUrl + "legal/help",
+        ShareText: new LocalizedText(
+            "Find a skilled Kuya or Ate near you in Angono, Antipolo and Taytay, with the price shown first. Try Tarbaho: https://www.tarbaho.com",
+            "Maghanap ng skilled na Kuya o Ate malapit sa'yo sa Angono, Antipolo at Taytay, kita agad ang presyo. Subukan ang Tarbaho: https://www.tarbaho.com"));
+
     public static AppBrand Brand { get; } = new(
         "Tarbaho",
         Logo,
@@ -64,6 +74,7 @@ public static class AppTheme
             "Offer your skills, or find a Kuya or Ate nearby.",
             "Umextra para sa Pamilya — o maghanap ng Kuya o Ate malapit sa'yo."),
         Legal: Legal,
+        About: About,
         Version: BuildInfo.Current.Label,
         SplashCredit: new LocalizedText("Powered by AI", "Powered by AI"));
 }

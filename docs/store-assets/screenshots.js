@@ -113,7 +113,7 @@ const screens = [
       <div class="foot"><div class="btn">Post</div></div>`,
   },
   {
-    name: '4-worker-price', title: 'Set your own price', sub: 'Libre. Walang komisyon. Sa\'yo ang buong bayad.',
+    name: '4-worker-price', title: 'Set your own price', sub: 'Ikaw ang bahala sa presyo mo.',
     body: `<div class="status"></div>${back(45)}
       <div style="margin-top:26px" class="ill"><img src="${icon('money')}"></div>
       <div class="q">What's your usual price per service?</div><div class="why">Type one amount. Customers see it first.</div>
@@ -222,7 +222,7 @@ const tablet = [
   { name: '1-find-and-compare', title: 'Find a skilled Kuya or Ate', sub: 'See the price first, then message the one you like.', shots: ['1-seeker-start', '2-search-results'] },
   { name: '2-post-and-pick', title: 'Post what you need done', sub: 'Workers near you send their price. Pick one.', shots: ['3-post', '8-offers'] },
   { name: '3-check-and-chat', title: 'Reviews, then chat', sub: 'See what we checked. Your number stays private.', shots: ['6-worker-profile', '7-chat'] },
-  { name: '4-for-workers', title: 'Got skills? Set your price', sub: 'Libre. Walang komisyon. Sa\'yo ang buong bayad.', shots: ['4-worker-price', '5-request-offer'] },
+  { name: '4-for-workers', title: 'Got skills? Set your price', sub: 'Ikaw ang bahala sa presyo mo.', shots: ['4-worker-price', '5-request-offer'] },
 ];
 const tout = path.join(here, 'tablet');
 fs.mkdirSync(tout, { recursive: true });
