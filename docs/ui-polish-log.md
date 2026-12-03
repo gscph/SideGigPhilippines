@@ -168,3 +168,18 @@ listed here.
   people to ignore links. Code: `Professional/ProfessionalHome.razor`, `MobileAppTheme/Components/Shared/HomeSection`.
 - **Seen, not changed:** offline, these empty lines still say "Nothing near you right now" instead of "No internet"
   (they are plain text, not `EmptyState`). A later iteration.
+
+## 15. Worker home offline: no more "nothing here" that isn't true
+
+- **Before:** offline, the worker home's empty sections still said "Nothing near you right now", "They show up here
+  when a customer messages you" and "No reviews yet": a failed read comes back empty, so a worker with customers
+  waiting was told they had none (seen in iteration 14).
+- **After:** the skeleton `EmptyState` has a `Compact` mode, one gray line with no picture for a section inside a
+  page. Offline it says "Couldn't load. It comes back when you're online." / "Hindi na-load. Babalik 'to pag online
+  ka na." (`CommonCopy.SectionOffline`) with no button, and reloads the section by itself when the connection is
+  back (`OnRetry`: the feed, chats and reviews). The worker home's three empty lines use it. A first try with the full
+  "No internet…" line plus an underlined Try again under each section was honest but read as three alarms under a
+  strip that already says offline, so it was cut to one quiet line. Checked offline on the Galaxy A15.
+- **Why:** an empty state must never lie; Airbnb's offline home says it can't load, not that you have no trips. Code:
+  `MobileAppTheme/Components/Shared/EmptyState`, `CommonCopy.SectionOffline`, `Professional/ProfessionalHome.razor`,
+  MobileAppTheme README.

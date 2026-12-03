@@ -28,6 +28,14 @@ public partial class EmptyState : ComponentBase, IDisposable
     [Parameter] public string? Title { get; set; }
 
     /// <summary>
+    /// One gray line with no picture, for an empty section inside a longer page (a home section). Offline it says only
+    /// that it couldn't load (<see cref="CommonCopy.SectionOffline"/>), with no button: the page's offline strip already
+    /// explains, a page of three Try agains is noise, and the section reloads by itself when the connection is back.
+    /// Ignores <see cref="Title"/> and the next step.
+    /// </summary>
+    [Parameter] public bool Compact { get; set; }
+
+    /// <summary>
     /// The next step under the text (a "Find a worker" button). Hidden while offline, where Try again is the only
     /// thing that helps, so the screen never shows two buttons pulling different ways.
     /// </summary>

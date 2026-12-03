@@ -34,7 +34,7 @@
             }
             else if (Board.Feed.Count == 0)
             {
-                <MudText Typo="Typo.body2" Color="Color.Secondary">@T.Get(Copy.ProPostsEmpty)</MudText>
+                <EmptyState Compact="true" Icon="@Icons.Material.Outlined.Campaign" Text="@T.Get(Copy.ProPostsEmpty)" OnRetry="Board.LoadFeedAsync" />
             }
             <MudStack Spacing="0">
                 @foreach (var post in Board.Feed.Take(3))
@@ -48,7 +48,7 @@
     <HomeSection Title="@T.Get(Copy.SectionMessages)" Href="@(Workspace.Chats.Count > 0 ? ProRoutes.Inbox : null)">
         @if (Workspace.Chats.Count == 0)
         {
-            <MudText Typo="Typo.body2" Color="Color.Secondary">@T.Get(Copy.ProInboxEmpty)</MudText>
+            <EmptyState Compact="true" Icon="@Icons.Material.Outlined.ChatBubbleOutline" Text="@T.Get(Copy.ProInboxEmpty)" OnRetry="Workspace.RefreshActivityAsync" />
         }
         <MudStack Spacing="0">
             @foreach (var chat in Workspace.Chats.Take(3))
@@ -74,7 +74,7 @@
     <HomeSection Title="@T.Get(Copy.SectionReviews)" Href="@(Workspace.Reviews.Count > 0 ? ProRoutes.Reviews : null)">
         @if (Workspace.Reviews.Count == 0)
         {
-            <MudText Typo="Typo.body2" Color="Color.Secondary">@T.Get(Copy.ReviewsEmpty)</MudText>
+            <EmptyState Compact="true" Icon="@Icons.Material.Outlined.StarOutline" Text="@T.Get(Copy.ReviewsEmpty)" OnRetry="Workspace.RefreshActivityAsync" />
         }
         @foreach (var review in Workspace.Reviews.Take(2))
         {
