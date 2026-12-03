@@ -34,3 +34,13 @@ listed here.
   folding: home sections are short, and nobody looks for a hide button on a home screen.
 - **Why:** Airbnb's home rows are a heading plus "Show all"; one control, one meaning. Code:
   `MobileAppTheme/Components/Shared/HomeSection` (skeleton, so both sides' homes get it).
+
+## 4. Inbox: an unread chat stands out at a glance
+
+- **Before:** an unread chat had a red dot and its last message a little heavier, but its name and time looked the
+  same as a read one (the code's own note promised a bold name), so a full Inbox read as one gray list.
+- **After:** an unread row's name, time and last message are bold and in ink; read rows stay regular with gray time
+  and message (`ChatRow`, both sides' Inboxes and the home "Messages" section). The last message keeps one size
+  (`body2`) either way, so rows don't jump in height. New skeleton helper `.app-strong` in "MudBlazor gaps".
+- **Why:** Airbnb's and every mail app's Inbox show unread by weight, not only by a dot, which is easy to miss for
+  people who scan quickly. Code: `Components/Chats/ChatRow`, `mobile-app-theme.css`.

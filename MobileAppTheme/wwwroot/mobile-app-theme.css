@@ -537,6 +537,11 @@ body:has(.app-offline-banner) .app-chat-header {
     padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
+/* Bold text for an unread row (MudText has no weight parameter). */
+.app-strong {
+    font-weight: 700 !important;
+}
+
 /* Tab labels: small and regular, the active one a touch bolder (Airbnb's Explore / Wishlists row). */
 .app-nav-label {
     font-size: 0.6875rem !important;
