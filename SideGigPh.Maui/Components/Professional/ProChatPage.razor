@@ -65,7 +65,7 @@
     </ChildContent>
 
     <Footer>
-        @if (_chat is not null)
+        @if (_chat is not null && _loaded)
         {
             <ChatComposer @bind-Message="_message" Busy="_busy" OnSend="SendAsync" Error="@_error" />
         }

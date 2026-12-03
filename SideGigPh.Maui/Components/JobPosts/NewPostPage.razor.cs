@@ -144,6 +144,11 @@ public partial class NewPostPage : ComponentBase
 
     private void GoBack()
     {
+        if (_busy)
+        {
+            return; // a send or upload is running: keeping the form now would bring back a post that went through
+        }
+
         if (!Editing && _loaded)
         {
             Board.KeepUnsent(_draft); // an edit is dropped: the post itself still holds it; before loading, nothing to keep
@@ -237,7 +242,8 @@ public partial class NewPostPage : ComponentBase
         }
     }
 
-    private Task RemovePhotoAsync(string photoId) => Board.RemovePhotoAsync(_draft, photoId);
+    private Task RemovePhotoAsync(string photoId) =>
+        _busy ? Task.CompletedTask : Board.RemovePhotoAsync(_draft, photoId); // never mid-send or mid-upload
 
     private bool TitleMissing => !JobBoard.IsTitleOk(_draft.Title);
 
