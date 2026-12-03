@@ -18,7 +18,6 @@ public partial class PublishReadyPage : ComponentBase
     [Inject] private ProWorkspace Workspace { get; set; } = default!;
     [Inject] private SignInGate Gate { get; set; } = default!;
     [Inject] private AppText T { get; set; } = default!;
-    [Inject] private BusyIndicator Busy { get; set; } = default!;
     [Inject] private NavigationManager Nav { get; set; } = default!;
     [Inject] private TarbahoAnalytics Analytics { get; set; } = default!;
     [Inject] private ILogger<PublishReadyPage> Logger { get; set; } = default!;
@@ -70,7 +69,7 @@ public partial class PublishReadyPage : ComponentBase
         _failed = false;
         try
         {
-            var result = await Busy.RunAsync(Workspace.PublishAsync);
+            var result = await Workspace.PublishAsync();
             if (result == PublishResult.Incomplete)
             {
                 Nav.NavigateTo(OnboardingSteps.ProFirstUnansweredPath, replace: true);

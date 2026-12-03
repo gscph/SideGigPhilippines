@@ -19,8 +19,11 @@
     }
     else if (_result is null)
     {
-        <MudStack AlignItems="AlignItems.Center" Class="py-12">
-            <MudProgressCircular Indeterminate="true" Color="Color.Primary" />
+        <MudStack Spacing="0" role="status" aria-label="@T.Get(Copy.ResultsLoading)">
+            <MudSkeleton Width="60%" Height="32px" />
+            <ResultRowSkeleton />
+            <ResultRowSkeleton />
+            <ResultRowSkeleton />
         </MudStack>
     }
     else

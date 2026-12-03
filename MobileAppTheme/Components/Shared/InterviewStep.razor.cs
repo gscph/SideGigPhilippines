@@ -37,6 +37,9 @@ public partial class InterviewStep : ComponentBase
 
     [Parameter] public bool CanContinue { get; set; } = true;
 
+    /// <summary>The step is saving: Next shows a small spinner in place of its label and can't be tapped again.</summary>
+    [Parameter] public bool Busy { get; set; }
+
     /// <summary>Defaults to <c>CommonCopy.Next</c>.</summary>
     [Parameter] public string? NextLabel { get; set; }
 

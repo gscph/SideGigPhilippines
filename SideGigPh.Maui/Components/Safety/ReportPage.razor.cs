@@ -18,7 +18,6 @@ public partial class ReportPage : ComponentBase
     [Inject] private SeekerWorkspace Seeker { get; set; } = default!;
     [Inject] private ProWorkspace Pro { get; set; } = default!;
     [Inject] private AppText T { get; set; } = default!;
-    [Inject] private BusyIndicator Busy { get; set; } = default!;
     [Inject] private NavigationManager Nav { get; set; } = default!;
     [Inject] private ILogger<ReportPage> Logger { get; set; } = default!;
 
@@ -95,7 +94,7 @@ public partial class ReportPage : ComponentBase
         _error = null;
         try
         {
-            await Busy.RunAsync(send);
+            await send();
             _done = outcome;
         }
         catch (Exception ex)

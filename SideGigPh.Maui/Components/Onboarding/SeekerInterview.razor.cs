@@ -26,7 +26,6 @@ public partial class SeekerInterview : ComponentBase
     [Inject] private OtherJobNotes Notes { get; set; } = default!;
     [Inject] private AppText T { get; set; } = default!;
     [Inject] private NavigationManager Nav { get; set; } = default!;
-    [Inject] private BusyIndicator Busy { get; set; } = default!;
     [Inject] private TimeProvider Clock { get; set; } = default!;
     [Inject] private ILogger<SeekerInterview> Logger { get; set; } = default!;
     [Inject] private TarbahoAnalytics Analytics { get; set; } = default!;
@@ -241,8 +240,7 @@ public partial class SeekerInterview : ComponentBase
     }
 
     /// <summary>
-    /// The last step: the brand splash (<see cref="BusyIndicator"/>, the same one as at launch) stays up while the
-    /// answers and profile are saved, at most <see cref="OnboardingFinish.WaitLimit"/>, then the results or the post form
+    /// The last step: a skeleton of the results stands in while the answers and profile are saved, at most <see cref="OnboardingFinish.WaitLimit"/>, then the results or the post form
     /// open (<see cref="OnboardingSteps.FinishPath"/>).
     /// </summary>
     private async Task FinishAsync()
@@ -251,7 +249,7 @@ public partial class SeekerInterview : ComponentBase
         state.Role = UserRole.Seeker;
         state.SeekerFinishedAt = DateTimeOffset.Now;
         state.ResumePath = null;
-        await Busy.RunAsync(() => OnboardingFinish.WaitAsync(SaveAsync(state), Logger, Clock));
+        await OnboardingFinish.WaitAsync(SaveAsync(state), Logger, Clock);
         Nav.NavigateTo(Answers.FinishPath(), replace: true);
     }
 

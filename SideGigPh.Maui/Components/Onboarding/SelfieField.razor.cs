@@ -18,7 +18,6 @@ public partial class SelfieField : ComponentBase
 {
     [Inject] private ProWorkspace Workspace { get; set; } = default!;
     [Inject] private LocalAccount Account { get; set; } = default!;
-    [Inject] private BusyIndicator Busy { get; set; } = default!;
     [Inject] private AppText T { get; set; } = default!;
     [Inject] private IPhotoPicker Picker { get; set; } = default!;
 
@@ -27,6 +26,7 @@ public partial class SelfieField : ComponentBase
 
     private PhotoAddResult? _photoResult;
     private bool _busy;
+    private bool _uploading;
 
     // The photo whose upload failed in a way worth repeating, kept for "Try again"; null otherwise.
     private PhotoPick? _unsent;
@@ -72,24 +72,21 @@ public partial class SelfieField : ComponentBase
             return;
         }
 
-        _busy = true;
+        _busy = _uploading = true;
         try
         {
-            _photoResult = await Busy.RunAsync(async () =>
+            var result = await Workspace.SetProfilePhotoAsync(pick);
+            if (result.Added > 0)
             {
-                var result = await Workspace.SetProfilePhotoAsync(pick);
-                if (result.Added > 0)
-                {
-                    await Account.SaveProfileAsync(); // the account's one profile photo, kept with the profile
-                }
+                await Account.SaveProfileAsync(); // the account's one profile photo, kept with the profile
+            }
 
-                return result;
-            });
+            _photoResult = result;
             _unsent = _photoResult.CanRetry ? pick : null;
         }
         finally
         {
-            _busy = false;
+            _busy = _uploading = false;
         }
 
         if (_photoResult.Added > 0)

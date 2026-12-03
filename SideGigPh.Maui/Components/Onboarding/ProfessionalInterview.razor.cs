@@ -29,7 +29,6 @@ public partial class ProfessionalInterview : ComponentBase
     [Inject] private IIdentityProvider Identity { get; set; } = default!;
     [Inject] private LocalAccount Account { get; set; } = default!;
     [Inject] private ProWorkspace Workspace { get; set; } = default!;
-    [Inject] private BusyIndicator Busy { get; set; } = default!;
     [Inject] private OtherJobNotes Notes { get; set; } = default!;
     [Inject] private AppText T { get; set; } = default!;
     [Inject] private NavigationManager Nav { get; set; } = default!;
@@ -185,8 +184,8 @@ public partial class ProfessionalInterview : ComponentBase
     }
 
     /// <summary>
-    /// The pro tapped Done: the brand splash (<see cref="BusyIndicator"/>, the same one as at launch) stays up while the
-    /// answers and profile are saved and their workspace is loaded behind it, then the setup opens (the selfie,
+    /// The pro tapped Done: the button shows a spinner while the answers and profile are saved and their workspace is
+    /// loaded, then the setup opens (the selfie,
     /// then Publish: <see cref="OnboardingSteps.AfterInterviewPath"/>), or Pro home once live. It waits at most
     /// <see cref="OnboardingFinish.WaitLimit"/>, and not when a save failed: the next page loads its own data anyway.
     /// </summary>
@@ -198,7 +197,7 @@ public partial class ProfessionalInterview : ComponentBase
         }
 
         _finishing = true;
-        await Busy.RunAsync(() => OnboardingFinish.WaitAsync(SaveAndLoadHomeAsync(), Logger, Clock));
+        await OnboardingFinish.WaitAsync(SaveAndLoadHomeAsync(), Logger, Clock);
         Nav.NavigateTo(Draft.AfterInterviewPath(), replace: true);
     }
 

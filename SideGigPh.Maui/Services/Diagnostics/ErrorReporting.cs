@@ -4,15 +4,14 @@ namespace SideGigPh.Maui.Services.Diagnostics;
 
 /// <summary>
 /// Turns error reporting on when the app starts (<see cref="Start"/>, from <c>App</c>): crashes and unobserved task
-/// errors go into the <see cref="ErrorLog"/> (a crash saves it before the app closes), a loading screen up longer than
-/// <see cref="BusyIndicator.StuckAfter"/> is a <see cref="ErrorKind.Slow"/> report. A new problem is sent
+/// errors go into the <see cref="ErrorLog"/> (a crash saves it before the app closes). A new problem is sent
 /// <see cref="SendSoonAfter"/> after it is recorded (a burst is one send), and what is waiting is sent again when the
 /// app goes to the background (<see cref="AppHidden"/>), <see cref="FirstTry"/> after launch and every
 /// <see cref="Every"/> while the app is on screen (what waited offline or signed out). Errors the app logs arrive
 /// through <see cref="ErrorLogLoggerProvider"/>, every failed API call among them (<c>ApiClient</c>); screens through
 /// <c>Components/Shared/ScreenTrail</c>.
 /// </summary>
-public sealed class ErrorReporting(ErrorLog log, ErrorReportSender sender, BusyIndicator busy, AppVisibility visibility, TimeProvider clock)
+public sealed class ErrorReporting(ErrorLog log, ErrorReportSender sender, AppVisibility visibility, TimeProvider clock)
 {
     /// <summary>The first send after launch: late enough not to compete with the app's own start-up calls.</summary>
     public static readonly TimeSpan FirstTry = TimeSpan.FromSeconds(30);
@@ -33,7 +32,6 @@ public sealed class ErrorReporting(ErrorLog log, ErrorReportSender sender, BusyI
     private long _quietUntilTicks;
 
     public const string CrashSource = "Crash";
-    public const string LoadingSource = "Loading";
 
     private int _started;
 
@@ -52,9 +50,6 @@ public sealed class ErrorReporting(ErrorLog log, ErrorReportSender sender, BusyI
         };
         TaskScheduler.UnobservedTaskException += (_, e) =>
             log.Record(ErrorKind.Error, CrashSource, e.Exception.GetBaseException().Message, e.Exception);
-        busy.Stuck += _ =>
-            log.Record(ErrorKind.Slow, LoadingSource, $"The loading screen stayed up over {(int)BusyIndicator.StuckAfter.TotalSeconds} s.");
-        busy.Unstuck += waited => log.Step($"The loading screen closed after {(int)waited.TotalSeconds} s.");
         log.Recorded += () => _ = SendSoonAsync();
 
         _ = SendInTheBackgroundAsync();

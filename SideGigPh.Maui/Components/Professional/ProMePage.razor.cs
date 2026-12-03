@@ -10,8 +10,8 @@ namespace SideGigPh.Maui.Components.Professional;
 /// The pro's Me tab (also the avatar in the top bar): their photo (always a new selfie on the front camera, never one
 /// from the gallery), their profile level (red, green,
 /// verified blue), Edit listing and Publish, the amber badge reminder, rows for work photos and badges
-/// each with its mark (<see cref="ProfileProgress"/>), their card exactly as customers see
-/// it, the switch to the customer side (<c>SwitchSideRow</c>),
+/// each with its mark (<see cref="ProfileProgress"/>), their search result exactly as customers see it
+/// (<see cref="Shared.ListingPreview"/>), the switch to the customer side (<c>SwitchSideRow</c>),
 /// then the shared <see cref="Shared.MePage"/> parts (language, Delete account).
 /// </summary>
 public partial class ProMePage : ComponentBase
@@ -20,11 +20,11 @@ public partial class ProMePage : ComponentBase
     [Inject] private ProBadges Badges { get; set; } = default!;
     [Inject] private LocalAccount Account { get; set; } = default!;
     [Inject] private AppText T { get; set; } = default!;
-    [Inject] private BusyIndicator Busy { get; set; } = default!;
     [Inject] private IPhotoPicker Picker { get; set; } = default!;
 
     private PhotoAddResult? _photoResult;
     private bool _busy;
+    private bool _uploading;
 
     /// <summary>Where the profile stands: the level under the name, the mark on each row, the badge reminder.</summary>
     private ProfileProgress Progress => ProfileProgress.Of(Workspace, Badges);
@@ -52,28 +52,27 @@ public partial class ProMePage : ComponentBase
         _busy = true;
         try
         {
-            // The camera shows over the page; the splash covers only the upload.
+            // The camera shows over the page; the button's spinner covers only the upload.
             var selfie = await Picker.TakeSelfieAsync();
             if (selfie.Status != PhotoPickStatus.Picked)
             {
-                _photoResult = PhotoAddResult.From(selfie.Status); // nothing to upload: no splash
+                _photoResult = PhotoAddResult.From(selfie.Status); // nothing to upload
                 return;
             }
 
-            _photoResult = await Busy.RunAsync(async () =>
+            _uploading = true;
+            StateHasChanged();
+            var result = await Workspace.SetProfilePhotoAsync(selfie);
+            if (result.Added > 0)
             {
-                var result = await Workspace.SetProfilePhotoAsync(selfie);
-                if (result.Added > 0)
-                {
-                    await Account.SaveProfileAsync(); // the account's one profile photo, kept with the profile
-                }
+                await Account.SaveProfileAsync(); // the account's one profile photo, kept with the profile
+            }
 
-                return result;
-            });
+            _photoResult = result;
         }
         finally
         {
-            _busy = false;
+            _busy = _uploading = false;
         }
     }
 }

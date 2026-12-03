@@ -15,7 +15,6 @@ public partial class WriteReviewPage : ComponentBase
 {
     [Inject] private SeekerWorkspace Workspace { get; set; } = default!;
     [Inject] private AppText T { get; set; } = default!;
-    [Inject] private BusyIndicator Busy { get; set; } = default!;
     [Inject] private NavigationManager Nav { get; set; } = default!;
 
     [Parameter] public string Id { get; set; } = string.Empty;
@@ -31,7 +30,7 @@ public partial class WriteReviewPage : ComponentBase
     private string? _name;
     private bool _busy;
 
-    private bool CanSubmit => _rating > 0 && (_name?.Trim().Length ?? 0) >= 2 && !_busy && !RudeWords.In(_comment) && !RudeWords.In(_name);
+    private bool CanSubmit => _rating > 0 && (_name?.Trim().Length ?? 0) >= 2 && !RudeWords.In(_comment) && !RudeWords.In(_name);
 
     protected override async Task OnInitializedAsync()
     {
@@ -64,7 +63,7 @@ public partial class WriteReviewPage : ComponentBase
         _busy = true;
         try
         {
-            if (await Busy.RunAsync(() => Workspace.SubmitReviewAsync(_pro!, _rating, _comment, _name!)))
+            if (await Workspace.SubmitReviewAsync(_pro!, _rating, _comment, _name!))
             {
                 Nav.NavigateTo(SeekerRoutes.Reviews, replace: true);
             }

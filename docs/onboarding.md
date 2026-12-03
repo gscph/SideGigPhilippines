@@ -196,7 +196,7 @@ Thumbtack, TaskRabbit, Upwork and Carousell weren't reachable on Page Flows. The
 ### Routes
 | Route | Component | Role |
 |-------|-----------|------|
-| `/` | `Onboarding/LaunchRouter` | Loads `IOnboardingStore`, applies the language and redirects to `/start`, `/start/role`, the resume step, `/seeker` or `/professional`. The splash shows at once only on the app's first visit (after `index.html`'s); the language and sign-in pass through here too, and then it shows only past `BusyOverlay.ShowAfter` (300 ms), so a quick hop never flashes it. |
+| `/` | `Onboarding/LaunchRouter` | Loads `IOnboardingStore`, applies the language and redirects to `/start`, `/start/role`, the resume step, `/seeker` or `/professional`. The splash shows at once only on the app's first visit (after `index.html`'s); the language and sign-in pass through here too, and then it shows only past `ShowSplashAfter` (300 ms), so a quick hop never flashes it. |
 | `/start` | `Onboarding/LanguagePage` | English / Taglish. |
 | `/start/role` | `Onboarding/RolePage` | Seeker / Professional fork. |
 | `/start/seeker/{step?}` | `Onboarding/SeekerInterview` | S1–S6, plus the loader at step 7. |
@@ -215,7 +215,7 @@ Thumbtack, TaskRabbit, Upwork and Carousell weren't reachable on Page Flows. The
 | `/verify/phone` | `Auth/AddPhonePage` (skeleton) | Adds a verified number to a Google account, before Publish (never asked of Seekers). |
 
 ### Components
-- **Shared (generic):** `InterviewStep` (back, progress, title, why, note, sticky Next), `ChoiceTiles` (single/multi icon tiles), the brand splash at the end (`Busy.RunAsync`), `ProCard`, `MePage` (+ `LanguagePicker`, `ConfirmActionCard`).
+- **Shared (generic):** `InterviewStep` (back, progress, title, why, note, sticky Next), `ChoiceTiles` (single/multi icon tiles), Done's spinner at the end (`InterviewStep.Busy`), `ListingPreview` (the worker's own `ResultRow`), `MePage` (+ `LanguagePicker`, `ConfirmActionCard`).
 - **Onboarding:** `LaunchRouter`, `LanguagePage`, `RolePage`, `SeekerInterview`, `ProfessionalInterview`, `ListingPreview`.
 - **Layout:** `AppShell` (`AppTopBar`, `AppBottomNav`, `AppNavItem`), used by `ProLayout` and `SeekerLayout`.
 - **Search:** `SearchPage`, `SearchBox`, `FilterMenu`, `ResultGroup`, `ResultCard`, `PublicProfilePage` (`FilterMenu` is in Shared); ranking in `Services/Search`.

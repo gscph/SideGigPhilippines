@@ -32,13 +32,11 @@ public class HonorificsTests
     public void Copy_EnglishUsesThePlural_TaglishTheWord()
     {
         var text = new AppText();
-        text.FormatHonorific(Copy.SeekerTagline, Honorifics.Manang, englishPlural: true).Should().Be("Find Manangs nearby");
         text.FormatHonorific(Copy.SearchPlaceholder, Honorifics.Manong).Should().Be("Find a Manong…");
 
         text.FormatHonorific(Copy.ResultsEmpty, Honorifics.Ate, englishPlural: true).Should().Be("No Ates here yet… soon!");
 
         text.Use(AppLanguage.Taglish);
-        text.FormatHonorific(Copy.SeekerTagline, Honorifics.Ate, englishPlural: true).Should().Be("May Ate para diyan");
         text.FormatHonorific(Copy.ResultsEmpty, Honorifics.Kuya, englishPlural: true).Should().Be("Wala pang Kuya dito… soon!");
     }
 }

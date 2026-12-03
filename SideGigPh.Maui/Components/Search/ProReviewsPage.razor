@@ -8,7 +8,19 @@
 
     @if (_loading)
     {
-        @* The brand splash (BusyOverlay) covers a slow load. *@
+        <MudStack Spacing="4" role="status" aria-label="@T.Get(Copy.ReviewsLoading)">
+            <MudSkeleton Width="50%" Height="36px" />
+            @for (var i = 0; i < 3; i++)
+            {
+                <MudStack Row="true" Spacing="3" AlignItems="AlignItems.Center">
+                    <MudSkeleton SkeletonType="SkeletonType.Circle" Width="40px" Height="40px" />
+                    <MudStack Spacing="1" Class="flex-1">
+                        <MudSkeleton Width="40%" />
+                        <MudSkeleton Width="90%" />
+                    </MudStack>
+                </MudStack>
+            }
+        </MudStack>
     }
     else if (_reviews.Count == 0)
     {

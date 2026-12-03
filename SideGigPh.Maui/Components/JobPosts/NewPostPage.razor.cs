@@ -26,7 +26,6 @@ public partial class NewPostPage : ComponentBase
     [Inject] private JobBoard Board { get; set; } = default!;
     [Inject] private SeekerWorkspace Workspace { get; set; } = default!;
     [Inject] private IPhotoPicker Picker { get; set; } = default!;
-    [Inject] private BusyIndicator Busy { get; set; } = default!;
     [Inject] private NavigationManager Nav { get; set; } = default!;
     [Inject] private AppText T { get; set; } = default!;
     [Inject] private ChatAlerts Alerts { get; set; } = default!;
@@ -56,6 +55,8 @@ public partial class NewPostPage : ComponentBase
     private MudTextField<string>? _description;
     private bool _loaded; // the post (Edit) or the last search's answers are in the draft
     private bool _busy;
+    private bool _uploading;
+    private bool _sending;
     private bool _failed;
 
     public override Task SetParametersAsync(ParameterView parameters)
@@ -214,7 +215,7 @@ public partial class NewPostPage : ComponentBase
     private string SheetTitle(PostPart part) =>
         _jobsStep && ReferenceData.FindTrade(_draft.CategoryId) is { } trade ? T.Get(trade.Label) : T.PostSheetTitle(part);
 
-    // The phone's photo picker shows over the page; the splash covers only the upload.
+    // The phone's photo picker shows over the page; the button's spinner covers only the upload.
     private async Task AddPhotosAsync()
     {
         if (_busy)
@@ -226,11 +227,13 @@ public partial class NewPostPage : ComponentBase
         try
         {
             var pick = await Picker.PickAsync(JobBoard.PhotoRoom(_draft));
-            _photoResult = await Busy.RunAsync(() => Board.AddPhotosAsync(_draft, pick));
+            _uploading = pick.Status == PhotoPickStatus.Picked;
+            StateHasChanged();
+            _photoResult = await Board.AddPhotosAsync(_draft, pick);
         }
         finally
         {
-            _busy = false;
+            _busy = _uploading = false;
         }
     }
 
@@ -267,13 +270,13 @@ public partial class NewPostPage : ComponentBase
             return;
         }
 
-        _busy = true;
+        _busy = _sending = true;
         _failed = false;
         try
         {
             if (Editing)
             {
-                switch (await Busy.RunAsync(() => Board.SaveEditAsync(_draft)))
+                switch (await Board.SaveEditAsync(_draft))
                 {
                     case JobPostResult.Posted:
                         Nav.NavigateTo(JobPostRoutes.Mine, replace: true);
@@ -287,7 +290,7 @@ public partial class NewPostPage : ComponentBase
                 }
             }
 
-            if (await Busy.RunAsync(() => Board.PostAsync(_draft)) == JobPostResult.Posted)
+            if (await Board.PostAsync(_draft) == JobPostResult.Posted)
             {
                 await Workspace.RememberPostAsync(_draft);
                 // Now there are offers to wait for: allow notifications (asked once; the system remembers).
@@ -300,7 +303,7 @@ public partial class NewPostPage : ComponentBase
         }
         finally
         {
-            _busy = false;
+            _busy = _sending = false;
         }
     }
 }

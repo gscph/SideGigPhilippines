@@ -14,7 +14,6 @@ public partial class SuggestPage : ComponentBase
 {
     [Inject] private FeedbackBoard Board { get; set; } = default!;
     [Inject] private AppText T { get; set; } = default!;
-    [Inject] private BusyIndicator Busy { get; set; } = default!;
     [Inject] private NavigationManager Nav { get; set; } = default!;
     [Inject] private ILogger<SuggestPage> Logger { get; set; } = default!;
 
@@ -92,7 +91,7 @@ public partial class SuggestPage : ComponentBase
         _failed = false;
         try
         {
-            await Busy.RunAsync(work);
+            await work();
         }
         catch (Exception ex)
         {

@@ -5,7 +5,13 @@
             <PhotoTile Url="@photo.Url" CanRemove="CanRemove" OnRemove="() => OnRemove.InvokeAsync(photo.Id)" />
         </MudItem>
     }
-    @for (var slot = 0; slot < EmptySlots; slot++)
+    @if (Uploading && EmptySlots > 0)
+    {
+        <MudItem xs="6" role="listitem">
+            <MudSkeleton SkeletonType="SkeletonType.Rectangle" Width="100%" Class="photo-slot-skeleton" aria-label="@T.Get(Copy.PhotoUploading)" />
+        </MudItem>
+    }
+    @for (var slot = Uploading ? 1 : 0; slot < EmptySlots; slot++)
     {
         <MudItem xs="6" role="listitem">
             <MudButton Variant="Variant.Outlined" Color="Color.Dark" FullWidth="true" Class="photo-slot-add"

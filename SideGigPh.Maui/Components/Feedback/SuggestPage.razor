@@ -3,7 +3,7 @@
 @if (_step == Step.Write)
 {
     <InterviewStep Title="@T.Get(Copy.SuggestTitle)" Illustration="@AppImages.Idea" Why="@T.Get(Copy.SuggestWhy)"
-                   OnBack="GoBack" OnNext="CheckAsync" CanContinue="@(CanSend && !_busy)">
+                   OnBack="GoBack" OnNext="CheckAsync" CanContinue="CanSend" Busy="_busy">
         <MudStack Spacing="3">
             <MudTextField T="string" @bind-Value="_title" Immediate="true" Variant="Variant.Filled" Underline="false" Class="app-field"
                           MaxLength="@FeedbackBoard.MaxTitle" Label="@T.Get(Copy.SuggestLabel)" Placeholder="@T.Get(Copy.SuggestPlaceholder)"
@@ -21,7 +21,7 @@
 else if (_step == Step.Similar)
 {
     <InterviewStep Title="@T.Get(Copy.SuggestSimilarTitle)" Illustration="@AppImages.Unsure" Why="@T.Get(Copy.SuggestSimilarWhy)"
-                   OnBack="@(() => _step = Step.Write)" OnNext="PostAsync" NextLabel="@T.Get(Copy.SuggestDifferent)" CanContinue="@(!_busy)">
+                   OnBack="@(() => _step = Step.Write)" OnNext="PostAsync" NextLabel="@T.Get(Copy.SuggestDifferent)" Busy="_busy">
         <MudText Typo="Typo.body1" Align="Align.Center">@T.Format(Copy.SuggestYours, _title?.Trim() ?? string.Empty)</MudText>
         <MudStack Spacing="3">
             @foreach (var post in _similar)

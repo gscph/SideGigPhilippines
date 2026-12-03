@@ -15,7 +15,6 @@ public partial class MePage : ComponentBase
 {
     [Inject] private IAppAccount Account { get; set; } = default!;
     [Inject] private AppText T { get; set; } = default!;
-    [Inject] private BusyIndicator Busy { get; set; } = default!;
     [Inject] private NavigationManager Nav { get; set; } = default!;
     [Inject] private AppBrand Brand { get; set; } = default!;
 
@@ -38,7 +37,7 @@ public partial class MePage : ComponentBase
         _deleteError = null;
         try
         {
-            await Busy.RunAsync(Account.DeleteAccountAsync);
+            await Account.DeleteAccountAsync();
         }
         catch (Exception)
         {

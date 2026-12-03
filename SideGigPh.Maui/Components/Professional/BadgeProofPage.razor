@@ -58,7 +58,7 @@
             <MudButton Variant="Variant.Filled" Color="Color.Primary" Size="Size.Large" FullWidth="true"
                        StartIcon="@Icons.Material.Rounded.PhotoCamera"
                        Disabled="@(_busy || !_consent)" OnClick="SendAsync">
-                @T.Get(Copy.BadgeTakePhoto)
+                <BusyText Busy="_uploading" Text="@T.Get(Copy.BadgeTakePhoto)" />
             </MudButton>
         </MudPaper>
     }

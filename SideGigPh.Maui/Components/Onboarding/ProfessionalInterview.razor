@@ -70,7 +70,7 @@
 
         case ProStep.Preview:
             <InterviewStep Illustration="@AppImages.Preview" Title="@T.Get(Copy.ProPreviewTitle)" Why="@T.Get(Copy.ProPreviewWhy)" Progress="Progress"
-                           OnBack="GoBack" OnNext="FinishAsync" NextLabel="@T.Get(Copy.ProPreviewConfirm)">
+                           OnBack="GoBack" OnNext="FinishAsync" NextLabel="@T.Get(Copy.ProPreviewConfirm)" Busy="_finishing">
                 <ListingPreview Listing="Workspace.Listing" />
             </InterviewStep>
             break;

@@ -26,6 +26,9 @@ public partial class WorkPhotoGrid : ComponentBase
     /// <summary>The "Add" slots are off while a pick or upload is running.</summary>
     [Parameter] public bool Disabled { get; set; }
 
+    /// <summary>A photo is on its way to the server: the first empty slot shows a gray skeleton tile.</summary>
+    [Parameter] public bool Uploading { get; set; }
+
     /// <summary>An empty slot was tapped.</summary>
     [Parameter] public EventCallback OnAdd { get; set; }
 

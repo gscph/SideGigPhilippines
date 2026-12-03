@@ -61,7 +61,15 @@
             break;
 
         case SeekerStep.Finding:
-            @* Nothing of its own: the brand splash (BusyOverlay) covers it while the answers are saved. *@
+            @* The results' shape in gray while the answers are saved, then the results or the post form open. *@
+            <MudContainer MaxWidth="MaxWidth.Small" Class="pa-4">
+                <MudStack Spacing="0" role="status" aria-label="@T.Get(Copy.ResultsLoading)">
+                    <MudSkeleton Width="60%" Height="32px" />
+                    <ResultRowSkeleton />
+                    <ResultRowSkeleton />
+                    <ResultRowSkeleton />
+                </MudStack>
+            </MudContainer>
             break;
     }
 }

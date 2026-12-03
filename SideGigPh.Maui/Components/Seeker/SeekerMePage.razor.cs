@@ -16,7 +16,6 @@ public partial class SeekerMePage : ComponentBase
 {
     [Inject] private SeekerWorkspace Workspace { get; set; } = default!;
     [Inject] private LocalAccount Account { get; set; } = default!;
-    [Inject] private BusyIndicator Busy { get; set; } = default!;
     [Inject] private AppText T { get; set; } = default!;
     [Inject] private IOnboardingStore Store { get; set; } = default!;
 
@@ -57,16 +56,13 @@ public partial class SeekerMePage : ComponentBase
         _busy = true;
         try
         {
-            _photoResult = await Busy.RunAsync(async () =>
+            var result = await Workspace.ChangeProfilePhotoAsync();
+            if (result.Added > 0)
             {
-                var result = await Workspace.ChangeProfilePhotoAsync();
-                if (result.Added > 0)
-                {
-                    await Account.SaveProfileAsync(); // the account's one profile photo, kept with the profile
-                }
+                await Account.SaveProfileAsync(); // the account's one profile photo, kept with the profile
+            }
 
-                return result;
-            });
+            _photoResult = result;
         }
         finally
         {

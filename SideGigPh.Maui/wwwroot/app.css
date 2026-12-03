@@ -119,6 +119,13 @@
     border-radius: 12px !important;
 }
 
+/* WorkPhotoGrid: the gray tile standing in for a photo while it uploads, the same square as a slot. */
+.photo-slot-skeleton {
+    aspect-ratio: 1;
+    height: auto !important;
+    border-radius: 12px !important;
+}
+
 /* Remove button over the corner of a work photo. */
 .photo-remove {
     position: absolute;
