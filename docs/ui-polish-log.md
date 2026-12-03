@@ -107,3 +107,15 @@ listed here.
   Checked on the emulator: opening from a chat and Back to it.
 - **Why:** Airbnb's listing page hides the tabs so the photos and the one action (Reserve) own the screen; ours is
   Contact. Code: `Search/PublicProfilePage`, `Search/ProfileFooter`, CLAUDE.md, docs/architecture.md.
+
+## 10. Recent searches: each row shows its job's picture
+
+- **Before:** every recent search on Seeker home opened with the same gray clock icon, so three rows read as one
+  repeated line, right under trade tiles and a post card that each have their own picture.
+- **After:** each row leads with its job's own picture (the trade's when the search had no job, the plus for
+  "Others") in the same soft gray rounded tile as the post card above it (`category-icon`), then the job and the
+  town; "Post" stays on the right. Checked on the emulator (Aircon cleaning, Pest Control, Aircon Technician).
+- **Why:** Airbnb's recent searches lead with a picture of the place, not a generic history icon; a picture per job
+  lets people who read little find their last search at a glance. Code: `Seeker/RecentSearchRow`.
+- **Merged first:** origin/main's skeleton loading (#146); the full-screen profile (iteration 9) now shows
+  `ProfileSkeleton` while it loads.
