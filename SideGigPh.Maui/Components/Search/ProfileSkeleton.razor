@@ -1,0 +1,19 @@
+@* The profile page's shape in gray while it loads: round photo, name, trade line, stat row, then sections. *@
+<MudStack Spacing="5" AlignItems="AlignItems.Center" Class="pt-2" role="status" aria-label="@T.Get(Copy.ProfileLoading)">
+    <MudSkeleton SkeletonType="SkeletonType.Circle" Width="96px" Height="96px" />
+    <MudStack Spacing="1" AlignItems="AlignItems.Center" Class="mud-width-full">
+        <MudSkeleton Width="50%" Height="36px" />
+        <MudSkeleton Width="70%" />
+    </MudStack>
+    <MudStack Row="true" Spacing="4" Justify="Justify.Center" Class="mud-width-full">
+        <MudSkeleton Width="56px" Height="32px" />
+        <MudSkeleton Width="56px" Height="32px" />
+        <MudSkeleton Width="56px" Height="32px" />
+    </MudStack>
+    <MudStack Spacing="1" Class="mud-width-full">
+        <MudSkeleton Width="45%" Height="28px" />
+        <MudSkeleton Width="90%" />
+        <MudSkeleton Width="80%" />
+    </MudStack>
+    <MudSkeleton SkeletonType="SkeletonType.Rectangle" Height="120px" Class="mud-width-full app-rounded" />
+</MudStack>

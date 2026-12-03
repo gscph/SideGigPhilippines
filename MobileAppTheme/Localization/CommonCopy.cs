@@ -16,18 +16,6 @@ public static class CommonCopy
     public static readonly LocalizedText Close = new("Close", "Isara");
     public static readonly LocalizedText Progress = new("Progress", "Progress");
 
-    // --- Busy overlay (rotates while the app waits on something) ----------
-    public static readonly LocalizedText BusyWorking = new("Working on it…", "Ginagawa na…");
-    public static readonly LocalizedText BusyThinking = new("Thinking…", "Nag-iisip…");
-    public static readonly LocalizedText BusyProcessing = new("Processing…", "Pinoproseso…");
-    public static readonly LocalizedText BusyConnecting = new("Connecting…", "Kumokonekta…");
-    public static readonly LocalizedText BusySending = new("Sending…", "Pinapadala…");
-    public static readonly LocalizedText BusyChecking = new("Checking…", "Chine-check…");
-    public static readonly LocalizedText BusySaving = new("Saving…", "Sine-save…");
-    public static readonly LocalizedText BusyTidying = new("Tidying up…", "Inaayos…");
-    public static readonly LocalizedText BusyAlmost = new("Almost there…", "Malapit na…");
-    public static readonly LocalizedText BusyHangTight = new("Hang tight…", "Sandali lang…");
-
     // --- Not found page ---------------------------------------------------
     public static readonly LocalizedText NotFoundTitle = new("Not Found", "Wala dito");
     public static readonly LocalizedText NotFoundBody = new(
@@ -64,9 +52,6 @@ public static class CommonCopy
     public static readonly LocalizedText TryAgain = new("Try again", "Subukan ulit");
     public static readonly LocalizedText LoadMoreFailed = new("Couldn't load more. Check your signal.", "Hindi na-load ang iba. I-check ang signal mo.");
     public static readonly LocalizedText Offline = new("You're offline. Some things won't load.", "Offline ka. May mga hindi maglo-load.");
-    /// <summary>The busy splash's line once a wait passes BusyOverlay.SlowAfter (online / offline).</summary>
-    public static readonly LocalizedText BusySlow = new("Slow connection. Still working on it…", "Mabagal ang connection. Tuloy pa rin…");
-    public static readonly LocalizedText BusyOffline = new("No internet. Waiting for the connection…", "Walang internet. Hinihintay ang connection…");
 
     // --- Legal pages (AppBrand.Legal) --------------------------------------
     public static readonly LocalizedText LegalTitle = new("Privacy and terms", "Privacy at terms");

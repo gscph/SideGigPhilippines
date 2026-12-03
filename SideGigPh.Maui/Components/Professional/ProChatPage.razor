@@ -24,7 +24,11 @@
     </Header>
 
     <ChildContent>
-        @if (_chat is not null)
+        @if (_chat is null)
+        {
+            <ChatSkeleton />
+        }
+        else
         {
             @if (_canContact)
             {
@@ -53,11 +57,15 @@
                 <ChatMessages Messages="_history.Messages" MyId="@Workspace.MyId" Place="_job?.MeetPoint"
                               PlaceLabel="@T.Format(Copy.PinLabel, T.SeekerName(_chat))" />
             }
+            else
+            {
+                <ChatSkeleton />
+            }
         }
     </ChildContent>
 
     <Footer>
-        @if (_chat is not null)
+        @if (_chat is not null && _loaded)
         {
             <ChatComposer @bind-Message="_message" Busy="_busy" OnSend="SendAsync" Error="@_error" />
         }

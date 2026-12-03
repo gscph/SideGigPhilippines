@@ -1,0 +1,18 @@
+@* The worker's own row shown the way a customer meets it: inside the search results, drawn by the same ResultRow.
+   Gray skeleton rows stand in for other workers; we never show invented competitors. *@
+<MudStack Spacing="2">
+    <MudPaper Outlined="true" Elevation="0" Class="rounded-pill px-4 py-2">
+        <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2">
+            <MudIcon Icon="@Icons.Material.Rounded.Search" Size="Size.Small" Color="Color.Secondary" aria-hidden="true" />
+            <MudText Typo="Typo.body2" Color="Color.Secondary" Class="one-line">@SearchText</MudText>
+        </MudStack>
+    </MudPaper>
+
+    <MudStack Spacing="0" role="list" aria-label="@T.Get(Copy.ProPreviewTitle)">
+        <ResultRowSkeleton Animated="false" />
+        <MudPaper Elevation="0" Class="own-listing app-rounded px-3 my-2">
+            <ResultRow Hit="Hit" Request="Request" Preview="true" />
+        </MudPaper>
+        <ResultRowSkeleton Animated="false" Divider="false" />
+    </MudStack>
+</MudStack>

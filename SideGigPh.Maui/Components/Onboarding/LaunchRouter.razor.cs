@@ -23,7 +23,10 @@ public partial class LaunchRouter : ComponentBase, IDisposable
     [Inject] private NavigationManager Nav { get; set; } = default!;
     [Inject] private INetworkStatus Network { get; set; } = default!;
 
-    /// <summary>The main splash line, the same as the busy splash's first: "AI-assisted ID checks".</summary>
+    /// <summary>A later visit shows the splash only when routing takes this long, so a quick hop never flashes it.</summary>
+    private static readonly TimeSpan ShowSplashAfter = TimeSpan.FromMilliseconds(300);
+
+    /// <summary>The splash line: "AI-assisted ID checks".</summary>
     private static LocalizedText MainLine => Copy.TrustTagline;
 
     // The listing restore got no answer: the no-internet screen shows instead of the splash.
@@ -55,7 +58,7 @@ public partial class LaunchRouter : ComponentBase, IDisposable
     {
         try
         {
-            await Task.Delay(BusyOverlay.ShowAfter, _leaving.Token);
+            await Task.Delay(ShowSplashAfter, _leaving.Token);
             _showSplash = true;
             await InvokeAsync(StateHasChanged);
         }

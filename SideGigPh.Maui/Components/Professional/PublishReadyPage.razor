@@ -3,8 +3,8 @@
 @if (_loaded)
 {
     <InterviewStep Illustration="@AppImages.Publish" Title="@T.Get(Copy.PublishTitle)" Why="@T.Get(Copy.PublishWhy)" Progress="Progress"
-                   OnBack="GoBack" OnNext="PublishAsync" NextLabel="@T.Get(Copy.PublishReady)" CanContinue="@(!_busy)">
-        <ProCard Listing="Workspace.Listing" Class="own-listing" />
+                   OnBack="GoBack" OnNext="PublishAsync" NextLabel="@T.Get(Copy.PublishReady)" Busy="_busy">
+        <ListingPreview Listing="Workspace.Listing" />
         @if (_problem is not null)
         {
             <MudAlert Severity="Severity.Error" Dense="true" role="alert">@T.Get(_problem)</MudAlert>

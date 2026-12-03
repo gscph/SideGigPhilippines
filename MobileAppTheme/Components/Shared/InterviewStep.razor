@@ -1,6 +1,6 @@
 <MudContainer MaxWidth="MaxWidth.Small" Gutters="false">
     <MudStack HtmlTag="section" Spacing="0" Class="full-screen">
-        <SheetHeader OnBack="OnBack" Divider="false">
+        <SheetHeader OnBack="BackCallback" Divider="false">
             @if (Progress > 0)
             {
                 <MudProgressLinear Value="Percent" Color="Color.Primary" Size="Size.Small" Rounded="true" Class="mud-width-full"
@@ -36,8 +36,8 @@
         {
             <MudPaper Square="true" Elevation="0" Class="sticky-footer px-6 py-4 border-t border-solid mud-border-lines-default">
                 <MudButton Variant="Variant.Filled" Color="Color.Primary" Size="Size.Large" FullWidth="true"
-                           Disabled="!CanContinue" OnClick="@(() => OnNext.InvokeAsync())">
-                    @(NextLabel ?? T.Get(CommonCopy.Next))
+                           Disabled="!CanContinue" OnClick="NextAsync">
+                    <BusyText Busy="Busy" Text="@(NextLabel ?? T.Get(CommonCopy.Next))" />
                 </MudButton>
             </MudPaper>
         }

@@ -3,7 +3,7 @@
 @if (_done is null)
 {
     <InterviewStep Title="@T.Get(Copy.ReportTitle)" Illustration="@AppImages.Report" Why="@T.Get(Copy.ReportWhy)" Note="@T.Get(Copy.ReportEmergency)"
-                   OnBack="GoBack" OnNext="SendAsync" NextLabel="@T.Get(Copy.ReportSend)" CanContinue="@(_reason is not null && !_busy)">
+                   OnBack="GoBack" OnNext="SendAsync" NextLabel="@T.Get(Copy.ReportSend)" CanContinue="@(_reason is not null)" Busy="_busy">
         <ChoiceTiles Items="Reasons" SelectedIds="@(_reason is null ? [] : [_reason])" OnPick="id => _reason = id" />
         <MudTextField T="string" @bind-Value="_note" Immediate="true" Variant="Variant.Filled" Underline="false" Class="app-field" Lines="3"
                       MaxLength="500" Label="@T.Get(Copy.ReportNote)" />
