@@ -19,10 +19,16 @@ namespace SideGigPh.Maui
         /// <summary>
         /// A web link outside the app (the legal pages, help) opens in the in-app browser over the app
         /// (<see cref="IDeviceLinks.OpenPageAsync"/>), not the phone's browser app, so the person stays in Tarbaho.
-        /// Other links (tel:, market:…) keep the WebView's default: the phone's own app.
+        /// The chat's small map (<see cref="MapLinks.IsFrame"/>) loads in place. Other links keep the WebView's default.
         /// </summary>
         private static void OpenWebPagesInApp(object? sender, UrlLoadingEventArgs e)
         {
+            if (MapLinks.IsFrame(e.Url))
+            {
+                e.UrlLoadingStrategy = UrlLoadingStrategy.OpenInWebView; // the small map in a chat (MapFrame), in place
+                return;
+            }
+
             if (e.UrlLoadingStrategy != UrlLoadingStrategy.OpenExternally || e.Url.Scheme is not ("https" or "http")
                 || IPlatformApplication.Current?.Services.GetService<IDeviceLinks>() is not { } links)
             {

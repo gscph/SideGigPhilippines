@@ -36,6 +36,11 @@ public static class MapLinks
         return $"https://www.openstreetmap.org/export/embed.html?bbox={box}&layer=mapnik&marker={Number(at.Latitude)},{Number(at.Longitude)}";
     }
 
+    /// <summary>Whether <paramref name="url"/> is a <see cref="Frame"/> map: the app's web view must load it in place, never
+    /// hand it to a browser (iOS asks the app about a frame's page too).</summary>
+    public static bool IsFrame(Uri url) =>
+        url.Host == "www.openstreetmap.org" && url.AbsolutePath == "/export/embed.html";
+
     private static string Coordinates(GeoPoint point) => $"{Number(point.Latitude)},{Number(point.Longitude)}";
 
     private static string Number(double degrees) => Math.Round(degrees, 6).ToString(CultureInfo.InvariantCulture);

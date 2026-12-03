@@ -7,7 +7,7 @@ namespace MobileAppTheme.Services.Local;
 
 /// <summary>
 /// <see cref="IDeviceLinks"/> with MAUI Essentials: <see cref="Browser"/> in <see cref="BrowserLaunchMode.SystemPreferred"/>
-/// (the in-app browser), <see cref="Launcher"/> for the Play Store's <c>market://</c> link, <see cref="Share"/> for the
+/// (the in-app browser), <see cref="Launcher"/> for the Play Store's page (the Play Store app opens it), <see cref="Share"/> for the
 /// share sheet. Rating is Android only until the app has an App Store id.
 /// </summary>
 public sealed class DeviceLinks(ILogger<DeviceLinks> logger) : IDeviceLinks
@@ -43,18 +43,19 @@ public sealed class DeviceLinks(ILogger<DeviceLinks> logger) : IDeviceLinks
             return false;
         }
 
-        var package = AppInfo.Current.PackageName;
+        // The store's web address, not market://: the Play Store app owns it and opens straight away, where market://
+        // makes a Samsung phone ask "Galaxy Store or Play Store?" (Tarbaho isn't in the Galaxy Store).
+        var store = new Uri($"https://play.google.com/store/apps/details?id={AppInfo.Current.PackageName}");
         try
         {
-            return await MainThread.InvokeOnMainThreadAsync(() => Launcher.Default.OpenAsync(new Uri($"market://details?id={package}")));
+            return await MainThread.InvokeOnMainThreadAsync(() => Launcher.Default.OpenAsync(store));
         }
         catch (Exception ex)
         {
-            // No Play Store app (an emulator, a phone without Google): its web page instead.
-            logger.LogWarning(ex, "The Play Store app didn't open; showing the store's web page.");
+            logger.LogWarning(ex, "The Play Store didn't open; showing the store's web page in the app.");
         }
 
-        return await OpenPageAsync(new Uri($"https://play.google.com/store/apps/details?id={package}"));
+        return await OpenPageAsync(store);
     }
 
     public async Task<bool> ShareAsync(string title, string text)

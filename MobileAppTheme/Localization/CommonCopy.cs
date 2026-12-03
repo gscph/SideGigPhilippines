@@ -81,7 +81,7 @@ public static class CommonCopy
     public static readonly LocalizedText AboutHelp = new("Help and common questions", "Tulong at mga madalas itanong");
     public static readonly LocalizedText AboutShare = new("Share {0} with friends", "I-share ang {0} sa mga kaibigan");
     public static readonly LocalizedText AboutRate = new("Rate {0}", "I-rate ang {0}");
-    public static readonly LocalizedText AboutRateHint = new("Your review helps others find us", "Makakatulong ang review mo para makita kami ng iba");
+    public static readonly LocalizedText AboutRateHint = new("Your review helps others find us", "Para mas makita kami ng iba");
     public static readonly LocalizedText AboutLinkFailed = new("That didn't open. Please try again.", "Hindi nabuksan. Subukan ulit.");
 
     // --- Sign-in (Components/Auth) ----------------------------------------
