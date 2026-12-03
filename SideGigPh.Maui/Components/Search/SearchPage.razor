@@ -19,12 +19,7 @@
     }
     else if (_result is null)
     {
-        <MudStack Spacing="0" role="status" aria-label="@T.Get(Copy.ResultsLoading)">
-            <MudSkeleton Width="60%" Height="32px" />
-            <ResultRowSkeleton />
-            <ResultRowSkeleton />
-            <ResultRowSkeleton />
-        </MudStack>
+        <ResultsSkeleton />
     }
     else
     {

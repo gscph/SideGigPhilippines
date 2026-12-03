@@ -7,7 +7,7 @@
 
         @if (_loading)
         {
-            <MudSkeleton SkeletonType="SkeletonType.Rectangle" Height="60vh" Class="mx-4" role="status" aria-label="@T.Get(Copy.ProProfilePhotos)" />
+            <MudSkeleton SkeletonType="SkeletonType.Rectangle" Height="60vh" Class="mx-4" role="status" aria-label="@T.Get(Copy.PhotosLoading)" />
         }
         else if (_photos.Count > 0)
         {

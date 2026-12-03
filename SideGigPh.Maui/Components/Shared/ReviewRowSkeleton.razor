@@ -1,0 +1,13 @@
+@* The shape of one ReviewRow in gray: big photo with name and service, the stars, then the comment. *@
+<MudStack Spacing="2" Class="py-5" aria-hidden="true">
+    <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="3">
+        <MudSkeleton SkeletonType="SkeletonType.Circle" Width="56px" Height="56px" />
+        <MudStack Spacing="1" Class="flex-1">
+            <MudSkeleton Width="40%" />
+            <MudSkeleton Width="30%" />
+        </MudStack>
+    </MudStack>
+    <MudSkeleton Width="35%" Height="20px" />
+    <MudSkeleton Width="90%" />
+    <MudSkeleton Width="70%" />
+</MudStack>

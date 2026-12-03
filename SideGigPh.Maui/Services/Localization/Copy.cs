@@ -158,6 +158,7 @@ public static class Copy
     public static readonly LocalizedText ProfileLoading = new("Loading the profile", "Nilo-load ang profile");
     public static readonly LocalizedText ReviewsLoading = new("Loading the reviews", "Nilo-load ang mga review");
     public static readonly LocalizedText PhotoUploading = new("Uploading the photo", "Ina-upload ang photo");
+    public static readonly LocalizedText PhotosLoading = new("Loading the photos", "Nilo-load ang mga photo");
     public static readonly LocalizedText ChatLoading = new("Loading the chat", "Nilo-load ang chat");
     public static readonly LocalizedText ResultsLoading = new("Looking for skilled workers", "Naghahanap ng skilled worker");
     public static readonly LocalizedText ProNotFoundTitle = new("Skilled worker not found", "Di mahanap ang skilled worker");

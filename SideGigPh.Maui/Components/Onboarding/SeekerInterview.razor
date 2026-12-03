@@ -61,14 +61,19 @@
             break;
 
         case SeekerStep.Finding:
-            @* The results' shape in gray while the answers are saved, then the results or the post form open. *@
+            @* The next page's shape in gray while the answers are saved: the results, or the post form's card. *@
             <MudContainer MaxWidth="MaxWidth.Small" Class="pa-4">
-                <MudStack Spacing="0" role="status" aria-label="@T.Get(Copy.ResultsLoading)">
-                    <MudSkeleton Width="60%" Height="32px" />
-                    <ResultRowSkeleton />
-                    <ResultRowSkeleton />
-                    <ResultRowSkeleton />
-                </MudStack>
+                @if (Answers.WantsToPost())
+                {
+                    <MudStack Spacing="4" role="status" aria-label="@T.Get(Copy.PostNewTitle)">
+                        <MudSkeleton Width="70%" Height="40px" />
+                        <MudSkeleton SkeletonType="SkeletonType.Rectangle" Height="240px" Class="app-rounded" />
+                    </MudStack>
+                }
+                else
+                {
+                    <ResultsSkeleton />
+                }
             </MudContainer>
             break;
     }

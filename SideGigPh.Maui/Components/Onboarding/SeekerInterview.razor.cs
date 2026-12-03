@@ -240,7 +240,7 @@ public partial class SeekerInterview : ComponentBase
     }
 
     /// <summary>
-    /// The last step: a skeleton of the results stands in while the answers and profile are saved, at most <see cref="OnboardingFinish.WaitLimit"/>, then the results or the post form
+    /// The last step: a skeleton of the next page (the results or the post form) stands in while the answers and profile are saved, at most <see cref="OnboardingFinish.WaitLimit"/>, then the results or the post form
     /// open (<see cref="OnboardingSteps.FinishPath"/>).
     /// </summary>
     private async Task FinishAsync()
