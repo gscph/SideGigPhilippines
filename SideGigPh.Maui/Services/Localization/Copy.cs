@@ -117,6 +117,7 @@ public static class Copy
     public static readonly LocalizedText SheetAddService = new("Add service", "Pumili ng service");
     public static readonly LocalizedText SheetWhichService = new("Which service?", "Anong service?");
     public static readonly LocalizedText SheetAnyTime = new("Any time", "Kahit kailan");
+    public static readonly LocalizedText SheetAnyService = new("Any service", "Kahit anong service");
     public static readonly LocalizedText SheetAnyBudget = new("Any budget", "Kahit anong budget");
     public static readonly LocalizedText SheetClearAll = new("Clear all", "I-clear lahat");
     public static readonly LocalizedText SheetSearch = new("Search", "Search");

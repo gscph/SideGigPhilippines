@@ -52,4 +52,8 @@ public static class SearchSheetText
         var budget = budgetId != ReferenceData.Unsure && Pricing.BudgetLabel(budgetId) is { } label ? text.Get(label) : text.Get(Copy.SheetAnyBudget);
         return $"{text.When(urgencyId)} · {budget}";
     }
+
+    /// <summary>Seeker home's pill, line 2: "Any service · Angono · Any time" (the town left out when we don't serve it).</summary>
+    public static string HomeNote(this AppText text, string? townId) =>
+        string.Join(" · ", new[] { text.Get(Copy.SheetAnyService), text.Where(townId), text.Get(Copy.SheetAnyTime) }.OfType<string>());
 }

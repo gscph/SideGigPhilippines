@@ -149,5 +149,8 @@ public class SearchSheetTests
         text.SummaryNote(null, null).Should().Be("Any time · Any budget");
         text.SummaryNote(null, ReferenceData.Unsure).Should().Be("Any time · Any budget");
         text.SummaryNote("today", "500-1000").Should().StartWith("Today, it's urgent · ₱500");
+
+        text.HomeNote("angono").Should().Be("Any service · Angono · Any time");
+        text.HomeNote("cebu").Should().Be("Any service · Any time");
     }
 }
