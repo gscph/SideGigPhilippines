@@ -63,10 +63,10 @@ public partial class ProfessionalInterview : ComponentBase
 
     private bool CanSaveRate => WorkerPrice.IsValid(_rate);
 
-    // Next only for a photo they already had; a new one moves on by itself.
     /// <summary>The selfie saved: move on, but only if the person is still on the selfie question.</summary>
     private Task SelfieSavedAsync() => _step == ProStep.Photo ? AdvanceAsync() : Task.CompletedTask;
 
+    // Next only for a photo they already had; a new one moves on by itself.
     private EventCallback PhotoNext => Draft.HasProof ? EventCallback.Factory.Create(this, AdvanceAsync) : default;
 
     private EventCallback OtherTradeNext => _pickedOtherTrade ? EventCallback.Factory.Create(this, PickOtherTradeAsync) : default;

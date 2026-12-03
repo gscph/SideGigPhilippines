@@ -31,7 +31,7 @@ public partial class ConfirmActionCard : ComponentBase
     /// <summary>An outlined first button instead of a filled one, for the second of two such cards.</summary>
     [Parameter] public bool Outlined { get; set; }
 
-    /// <summary>True while the work runs; the buttons are disabled.</summary>
+    /// <summary>True while the work runs: the confirm button shows a spinner and ignores taps, Cancel is disabled.</summary>
     [Parameter] public bool Busy { get; set; }
 
     // While busy the button keeps its color (with a spinner) and a tap does nothing.
