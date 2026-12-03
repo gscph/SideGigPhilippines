@@ -95,3 +95,15 @@ listed here.
 - **Why:** a box you can't see while typing is the worst chat bug there is; every top app keeps the composer on the
   keyboard. Code: `Platforms/Android/KeyboardSpace.cs`, `MainPage.xaml.cs`, CLAUDE.md theming line. Not yet seen on
   a real phone (the A15 was unplugged); iOS unchanged (its WebView does this itself).
+
+## 9. Worker profile: full screen, like an Airbnb listing
+
+- **Before:** the profile sat inside the tab shell: the app bar (logo, version, avatar) on top, then a second row
+  with Back and Report; at the bottom, the price + Contact bar stacked on the tab bar. Two headers and two footers
+  took about a third of the screen, and the work-photo cover started under the app bar instead of at the top.
+- **After:** `/pro/{id}` is full screen outside the tab shell, like the chat and a worker's request page: one row
+  with Back and Report (or the cover with them on the photo), and only the price + Contact bar pinned to the bottom
+  (`ProfileFooter`, `sticky-footer`). The page now does the tab layout's sign-in check and workspace load itself.
+  Checked on the emulator: opening from a chat and Back to it.
+- **Why:** Airbnb's listing page hides the tabs so the photos and the one action (Reserve) own the screen; ours is
+  Contact. Code: `Search/PublicProfilePage`, `Search/ProfileFooter`, CLAUDE.md, docs/architecture.md.

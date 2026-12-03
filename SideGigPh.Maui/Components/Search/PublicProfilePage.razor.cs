@@ -10,13 +10,17 @@ namespace SideGigPh.Maui.Components.Search;
 /// their work photos edge to edge (<see cref="ProfileCover"/>, only when they added some), who and where
 /// (<see cref="ProfileHero"/>, its photo overlapping the cover), a borderless stat row (<see cref="ProfileStatRow"/>),
 /// "What we checked" (<see cref="ProfileTrust"/>), what they do (<see cref="JobList"/>) and the reviews
-/// (<see cref="ReviewStrip"/>). The bar with the price and Contact stays pinned above the tabs (<see cref="ProfileFooter"/>).
+/// (<see cref="ReviewStrip"/>). Full screen outside the tab shell, like Airbnb's listing (no app bar over the cover, no
+/// tabs under the footer): Back and Report sit on the page, the bar with the price and Contact is pinned to the bottom
+/// (<see cref="ProfileFooter"/>), and the page does the tab layout's sign-in check and workspace load itself.
 /// </summary>
 public partial class PublicProfilePage : ComponentBase
 {
     [Inject] private SeekerWorkspace Workspace { get; set; } = default!;
     [Inject] private AppText T { get; set; } = default!;
     [Inject] private BusyIndicator Busy { get; set; } = default!;
+    [Inject] private NavigationManager Nav { get; set; } = default!;
+    [Inject] private SignInGate Gate { get; set; } = default!;
 
     [Parameter] public string Id { get; set; } = string.Empty;
 
@@ -38,6 +42,19 @@ public partial class PublicProfilePage : ComponentBase
 
     protected override async Task OnParametersSetAsync()
     {
+        // Signed out (e.g. a notification's link after a sign-out): sign in first, as the tab layouts do.
+        if (await Gate.RedirectAsync("/") is { } signIn)
+        {
+            Nav.NavigateTo(signIn, replace: true);
+            return;
+        }
+
+        if (!await Workspace.EnsureLoadedAsync())
+        {
+            Nav.NavigateTo("/", replace: true);
+            return;
+        }
+
         _loading = true;
         // Side by side: the listing usually comes from the search just made, the reviews from the server.
         await Busy.RunAsync(async () =>
