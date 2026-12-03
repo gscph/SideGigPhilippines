@@ -129,3 +129,17 @@ listed here.
   a gray caption right above the card it describes (`ProMePage`). Checked on the Galaxy A15 (household side).
 - **Why:** Airbnb's tab title is the tab's name, one short word; the explanation belongs next to the thing it
   explains. Code: `Copy.AccountTitle`, `Professional/ProMePage.razor`.
+
+## 12. Empty Inbox: a clear title, and one button at a time
+
+- **Before:** an empty household Inbox showed one gray line ("No messages yet. Find a skilled worker and tap
+  Contact."), then a filled "Find a Skilled Worker" button that sat outside the empty state. Offline, the line turned
+  into "No internet" + an outlined Try again, and the filled Find button stayed under it: two buttons pulling
+  different ways, the louder one useless without a connection.
+- **After:** both Inboxes open on a bold "No messages yet" / "Wala pang message" over a gray next step
+  (`Copy.InboxEmptyTitle`, `InboxEmpty`, `ProInboxEmpty`). The skeleton `EmptyState` gained a `ChildContent` slot
+  for the next-step button, shown only while online; the household Inbox puts its Find button there. Offline the
+  screen shows only Try again. Checked offline on the Galaxy A15 (its Wi-Fi blocks the API).
+- **Why:** an empty screen should say what's empty and offer one clear next step, like Airbnb's empty Messages tab;
+  offering a search that can't load is a dead end. Code: `MobileAppTheme/Components/Shared/EmptyState`,
+  `Inbox/InboxPage`, `Professional/ProInboxPage`, `Copy.cs`, MobileAppTheme README.

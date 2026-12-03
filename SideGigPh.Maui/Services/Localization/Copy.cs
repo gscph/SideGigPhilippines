@@ -169,7 +169,8 @@ public static class Copy
 
     // --- Inbox and chat (both sides) -------------------------------------
     public static readonly LocalizedText InboxTitle = new("Inbox", "Inbox");
-    public static readonly LocalizedText InboxEmpty = new("No messages yet. Find a skilled worker and tap Contact.", "Wala pang message. Hanap ka ng skilled worker tapos i-tap ang Contact.");
+    public static readonly LocalizedText InboxEmptyTitle = new("No messages yet", "Wala pang message");
+    public static readonly LocalizedText InboxEmpty = new("Find a skilled worker and tap Contact. Your chats show up here.", "Hanap ka ng skilled worker tapos i-tap ang Contact. Dito lalabas ang mga chat mo.");
     public static readonly LocalizedText InboxYouWrote = new("You: {0}", "Ikaw: {0}");
     public static readonly LocalizedText YouCalled = new("You called", "Tumawag ka");
     public static readonly LocalizedText CalledYou = new("Called you", "Tumawag sa'yo");
@@ -744,7 +745,7 @@ public static class Copy
 
     // --- Pro inbox --------------------------------------------------------
     public static readonly LocalizedText ProInboxWhy = new("Customers who need something done. Answer them here.", "Mga customer na may ipapagawa sa'yo. Dito mo sila sagutin.");
-    public static readonly LocalizedText ProInboxEmpty = new("No messages yet. They show up here when a customer messages you.", "Wala pang message. Lalabas dito kapag may customer na nag-message sa'yo.");
+    public static readonly LocalizedText ProInboxEmpty = new("They show up here when a customer messages you.", "Lalabas dito kapag may customer na nag-message sa'yo.");
     public static readonly LocalizedText ChatBudget = new("Budget: {0}", "Budget: {0}");
 
     // --- Reviews ----------------------------------------------------------

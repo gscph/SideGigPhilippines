@@ -27,6 +27,12 @@ public partial class EmptyState : ComponentBase, IDisposable
     /// </summary>
     [Parameter] public string? Title { get; set; }
 
+    /// <summary>
+    /// The next step under the text (a "Find a worker" button). Hidden while offline, where Try again is the only
+    /// thing that helps, so the screen never shows two buttons pulling different ways.
+    /// </summary>
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
     /// <summary>Reads the list again: Try again while offline, and on its own when the connection comes back.</summary>
     [Parameter] public EventCallback OnRetry { get; set; }
 

@@ -19,4 +19,8 @@
             @T.Get(CommonCopy.TryAgain)
         </MudButton>
     }
+    else if (!Offline && ChildContent is not null)
+    {
+        @ChildContent
+    }
 </MudStack>

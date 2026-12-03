@@ -9,7 +9,7 @@
 
     @if (Workspace.Chats.Count == 0)
     {
-        <EmptyState Icon="@Icons.Material.Outlined.ChatBubbleOutline" Text="@T.Get(Copy.ProInboxEmpty)" OnRetry="Workspace.RefreshActivityAsync" />
+        <EmptyState Icon="@Icons.Material.Outlined.ChatBubbleOutline" Title="@T.Get(Copy.InboxEmptyTitle)" Text="@T.Get(Copy.ProInboxEmpty)" OnRetry="Workspace.RefreshActivityAsync" />
     }
 
     <MudStack Spacing="0">
