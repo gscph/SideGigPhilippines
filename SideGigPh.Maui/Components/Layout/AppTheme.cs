@@ -8,8 +8,8 @@ namespace SideGigPh.Maui.Components.Layout;
 /// (60/30/10: white surfaces, near-black ink #222222 for text and icons, deep purple #5B2A86 as the
 /// one accent for the logo, main buttons, the active tab, progress and selected states).
 /// Four fixed exceptions, never used for anything else: stars are gold (<c>Color.Warning</c>, #FFB400); money is
-/// dollar green (<c>Color.Success</c>, #118C4F; also "published" and done checks); a fully set-up worker profile is
-/// verified blue (<c>Color.Tertiary</c>, #1877F2, the only blue in the app, like a verified check); and the nudge to
+/// dollar green (<c>Color.Success</c>, #118C4F; also "published" and done checks); verified is blue (<c>Color.Tertiary</c>,
+/// #1877F2, the only blue in the app, like Meta's verified check: approved badges and a fully set-up worker profile); and the nudge to
 /// add a badge is amber (<c>Color.Info</c>, #E8710A). The MobileAppTheme skeleton turns the colors into the
 /// <c>MudTheme</c> (<see cref="MobileTheme.Create"/>), and its <c>MainLayout</c> hands that to
 /// <c>MudThemeProvider</c>, which emits it as <c>--mud-palette-*</c> CSS variables. Components pick

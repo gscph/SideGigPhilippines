@@ -3,7 +3,7 @@
     <MudStack Spacing="4" role="list">
         @foreach (var badge in Listing.BadgesToShow(MaxBadges).Shown)
         {
-            <TrustRow Icon="@BadgeIcons.Of(badge.Kind)" Title="@T.Badge(badge)" Note="@T.BadgeNote(badge)" />
+            <TrustRow Icon="@BadgeIcons.Of(badge.Kind)" IconColor="Color.Tertiary" Title="@T.Badge(badge)" Note="@T.BadgeNote(badge)" />
         }
         <TrustRow Icon="@Icons.Material.Outlined.Smartphone" Title="@T.Get(Copy.TrustPhone)" Note="@T.Get(Copy.TrustPhoneNote)" />
     </MudStack>
