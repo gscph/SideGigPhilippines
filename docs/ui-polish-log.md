@@ -119,3 +119,13 @@ listed here.
   lets people who read little find their last search at a glance. Code: `Seeker/RecentSearchRow`.
 - **Merged first:** origin/main's skeleton loading (#146); the full-screen profile (iteration 9) now shows
   `ProfileSkeleton` while it loads.
+
+## 11. Me tab: one plain title on both sides, "Profile"
+
+- **Before:** the household's Me tab was titled "Your Account" (Title Case, and the same English in Taglish), while
+  the worker's Me tab was titled with a whole sentence, "This is how customers will see you": two tabs in the same
+  place with two kinds of title, neither in the sentence case every other screen uses.
+- **After:** both open with "Profile" / "Profile mo" (`Copy.AccountTitle`). On the worker side the sentence stays as
+  a gray caption right above the card it describes (`ProMePage`). Checked on the Galaxy A15 (household side).
+- **Why:** Airbnb's tab title is the tab's name, one short word; the explanation belongs next to the thing it
+  explains. Code: `Copy.AccountTitle`, `Professional/ProMePage.razor`.

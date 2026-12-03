@@ -236,7 +236,7 @@ public static class Copy
     public static readonly LocalizedText PushChannelReplies = new("Replies from skilled workers", "Sagot ng skilled worker");
     public static readonly LocalizedText PushChannelRequests = new("Requests near you", "Mga request malapit sa'yo");
     public static readonly LocalizedText PushChannelOffers = new("Offers on your posts", "Mga offer sa post mo");
-    public static readonly LocalizedText AccountTitle = new("Your Account", "Your Account");
+    public static readonly LocalizedText AccountTitle = new("Profile", "Profile mo");
     // Switching side on the Me page (SwitchSideRow).
     public static readonly LocalizedText SwitchToSeeker = new("Switch to customer", "Lipat sa customer");
     public static readonly LocalizedText SwitchToSeekerHint = new("Find someone to do a service for you", "Maghanap ng gagawa para sa'yo");
