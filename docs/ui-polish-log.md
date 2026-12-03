@@ -66,3 +66,17 @@ listed here.
   default any more, so no new screen can forget it. Checked on the emulator.
 - **Why:** Airbnb lists lead with the thing's own picture; a picture per job lets people who read little tell posts
   apart at a glance. Code: `Components/Shared/PostThumb`, its five callers in `JobPosts/`, docs/architecture.md.
+
+## 7. Chat box: the round gray pill it was meant to be
+
+- **Before:** the chat's message box showed a gray outline with 12px corners around a rounder gray fill, next to a
+  fully round Send: two shapes that don't match. The CSS asked for no outline and 24px corners, but MudBlazor 9's
+  own rule (`.mud-input.mud-input-outlined .mud-input-outlined-border`, three classes) outweighed ours (two
+  classes), so it never applied. The search box's `app-pill-input` / `app-search-pill` borders had the same bug.
+- **After:** those selectors repeat `.mud-input.mud-input-outlined`, so they win: the chat box is one soft gray
+  rounded pill with no outline, matching Send (checked on the emulator); the focus outline is the hairline it was
+  meant to be. A comment in the CSS says why the selectors look long.
+- **Why:** Messenger's and Airbnb's message boxes are one calm pill; a box inside a box looks broken. Code:
+  `MobileAppTheme/wwwroot/mobile-app-theme.css`.
+- **Found, not fixed yet:** on the emulator, with the keyboard open the pinned chat box sits behind the keyboard
+  (the page does not shrink), so you can't see what you type. Not caused by this change; next iteration's job.
