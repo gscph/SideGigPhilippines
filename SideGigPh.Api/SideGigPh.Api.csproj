@@ -42,6 +42,7 @@
     <EmbeddedResource Include="..\docs\legal\privacy-policy.md" LogicalName="legal/privacy-policy.md" />
     <EmbeddedResource Include="..\docs\legal\terms-of-service.md" LogicalName="legal/terms-of-service.md" />
     <EmbeddedResource Include="..\docs\legal\data-handling.md" LogicalName="legal/data-handling.md" />
+    <EmbeddedResource Include="..\docs\legal\help.md" LogicalName="legal/help.md" />
   </ItemGroup>
 
   <ItemGroup>
