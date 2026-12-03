@@ -1,6 +1,7 @@
 @page "/professional"
 @layout ProLayout
 
+@* "Show all" only on a section with something in it: on an empty one it opens the same empty line again. *@
 <MudStack Spacing="4">
     <MudText Typo="Typo.h4" HtmlTag="h1" Class="app-visually-hidden">@T.Get(Copy.NavHome)</MudText>
 
@@ -23,7 +24,7 @@
 
     @if (Workspace.IsPublished)
     {       
-        <HomeSection Title="@T.Get(Copy.SectionNewRequests)" Href="@JobPostRoutes.Feed">
+        <HomeSection Title="@T.Get(Copy.SectionNewRequests)" Href="@(Board.Feed.Count > 0 ? JobPostRoutes.Feed : null)">
             @if (!_requestsLoaded)
             {
                 <MudStack Spacing="2">
@@ -44,7 +45,7 @@
         </HomeSection>
     }
 
-    <HomeSection Title="@T.Get(Copy.SectionMessages)" Href="@ProRoutes.Inbox">
+    <HomeSection Title="@T.Get(Copy.SectionMessages)" Href="@(Workspace.Chats.Count > 0 ? ProRoutes.Inbox : null)">
         @if (Workspace.Chats.Count == 0)
         {
             <MudText Typo="Typo.body2" Color="Color.Secondary">@T.Get(Copy.ProInboxEmpty)</MudText>
@@ -70,7 +71,7 @@
         }
     }
 
-    <HomeSection Title="@T.Get(Copy.SectionReviews)" Href="@ProRoutes.Reviews">
+    <HomeSection Title="@T.Get(Copy.SectionReviews)" Href="@(Workspace.Reviews.Count > 0 ? ProRoutes.Reviews : null)">
         @if (Workspace.Reviews.Count == 0)
         {
             <MudText Typo="Typo.body2" Color="Color.Secondary">@T.Get(Copy.ReviewsEmpty)</MudText>

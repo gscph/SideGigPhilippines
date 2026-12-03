@@ -155,3 +155,16 @@ listed here.
 - **Why:** Airbnb's empty Trips tab is a title, one line and one button; once there is content, the content leads.
   One filled button per screen (CLAUDE.md). Code: `JobPosts/MyPostsPage.razor`, `Copy.PostsEmptyTitle` /
   `PostsEmpty`.
+
+## 14. Worker home: "Show all" only when there is something to show
+
+- **Before:** each of the worker home's sections (Newest near you, Recent messages, Latest reviews) had an underlined
+  "Show all" even when it held nothing but its empty line, so a new worker's home read as three links to three more
+  empty screens.
+- **After:** a section links "Show all" only once it has rows (`ProfessionalHome` passes `Href` only then; the
+  skeleton `HomeSection` doc says to leave it null while empty). The tabs still reach every full page. Checked on the
+  Galaxy A15 (a new worker's home: headings and their empty lines, no links).
+- **Why:** Airbnb shows "Show all" only over a row of items; a link to an empty page is a dead end that teaches
+  people to ignore links. Code: `Professional/ProfessionalHome.razor`, `MobileAppTheme/Components/Shared/HomeSection`.
+- **Seen, not changed:** offline, these empty lines still say "Nothing near you right now" instead of "No internet"
+  (they are plain text, not `EmptyState`). A later iteration.

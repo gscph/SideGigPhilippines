@@ -13,7 +13,7 @@ public partial class HomeSection : ComponentBase
 
     [Parameter, EditorRequired] public string Title { get; set; } = string.Empty;
 
-    /// <summary>The full page for this section; "Show all" links there when set.</summary>
+    /// <summary>The full page for this section; "Show all" links there when set. Leave it null while the section is empty.</summary>
     [Parameter] public string? Href { get; set; }
 
     [Parameter] public RenderFragment? ChildContent { get; set; }
