@@ -147,7 +147,7 @@ is it free / when does it open, Android and iPhone / do you take a cut / how do 
 
 - White, hairline top, `Typo.body2` muted, links in ink, underline on hover/focus.
 - Row 1: logo mark + "Tarbaho", one line ≤14 words (a free local directory in Rizal).
-- Row 2 links: [Privacy Policy](https://api.tarbaho.com/api/legal/privacy) · [Terms](https://api.tarbaho.com/api/legal/terms) · Facebook Page · Contact (email `mailto:`, address from the owner). Open legal pages in a new tab.
+- Row 2 links: [Privacy Policy](https://www.tarbaho.com/privacy) · [Terms](https://www.tarbaho.com/terms) · Facebook Page · Contact (email `mailto:`, address from the owner). Open legal pages in a new tab.
 - Row 3: store badges (disabled, "soon"), language toggle repeated, "© 2026 Tarbaho".
 - 360px: rows stacked, centered; ≥960px: logo left, links centre, badges right.
 

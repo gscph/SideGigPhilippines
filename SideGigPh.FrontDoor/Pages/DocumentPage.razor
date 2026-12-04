@@ -1,0 +1,15 @@
+@page "/privacy"
+@page "/terms"
+@page "/data"
+@page "/help"
+@layout DocumentLayout
+@inherits LandingComponent
+
+<PageTitle>Tarbaho · @_document.Title</PageTitle>
+<HeadContent>
+    <link rel="canonical" href="@_document.Url" />
+</HeadContent>
+
+<MudContainer MaxWidth="MaxWidth.Medium" Class="fd-document">
+    @((MarkupString)DocumentHtml.For(_document))
+</MudContainer>

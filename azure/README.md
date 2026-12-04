@@ -26,7 +26,8 @@ The domain `tarbaho.com` is registered at Cloudflare, which also holds its DNS. 
 - Function App → **Custom domains**: `api.tarbaho.com` with a free **App Service Managed Certificate** (renews itself).
 - Firebase → Authentication → Settings → **Authorized domains**: `api.tarbaho.com` (the operator page's sign-in).
 
-The phone app (`ApiUrl` in `MauiProgram`), the operator page and the legal pages' links all use `api.tarbaho.com`.
+The phone app (`ApiUrl` in `MauiProgram`) and the operator page use `api.tarbaho.com`. The privacy, terms, data and
+help pages are on the website (`www.tarbaho.com/privacy`…); the API's old `legal/…` addresses only redirect there.
 To move the API to another Function App, point the `api` record at it; the app needs no new build.
 
 ## Where the connection strings go
@@ -159,3 +160,22 @@ Early Access form calls the API, which keeps each sign-up in Azure SQL (`dbo.Ear
 4. Run *Deploy API* (it runs `030-schema-early-access.sql` first), then send yourself a test sign-up and read it:
    `SELECT * FROM dbo.EarlyAccessSignups ORDER BY CreatedAt DESC` (portal Query editor). Someone who asks to be taken
    off the list: `DELETE dbo.EarlyAccessSignups WHERE Email = '…'`.
+
+## Clean start before launch
+
+To launch with an empty app (no testers, sample workers, chats, posts, reviews, reports or error reports), but with
+the trades, jobs, price guides, towns, barangays and answer lists as they are:
+
+1. **Database:** Azure portal → the SQL database → **Query editor** → paste [`wipe-user-data.sql`](wipe-user-data.sql)
+   and run it as it is: a **dry run** that lists every table, its rows and whether it would be emptied or kept. Then
+   set `@Confirm = N'DELETE ALL USER DATA'` and run it again. One transaction: all or nothing. It keeps `Categories`,
+   `Services`, `ConfigOptions`, `Barangays`, `SchemaChanges` and the landing page's `EarlyAccessSignups` (the launch
+   invite list; `@KeepEarlyAccess = 0` empties it too) and empties every other table, including any added later
+   unless it is added to the script's `@Keep` list. Numbered rows start again at 1. Tested by `WipeUserDataTests`.
+2. **Photos:** paste [`cloudshell-wipe-photos.sh`](cloudshell-wipe-photos.sh) into Cloud Shell: it counts the files in
+   `photos` and `verification` and deletes them after you type `WIPE` (the containers stay).
+3. **Sign-in accounts:** Firebase console → Authentication → **Users**: delete the testers (keep the QA test number,
+   docs/play-store.md). An account left there signs in to an empty profile and starts the interview again.
+4. **Phones:** testers' phones keep their own answers on the phone; ask them to reinstall (or clear the app's data).
+5. Within 30 s the API's search cache is empty too; nothing needs a redeploy.
+

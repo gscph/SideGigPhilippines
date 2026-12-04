@@ -223,6 +223,8 @@ public static class Copy
         public static readonly Say Line = new("A free local directory in Rizal.", "Libreng local directory sa Rizal.");
         public static readonly Say Privacy = new("Privacy", "Privacy");
         public static readonly Say Terms = new("Terms", "Terms");
+        public static readonly Say Help = new("Help", "Tulong");
+        public static readonly Say Data = new("Delete your account", "I-delete ang account");
         public static readonly Say Copyright = new("© 2026 Tarbaho", "© 2026 Tarbaho");
     }
 }

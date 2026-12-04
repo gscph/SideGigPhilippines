@@ -2,6 +2,10 @@
 @inherits LandingComponent
 
 <PageTitle>@T(Copy.Meta.Title)</PageTitle>
+@* Each page names its own canonical address (the text pages are prerendered from the same index.html). *@
+<HeadContent>
+    <link rel="canonical" href="https://www.tarbaho.com/" />
+</HeadContent>
 
 <Hero />
 <TwoSides />

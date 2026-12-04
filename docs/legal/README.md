@@ -1,18 +1,34 @@
 # Legal pages and store readiness
 
-The three public pages, what the app does to meet the Play Store and App Store rules, and what is still left for you.
+The public pages, what the app does to meet the Play Store and App Store rules, and what is still left for you.
 **They were drafted without a Philippine lawyer.** Have one review them before launch (see "Still to do").
 
-| Page | File (the one source) | Public address (served by the API, `GET legal/{page}`) |
+| Page | File (the one source) | Public address (the website, `SideGigPh.FrontDoor`) |
 |---|---|---|
-| Privacy Policy | [`privacy-policy.md`](privacy-policy.md) | https://api.tarbaho.com/api/legal/privacy |
-| Terms of Service | [`terms-of-service.md`](terms-of-service.md) | https://api.tarbaho.com/api/legal/terms |
-| Your data / delete your account | [`data-handling.md`](data-handling.md) | https://api.tarbaho.com/api/legal/data |
-| Help and common questions (not legal; Me → About Tarbaho → Help) | [`help.md`](help.md) | https://api.tarbaho.com/api/legal/help |
+| Privacy Policy | [`privacy-policy.md`](privacy-policy.md) | https://www.tarbaho.com/privacy |
+| Terms of Service | [`terms-of-service.md`](terms-of-service.md) | https://www.tarbaho.com/terms |
+| Your data / delete your account | [`data-handling.md`](data-handling.md) | https://www.tarbaho.com/data |
+| Help and common questions (not legal; Me → About Tarbaho → Help) | [`help.md`](help.md) | https://www.tarbaho.com/help |
 
-`SideGigPh.Api` embeds the three Markdown files and serves them as HTML (`LegalFunctions`), so editing a file and
-running *Deploy API* (Actions, by hand) after the merge publishes the page. They must stay free of `[placeholders]`
-(`ApiWiringTests.LegalPages_AreWebPagesForAnyone`). The app links to the same addresses (`AppTheme.Legal`).
+The website (`SideGigPh.FrontDoor`, tarbaho.com) embeds the four Markdown files and shows them as pages, prerendered
+at publish so they open without JavaScript (`Pages/DocumentPage`, `Documents/SiteDocument`); a merge to `main` that
+changes a file here redeploys the site by itself (`deploy-website.yml`). They must stay free of `[placeholders]`
+(`DocumentPagesTests`). The app links to the same addresses (`AppTheme.Legal`, `AppTheme.About`). The old API
+addresses (`https://api.tarbaho.com/api/legal/privacy|terms|data|help`, `LegalFunctions`) answer with a permanent
+redirect to these, for app builds and links from before the move.
+
+**Where these addresses must be typed** (by hand, after the website is deployed):
+
+| Where | Field | Address |
+|---|---|---|
+| Play Console → Policy → App content | Privacy policy | https://www.tarbaho.com/privacy |
+| Play Console → App content → Data safety | Delete account URL | https://www.tarbaho.com/data |
+| Play Console → Store presence → Store settings | Website | https://www.tarbaho.com/ |
+| App Store Connect → App Privacy | Privacy Policy URL | https://www.tarbaho.com/privacy |
+| App Store Connect → the version | Support URL / Marketing URL | https://www.tarbaho.com/help / https://www.tarbaho.com/ |
+| TestFlight → Test information | Privacy Policy URL, Feedback / marketing | https://www.tarbaho.com/privacy |
+| Google Cloud → Google Auth Platform → Branding (Firebase Google sign-in consent screen) | App home page, privacy policy, terms of service, authorized domain `tarbaho.com` | https://www.tarbaho.com/, …/privacy, …/terms |
+| Firebase → Project settings → General | Public-facing name / support email unchanged; no URL | — |
 
 **Operator:** Joseph F. Cadiao, an individual doing business as Tarbaho; Data Protection Officer: the same; address
 Unit 409, Tower C, The Hive Residences, Ortigas Ave. Ext., Brgy. San Isidro, Taytay, Rizal; one inbox for privacy,

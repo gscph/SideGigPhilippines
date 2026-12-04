@@ -17,9 +17,11 @@ public static class Sections
     /// <summary>What gets focus (wide screens only) when a button scrolls to the form.</summary>
     public const string EmailFieldSelector = "input[type=email]";
 
-    /// <summary>The public legal pages (docs/legal/, served by the API).</summary>
-    public const string PrivacyUrl = "https://api.tarbaho.com/api/legal/privacy";
-    public const string TermsUrl = "https://api.tarbaho.com/api/legal/terms";
+    /// <summary>The site's own text pages (docs/legal/, Pages/DocumentPage).</summary>
+    public const string PrivacyUrl = "/privacy";
+    public const string TermsUrl = "/terms";
+    public const string DataUrl = "/data";
+    public const string HelpUrl = "/help";
 
     /// <summary>The public TestFlight link: anyone on an iPhone can install the beta now, no invite needed.</summary>
     public const string TestFlightUrl = "https://testflight.apple.com/join/1CNn1Ywt";
