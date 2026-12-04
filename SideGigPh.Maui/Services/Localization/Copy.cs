@@ -384,10 +384,6 @@ public static class Copy
     public static readonly LocalizedText PostReportFailed = new("The report didn't send. Check your internet and try again.", "Di na-send ang report. I-check ang internet tapos try ulit.");
     public static readonly LocalizedText ProPostsTitle = new("Customer Requests", "Mga Customer Request");
     public static readonly LocalizedText SectionNewRequests = new("Newest near you", "Bago lang malapit sa'yo");
-    public static readonly LocalizedText HomeRequestsWaiting = new("New near you", "May bago malapit sa'yo");
-    public static readonly LocalizedText HomeRequestsNone = new("See what customers need", "Tingnan ang kailangan ng customers");
-    public static readonly LocalizedText HomeInboxWaiting = new("Waiting for your reply", "May naghihintay ng reply");
-    public static readonly LocalizedText HomeInboxNone = new("Talk to your customers", "Kausapin ang mga customer mo");
     public static readonly LocalizedText ProPostsEmpty = new("Nothing near you right now. New posts show up here.", "Wala pang malapit sa'yo ngayon. Dito lalabas ang mga new post.");
     public static readonly LocalizedText OfferOtherPrice = new("Offer another price", "Ibang price");
     public static readonly LocalizedText OfferYourPrice = new("Your price", "Price mo");

@@ -31,7 +31,6 @@ public partial class BilingualCopyTests
             .Concat(ReferenceData.Experience)
             .Concat(ReferenceData.TradeChoices)
             .Append(ReferenceData.UnsureOption)
-            .Concat(ReferenceData.IncomeGoals)
             .DistinctBy(o => o.Id)
             .Select(o => new Text(o.Id, o.Label.English, o.Label.Taglish))
             .ToList();

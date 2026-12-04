@@ -428,7 +428,7 @@ public sealed class SeekerWorkspace(
         Changed?.Invoke();
     }
 
-    /// <summary>Drops what's held in memory after Start over, so the next load reads fresh.</summary>
+    /// <summary>Drops what's held in memory (sign-out, account switch, Delete account), so the next load reads fresh.</summary>
     public void Forget()
     {
         _state = null;

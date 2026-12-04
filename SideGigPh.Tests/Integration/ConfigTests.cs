@@ -45,7 +45,6 @@ public class ConfigTests(ApiTestHost api)
         Ids(config.Cities).Should().Contain(Ids(builtIn.Cities), because);
         Ids(config.Experience).Should().Contain(Ids(builtIn.Experience), because);
         Ids(config.Urgencies).Should().Contain(Ids(builtIn.Urgencies), because);
-        Ids(config.IncomeGoals).Should().Contain(Ids(builtIn.IncomeGoals), because);
         foreach (var (town, barangays) in builtIn.BarangaysByTown!)
         {
             Ids(config.BarangaysByTown![town]).Should().Contain(Ids(barangays), because);

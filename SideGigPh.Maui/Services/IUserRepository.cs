@@ -13,7 +13,7 @@ public interface IUserRepository
 
     /// <summary>
     /// This phone gets the signed-in person's new-message notifications at <paramref name="token"/>
-    /// (<paramref name="platform"/> is <c>"android"</c> or <c>"ios"</c>). Start over (<see cref="DeleteAsync"/>) forgets it.
+    /// (<paramref name="platform"/> is <c>"android"</c> or <c>"ios"</c>). Delete account forgets it.
     /// </summary>
     Task SaveDeviceAsync(string token, string platform);
 

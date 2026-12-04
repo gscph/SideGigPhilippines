@@ -13,6 +13,6 @@ public interface IOnboardingStore
 
     Task SaveAsync(OnboardingState state);
 
-    /// <summary>Forgets every answer (Start over); the next <see cref="LoadAsync"/> returns a new empty state.</summary>
+    /// <summary>Forgets every answer (sign-out, account switch, Delete account); the next <see cref="LoadAsync"/> returns a new empty state.</summary>
     Task ClearAsync();
 }
