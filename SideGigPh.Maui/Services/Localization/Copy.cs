@@ -156,6 +156,7 @@ public static class Copy
     public static readonly LocalizedText WorkPhotoOpen = new("Open photo {0} of {1}", "Buksan ang photo {0} sa {1}");
     public static readonly LocalizedText WorkPhotoCount = new("{0} of {1}", "{0} sa {1}");
     public static readonly LocalizedText ProProfileNoReviews = new("No reviews yet", "Wala pang review");
+    public static readonly LocalizedText ProReviewsEmpty = new("Customers rate a worker after the service. Their reviews show up here.", "Nire-rate ng customer ang worker pagkatapos ng service. Dito lalabas ang mga review.");
     /// <summary>Read aloud by a screen reader while a profile, a chat or search results load (skeletons, never a loading screen).</summary>
     public static readonly LocalizedText ProfileLoading = new("Loading the profile", "Nilo-load ang profile");
     public static readonly LocalizedText ReviewsLoading = new("Loading the reviews", "Nilo-load ang mga review");

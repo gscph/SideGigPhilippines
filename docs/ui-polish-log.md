@@ -232,3 +232,16 @@ listed here.
   `mobile-app-theme.css`). Build-checked; not seen on the A15 (unplugged this run).
 - **Why:** Airbnb's sticky bars are opaque with a hairline; text over moving content is hard to read and looks like
   a rendering glitch.
+
+## 20. All reviews: an honest empty state, and the same Back as the profile
+
+- **Before:** "Show all N reviews" (`/pro/{id}/reviews`) that failed to load offline said only "No reviews yet" as a
+  bare page title, so a Seeker read a well-rated worker as unreviewed; its Back was the filled, theme-colored arrow
+  while the profile it returns to uses the rounded ink one.
+- **After:** the empty case is the skeleton `EmptyState` (star picture, "No reviews yet" over "Customers rate a
+  worker after the service. Their reviews show up here." / Taglish, `Copy.ProReviewsEmpty`): offline it says "No
+  internet" with Try again and reloads once back online (`ProReviewsPage.LoadAsync`). The h1 is the visually hidden
+  "Reviews" (`Copy.ReviewsTitle`). Back is `Rounded.ArrowBack` in `Color.Dark`, like the profile and chats.
+  Build-checked; not seen on the A15 (unplugged this run).
+- **Why:** an empty state must never lie (iterations 15–18), and Airbnb's Back looks the same on every screen. Code:
+  `Search/ProReviewsPage.razor(.cs)`.
