@@ -6,7 +6,7 @@ namespace SideGigPh.Api;
 
 /// <summary>
 /// The old addresses of the public pages, <c>GET legal/privacy|terms|data|help</c>: they live on the website now
-/// (<c>https://www.tarbaho.com/privacy</c>…, SideGigPh.FrontDoor's <c>DocumentPage</c>, from <c>docs/legal/</c>), so each
+/// (<c>https://www.tarbaho.com/privacy</c>…, SideGigPh.FrontDoor's <c>DocumentView</c>, from <c>docs/legal/</c>), so each
 /// answers with a permanent redirect there. Kept for links already out in the world: app builds before the move, store
 /// listings until their URLs are changed, shared links.
 /// </summary>

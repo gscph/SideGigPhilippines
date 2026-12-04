@@ -52,7 +52,7 @@ public static class AppTheme
 
     /// <summary>
     /// The public legal pages (privacy policy, terms, data and account deletion) on the website (<c>docs/legal/</c>, the
-    /// site's <c>DocumentPage</c>). The same addresses go in Play Console, App Store Connect and Firebase.
+    /// site's <c>DocumentView</c>). The same addresses go in Play Console, App Store Connect and Firebase.
     /// </summary>
     public static readonly LegalLinks Legal = new(
         PrivacyUrl: Website + "privacy",

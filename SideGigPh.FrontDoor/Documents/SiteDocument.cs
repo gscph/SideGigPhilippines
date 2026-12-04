@@ -15,11 +15,4 @@ public sealed record SiteDocument(string Path, string File, string Title)
 
     /// <summary>The page's full address, canonical host (www).</summary>
     public string Url => $"https://www.tarbaho.com/{Path}";
-
-    /// <summary>The page at this site-relative path (<c>privacy</c>, <c>/terms/</c>), or null.</summary>
-    public static SiteDocument? Find(string path)
-    {
-        var clean = path.Split('?', '#')[0].Trim('/');
-        return All.FirstOrDefault(document => string.Equals(document.Path, clean, StringComparison.OrdinalIgnoreCase));
-    }
 }

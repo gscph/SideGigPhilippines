@@ -175,7 +175,10 @@ the trades, jobs, price guides, towns, barangays and answer lists as they are:
 2. **Photos:** paste [`cloudshell-wipe-photos.sh`](cloudshell-wipe-photos.sh) into Cloud Shell: it counts the files in
    `photos` and `verification` and deletes them after you type `WIPE` (the containers stay).
 3. **Sign-in accounts:** Firebase console → Authentication → **Users**: delete the testers (keep the QA test number,
-   docs/play-store.md). An account left there signs in to an empty profile and starts the interview again.
-4. **Phones:** testers' phones keep their own answers on the phone; ask them to reinstall (or clear the app's data).
+   docs/play-store.md).
+4. **Phones (required, QA phones too):** every phone that had the app must **reinstall it or clear its data**. A phone
+   keeps its own answers: a worker's phone would still say "live" while the listing is gone from search (Requests
+   shows "publish first", with no Publish button), and saved post ids would point at new people's posts once the
+   numbering starts again at 1. After a reinstall the person signs in and starts the interview again.
 5. Within 30 s the API's search cache is empty too; nothing needs a redeploy.
 

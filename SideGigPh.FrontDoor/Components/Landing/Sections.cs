@@ -17,7 +17,7 @@ public static class Sections
     /// <summary>What gets focus (wide screens only) when a button scrolls to the form.</summary>
     public const string EmailFieldSelector = "input[type=email]";
 
-    /// <summary>The site's own text pages (docs/legal/, Pages/DocumentPage).</summary>
+    /// <summary>The site's own text pages (docs/legal/, Pages/PrivacyPage… → DocumentView).</summary>
     public const string PrivacyUrl = "/privacy";
     public const string TermsUrl = "/terms";
     public const string DataUrl = "/data";

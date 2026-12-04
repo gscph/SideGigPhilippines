@@ -11,7 +11,7 @@ The public pages, what the app does to meet the Play Store and App Store rules, 
 | Help and common questions (not legal; Me → About Tarbaho → Help) | [`help.md`](help.md) | https://www.tarbaho.com/help |
 
 The website (`SideGigPh.FrontDoor`, tarbaho.com) embeds the four Markdown files and shows them as pages, prerendered
-at publish so they open without JavaScript (`Pages/DocumentPage`, `Documents/SiteDocument`); a merge to `main` that
+at publish so they open without JavaScript (`Pages/PrivacyPage`… → `Components/Documents/DocumentView`, `Documents/SiteDocument`); a merge to `main` that
 changes a file here redeploys the site by itself (`deploy-website.yml`). They must stay free of `[placeholders]`
 (`DocumentPagesTests`). The app links to the same addresses (`AppTheme.Legal`, `AppTheme.About`). The old API
 addresses (`https://api.tarbaho.com/api/legal/privacy|terms|data|help`, `LegalFunctions`) answer with a permanent

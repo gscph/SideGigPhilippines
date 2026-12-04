@@ -695,7 +695,7 @@ links the public TestFlight beta.
   serves `wwwroot` (`staticwebapp.config.json`: the fallback to `index.html`, security headers, no cache for
   `index.html` and `appsettings.json`). `index.html` carries the Open Graph tags (Facebook / Messenger previews read them
   before any script) and a plain-HTML hero that shows while the page loads, the only raw HTML.
-- **Text pages** (`Pages/DocumentPage`, `Layout/DocumentLayout`, `Documents/SiteDocument` + `DocumentHtml`): the
+- **Text pages** (`Pages/PrivacyPage` / `TermsPage` / `DataPage` / `HelpPage`, each passing its `SiteDocument` to `Components/Documents/DocumentView` (one page per address: a single component on four routes keeps showing the first page when a link moves to another), `Layout/DocumentLayout`, `Documents/SiteDocument` + `DocumentHtml`): the
   privacy policy, terms, "your data" (account deletion) and help at `www.tarbaho.com/privacy|terms|data|help`, from
   `docs/legal/*.md` embedded at build and turned into HTML with Markdig (links between the files become the site's
   addresses). They are prerendered too (`BlazorWasmPrerenderingUrlPathToExplicitFetch`, each into its own folder's
