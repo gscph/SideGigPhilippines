@@ -17,7 +17,7 @@ namespace SideGigPh.Maui.Components.Onboarding;
 /// and Publish asks again. "Others" after the trades lets a worker type a kind of work we don't list: it is saved as their trade and
 /// job (the jobs question is skipped), sent for analytics and matched with households who typed something similar, so
 /// nobody is stuck on the trade question. The price is one peso box, their average price per service
-/// (<see cref="RatePriceField"/>: only a guide for customers, with what others charge for their jobs). The answers
+/// (<see cref="RatePriceField"/>: only a guide for customers, with the usual prices for their jobs). The answers
 /// build the listing card the pro sees at the end; its name and number come
 /// from the account (<see cref="ListingMapper.TakeAccount"/>), so they are never asked here.
 /// One URL per step; answers are saved whenever the user moves forward. The rules (which step, what an

@@ -76,7 +76,7 @@ public partial class SeekerInterview : ComponentBase
     private string? PickedBudget => _budgetMin is { } min ? BudgetRange.Format(min, _budgetMax)
         : _budgetMax is { } max ? Pricing.BudgetIdOf(null, max) : null;
 
-    // "Most people pay ₱1,000 for Aircon cleaning." (the job's average), as an anchor above the choices.
+    // "A usual price for Aircon cleaning is about ₱1,000." (the job's average), as an anchor above the choices.
     private string? BudgetWhy =>
         Pricing.GuideFor(Answers.ServiceId, Answers.CategoryId) is { } guide
             ? T.Format(Copy.BudgetTypical, Money.Peso(guide.Average), Label(ReferenceData.FindService(Answers.ServiceId)

@@ -349,3 +349,32 @@ listed here.
   the only filled button.
 - **Why:** one control for one kind of answer across the app, and one filled button per screen. Code:
   `JobPosts/PostPartFields.razor(.cs)`.
+
+## 31. Onboarding copy: no claims we can't back, and every "why" says what's in it for you
+
+(The onboarding focus starts here: a review against `onboarding-ux-review` and `docs/onboarding.md`.)
+
+- **Before:**
+  - The worker's price step titled its guide chips "What others charge for this:".
+  - The household's budget step said "Most people pay ₱1,000 for Aircon cleaning."
+  - The photo nudges said "Customers pick workers with photos first."
+  - Those numbers are the config's price guides, not measured behaviour: fake social proof, which the trust
+    guardrails forbid.
+  - Several "why" lines talked about the system ("So we can filter Skilled workers.") or both claimed to be "first"
+    ("Customers look at this first." on experience, "Customers see it first." on price).
+  - The role screen's Taglish called the worker tile "Mag hanap ng Tarbaho", while the English said "I am a Skilled
+    Worker", and its hint repeated the label. The title named the household first, though the worker tile sits on top.
+- **After:**
+  - "Usual prices for these services:" / "Karaniwang presyo para dito:".
+  - "A usual price for {job} is about ₱1,000."
+  - "Workers with photos show higher in search", which is true (`SearchRanker.PhotosFeature`).
+  - The jobs step: "You'll only see workers who do this."
+  - Experience: "It shows on your listing."
+  - Price: "It shows in green on your listing."
+  - The role screen: "Skilled Worker ako" with "Magkaroon ng customer malapit sa'yo". The title now names the worker
+    first, "Offer your skills or find a skilled worker", in the same order as the tiles.
+- **Why:**
+  - No fake numbers or social proof (trust guardrail).
+  - Ask → Offer: every ask carries the person's own benefit.
+  - The Spark Effect: a one-tap answer must be clear at a glance, in both languages alike.
+- **Code:** `Services/Localization/Copy.cs`.

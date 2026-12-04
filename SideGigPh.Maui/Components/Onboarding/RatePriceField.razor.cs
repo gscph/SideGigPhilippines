@@ -7,7 +7,7 @@ namespace SideGigPh.Maui.Components.Onboarding;
 
 /// <summary>
 /// A Skilled Worker's price: one peso box (their average price per service), a note that it is only a guide for
-/// customers and not the final amount they pay, and what others charge for the worker's jobs (low / average / high
+/// customers and not the final amount they pay, and the usual prices for the worker's jobs (low / average / high
 /// from the price guides, <see cref="Pricing.GuideOver"/>) as chips that fill the box in one tap. No guide for an
 /// "Others" job: the box alone.
 /// </summary>

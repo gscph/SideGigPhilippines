@@ -19,16 +19,16 @@ public static class Copy
     // --- Role fork --------------------------------------------------------
     // Service words, never job/hire/employment words: Tarbaho is a directory of independent workers, not an employer
     // or recruiter (Labor Code Art. 13(b); docs/legal/README.md L1).
-    public static readonly LocalizedText RoleTitle = new("Find a skilled worker or offer your skills", "Maghanap ng skilled worker o mag hanap ng tarbaho.");
+    public static readonly LocalizedText RoleTitle = new("Offer your skills or find a skilled worker", "Mag-alok ng serbisyo o maghanap ng skilled worker");
     public static readonly LocalizedText RoleSeeker = new("I need something done", "May ipapagawa ako");
     public static readonly LocalizedText RoleSeekerHint = new("Aircon, construction, errands, drivers, repairs", "Aircon, construction, errands, driver, repair");
-    public static readonly LocalizedText RoleProfessional = new("I am a Skilled Worker", "Mag hanap ng Tarbaho");
-    public static readonly LocalizedText RoleProfessionalHint = new("Get customers near you", "Magkaroon ng Tarbaho");
+    public static readonly LocalizedText RoleProfessional = new("I am a Skilled Worker", "Skilled Worker ako");
+    public static readonly LocalizedText RoleProfessionalHint = new("Get customers near you", "Magkaroon ng customer malapit sa'yo");
 
     // --- Seeker interview -------------------------------------------------
     public static readonly LocalizedText SeekerCategoryTitle = new("What do you need done?", "Ano'ng ipapagawa mo?");
     public static readonly LocalizedText SeekerServiceTitle = new("What exactly do you need?", "Ano mismo ang ipapagawa mo?");
-    public static readonly LocalizedText SeekerServiceWhy = new("So we can filter Skilled workers.", "Para ma filter namin ang mga Skilled worker.");
+    public static readonly LocalizedText SeekerServiceWhy = new("You'll only see workers who do this.", "Makikita mo lang ang mga gumagawa nito.");
     public static readonly LocalizedText OtherJobSeekerLabel = new("What do you need done?", "Ano'ng ipapagawa mo?");
     public static readonly LocalizedText OtherJobProLabel = new("What other work do you do?", "Anong iba pang gawa ang kaya mo?");
     public static readonly LocalizedText OtherShowList = new("Show the list again", "Ipakita ulit ang listahan");
@@ -50,7 +50,7 @@ public static class Copy
     public static readonly LocalizedText SeekerFindByWhy = new("You can do both later from Home.", "Pwede mo rin gawin pareho later sa Home.");
 
     // Budget. {0} = a peso amount or range, {1} = the job.
-    public static readonly LocalizedText BudgetTypical = new("Most people pay {0} for {1}.", "Usually {0} ang bayad sa {1}.");
+    public static readonly LocalizedText BudgetTypical = new("A usual price for {1} is about {0}.", "Karaniwang presyo ng {1}: mga {0}.");
     public static readonly LocalizedText BudgetLow = new("Budget-friendly", "Tipid");
     public static readonly LocalizedText BudgetMid = new("Average", "Average");
     public static readonly LocalizedText BudgetHigh = new("For bigger or harder work", "Para sa mas malaki o mahirap na work");
@@ -281,14 +281,14 @@ public static class Copy
     public static readonly LocalizedText ProAreasTitle = new("Which towns do you go to?", "Saang mga bayan ka pumupunta?");
     public static readonly LocalizedText ProAreasWhy = new("Customers in these towns see you first.", "Ikaw ang unang makikita ng customer sa mga bayan na 'to.");
     public static readonly LocalizedText ProExperienceTitle = new("How long have you done this work?", "Gaano ka na katagal sa work na 'to?");
-    public static readonly LocalizedText ProExperienceWhy = new("Customers look at this first.", "Ito ang unang tinitingnan ng customer.");
+    public static readonly LocalizedText ProExperienceWhy = new("It shows on your listing.", "Lalabas ito sa listing mo.");
     public static readonly LocalizedText ProRateTitle = new("What's your usual price per service?", "Magkano usually ang singil mo per service?");
-    public static readonly LocalizedText ProRateWhy = new("Type one amount. Customers see it first.", "Isang amount lang. Ito ang unang makikita ng customer.");
+    public static readonly LocalizedText ProRateWhy = new("Type one amount. It shows in green on your listing.", "Isang amount lang. Lalabas ito na green sa listing mo.");
     public static readonly LocalizedText RateFieldLabel = new("Your average price (₱)", "Average price mo (₱)");
     public static readonly LocalizedText RateNote = new(
         "This is your average price. It's only a guide for customers, not the final amount they pay you. You agree on the price before the work.",
         "Ito ang average price mo. Guide lang 'to sa customer, hindi ang final na bayad sa'yo. Pag-uusapan n'yo ang price bago ang work.");
-    public static readonly LocalizedText RateGuideTitle = new("What others charge for this:", "Singil ng iba para dito:");
+    public static readonly LocalizedText RateGuideTitle = new("Usual prices for these services:", "Karaniwang presyo para dito:");
     public static readonly LocalizedText RateGuideLow = new("Low {0}", "Mababa {0}");
     public static readonly LocalizedText RateGuideAverage = new("Average {0}", "Average {0}");
     public static readonly LocalizedText RateGuideHigh = new("High {0}", "Mataas {0}");
@@ -672,7 +672,7 @@ public static class Copy
     public static readonly LocalizedText SetupPhoto = new("Add a photo of you", "Maglagay ng photo mo");
     public static readonly LocalizedText SetupPhotoWhy = new("Customers trust a face.", "Mas nagtitiwala ang customer kapag may mukha.");
     public static readonly LocalizedText SetupWork = new("Add photos of your work", "Maglagay ng photos ng gawa mo");
-    public static readonly LocalizedText SetupWorkWhy = new("Optional. Customers pick workers with photos first.", "Optional. Inuuna ng customer ang may photos.");
+    public static readonly LocalizedText SetupWorkWhy = new("Optional. Workers with photos show higher in search.", "Optional. Mas mataas sa search ang may photos.");
     public static readonly LocalizedText SetupPhone = new("Confirm your number", "I-confirm ang number mo");
     public static readonly LocalizedText SetupPhoneWhy = new("We text you a code. Customers see it only once they pick you.", "Ite-text ka namin ng code. Makikita lang ng customer kapag pinili ka.");
     public static readonly LocalizedText SetupPhoneDone = new("Confirmed with a text code.", "Na-confirm na gamit ang code sa text.");
@@ -694,7 +694,7 @@ public static class Copy
         "Pinipili ng customer ang mapagkakatiwalaan. Lalabas ang bawat badge sa listing mo at aangat ka sa search. Libre ito.");
     public static readonly LocalizedText BadgesCount = new("{0} of {1}", "{0} sa {1}");
     public static readonly LocalizedText WorkPhotosNudgeTitle = new("Be seen more: add work photos", "Mas makikita ka: maglagay ng photos ng gawa mo");
-    public static readonly LocalizedText WorkPhotosNudgeText = new("Customers pick workers with photos first, and you show higher in search.", "Inuuna ng customer ang may photos, at mas mataas ka sa search.");
+    public static readonly LocalizedText WorkPhotosNudgeText = new("Workers with photos show higher in search, and customers see your work.", "Mas mataas sa search ang may photos, at nakikita ng customer ang gawa mo.");
     public static readonly LocalizedText BadgeNudgeTitle = new("Get more customers with badges", "Dumami ang customer gamit ang badges");
     public static readonly LocalizedText BadgeNudgeText = new("Workers with an ID or clearance badge show higher in search, and customers trust them more.", "Mas mataas ka sa search kapag may ID o clearance badge ka, at mas nagtitiwala ang customer.");
     public static readonly LocalizedText BadgeNudgeButton = new("Add a badge", "Maglagay ng badge");
@@ -764,7 +764,7 @@ public static class Copy
     // --- Photos -----------------------------------------------------------
     public static readonly LocalizedText PhotosTitle = new("Photos of your work", "Photos ng gawa mo");
     public static readonly LocalizedText PhotosCount = new("{0} of {1} photos", "{0} sa {1} photos");
-    public static readonly LocalizedText PhotosWhy = new("Add photos of your work. Customers pick workers with photos first. Up to {0} photos.", "Maglagay ng photos ng gawa mo. Inuuna ng customer ang may photos. Hanggang {0} photos.");
+    public static readonly LocalizedText PhotosWhy = new("Add photos of your work. Workers with photos show higher in search. Up to {0} photos.", "Maglagay ng photos ng gawa mo. Mas mataas sa search ang may photos. Hanggang {0} photos.");
     public static readonly LocalizedText PhotosAdd = new("Add photos", "Mag-add ng photos");
     public static readonly LocalizedText PhotoSlotAdd = new("Add", "Mag-add");
     public static readonly LocalizedText PhotosFull = new("You've reached {0} photos. Remove one to add another.", "Umabot ka na sa {0} photos. Magtanggal muna bago mag-add.");
