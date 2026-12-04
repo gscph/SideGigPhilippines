@@ -19,13 +19,13 @@ else
         {
             <MudText Typo="Typo.body1" Color="Color.Secondary" Align="Align.Center" role="@(Offline ? "status" : null)">@(Offline ? T.Get(CommonCopy.NoConnection) : Text)</MudText>
         }
-        @if (Offline && OnRetry.HasDelegate)
+        @if ((Offline || Failed) && OnRetry.HasDelegate)
         {
             <MudButton Variant="Variant.Outlined" Color="Color.Dark" StartIcon="@Icons.Material.Rounded.Refresh" Disabled="_retrying" OnClick="RetryAsync">
                 @T.Get(CommonCopy.TryAgain)
             </MudButton>
         }
-        else if (!Offline && ChildContent is not null)
+        else if (!Offline && !Failed && ChildContent is not null)
         {
             @ChildContent
         }

@@ -38,7 +38,7 @@
         else if (_failed)
         {
             <MudText Typo="Typo.h4" HtmlTag="h1" Class="app-visually-hidden">@T.Get(Copy.ChatTitle)</MudText>
-            <EmptyState Icon="@Icons.Material.Outlined.ChatBubbleOutline" Text="@T.Get(Copy.ChatNotOpened)" OnRetry="RetryAsync" />
+            <EmptyState Icon="@Icons.Material.Outlined.ChatBubbleOutline" Text="@T.Get(Copy.ChatNotOpened)" OnRetry="RetryAsync" Failed="true" />
         }
         else
         {

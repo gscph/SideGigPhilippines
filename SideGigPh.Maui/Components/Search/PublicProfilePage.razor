@@ -49,7 +49,7 @@
                 <MudDivider />
                 @if (_reviewsFailed)
                 {
-                    <EmptyState Icon="@Icons.Material.Outlined.RateReview" Text="@T.Get(Copy.ReviewsNotLoaded)" OnRetry="LoadReviewsAsync" />
+                    <EmptyState Icon="@Icons.Material.Outlined.RateReview" Text="@T.Get(Copy.ReviewsNotLoaded)" OnRetry="LoadReviewsAsync" Failed="true" />
                 }
                 else
                 {
