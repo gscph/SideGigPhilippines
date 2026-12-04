@@ -245,3 +245,13 @@ listed here.
   Build-checked; not seen on the A15 (unplugged this run).
 - **Why:** an empty state must never lie (iterations 15–18), and Airbnb's Back looks the same on every screen. Code:
   `Search/ProReviewsPage.razor(.cs)`.
+
+## 21. One Back arrow everywhere
+
+- **Before:** two screens still drew Back as the square-ended filled arrow: the worker profile (`ProfileActions`, on
+  the cover and on the plain top) and the badge proof page (`BadgeProofPage`, also in the theme's purple instead of
+  ink). Every other screen uses the rounded ink arrow, so the profile's Back looked different from the reviews page
+  it opens (fixed in iteration 20).
+- **After:** both use `Icons.Material.Rounded.ArrowBack` in `Color.Dark`. A grep for `ArrowBack` finds no other
+  style left in the app or the skeleton. Build-checked; not seen on the A15 (unplugged this run).
+- **Why:** Airbnb's Back is the same glyph and color on every screen; a different arrow reads as a different app.
