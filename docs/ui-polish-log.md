@@ -221,3 +221,14 @@ listed here.
   `Copy.ChatNotOpened`. Build-checked; not walked on the Galaxy A15 (its Wi-Fi blocks the API).
 - **Why:** a tap on a notification is a promise to show that message; Airbnb keeps you on the thread with a retry
   rather than dropping you on the list. Code: `Professional/ProChatPage.razor(.cs)`.
+
+## 19. Offline strip: solid, so the page no longer shows through it
+
+- **Before:** the sticky "you're offline" strip used MudAlert's Normal severity, whose background is a see-through
+  tint (`--mud-palette-dark-hover`), so a page scrolling under it (the Me page's avatar, a chat's bubbles) showed
+  through the words (seen on the Galaxy A15 in the #147 QA).
+- **After:** the strip is solid gray (`--mud-palette-background-gray`) with the same hairline under it as the top
+  bar, so it reads as part of the bar, not a sheet over the page. CSS only (`.app-offline-banner` in
+  `mobile-app-theme.css`). Build-checked; not seen on the A15 (unplugged this run).
+- **Why:** Airbnb's sticky bars are opaque with a hairline; text over moving content is hard to read and looks like
+  a rendering glitch.
