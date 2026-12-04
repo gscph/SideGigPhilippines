@@ -22,7 +22,13 @@ public partial class ProReviewsPage : ComponentBase
 
     private string CountTitle => _reviews.Count == 1 ? T.Get(Copy.StatOneReview) : T.Format(Copy.StatReviews, _reviews.Count);
 
-    protected override async Task OnParametersSetAsync()
+    protected override Task OnParametersSetAsync() => LoadAsync();
+
+    /// <summary>
+    /// A failed read comes back as no reviews, so the empty state says "No internet" with Try again while offline
+    /// (and reads them again once back online), never "No reviews yet" for a worker who has some.
+    /// </summary>
+    private async Task LoadAsync()
     {
         _loading = true;
         _reviews = await Workspace.GetReviewsAsync(Id);

@@ -44,6 +44,12 @@ public partial class EmptyState : ComponentBase, IDisposable
     /// <summary>Reads the list again: Try again while offline, and on its own when the connection comes back.</summary>
     [Parameter] public EventCallback OnRetry { get; set; }
 
+    /// <summary>
+    /// The read is known to have failed (not an empty list), so Try again shows online too: a server error, or a
+    /// connection that came back before the page drew.
+    /// </summary>
+    [Parameter] public bool Failed { get; set; }
+
     /// <summary>Only a list read from the server (one with <see cref="OnRetry"/>) can be empty because the phone is offline.</summary>
     private bool Offline => OnRetry.HasDelegate && !Network.IsOnline;
 

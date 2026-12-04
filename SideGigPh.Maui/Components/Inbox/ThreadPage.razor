@@ -31,8 +31,14 @@
         }
         else if (_pro is null)
         {
-            <MudText Typo="Typo.h4" HtmlTag="h1">@T.Get(Copy.ProNotFoundTitle)</MudText>
-            <MudText Typo="Typo.body1" Color="Color.Secondary">@T.Get(Copy.ProNotFound)</MudText>
+            <MudText Typo="Typo.h4" HtmlTag="h1" Class="app-visually-hidden">@T.Get(Copy.ChatTitle)</MudText>
+            <EmptyState Icon="@Icons.Material.Outlined.PersonOff" Title="@T.Get(Copy.ProNotFoundTitle)"
+                        Text="@T.Get(Copy.ProNotFound)" OnRetry="RetryAsync" />
+        }
+        else if (_failed)
+        {
+            <MudText Typo="Typo.h4" HtmlTag="h1" Class="app-visually-hidden">@T.Get(Copy.ChatTitle)</MudText>
+            <EmptyState Icon="@Icons.Material.Outlined.ChatBubbleOutline" Text="@T.Get(Copy.ChatNotOpened)" OnRetry="RetryAsync" Failed="true" />
         }
         else
         {
@@ -78,7 +84,7 @@
     </ChildContent>
 
     <Footer>
-        @if (!_loading && _pro is not null)
+        @if (!_loading && _pro is not null && !_failed)
         {
             <ChatComposer @bind-Message="_message" Busy="_busy" OnSend="SendAsync" Error="@_error" />
         }

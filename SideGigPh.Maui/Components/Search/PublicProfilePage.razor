@@ -11,7 +11,7 @@
                     </ProfileCover>
                     <MudStack Spacing="5" Class="profile-sheet">
                         <ProfileHero Listing="_pro" SeekerTownId="@Workspace.Request.CityId" OnCover="true" />
-                        <ProfileStatRow Listing="_pro" Reviews="@ProfileFacts.Summary(_reviews)" />
+                        <ProfileStatRow Listing="_pro" Reviews="@StatReviews" />
                     </MudStack>
                 </MudStack>
             }
@@ -28,8 +28,9 @@
             }
             else if (_pro is null)
             {
-                <MudText Typo="Typo.h5" HtmlTag="h1">@T.Get(Copy.ProNotFoundTitle)</MudText>
-                <MudText Typo="Typo.body1" Color="Color.Secondary">@T.Get(Copy.ProNotFound)</MudText>
+                <MudText Typo="Typo.h4" HtmlTag="h1" Class="app-visually-hidden">@T.Get(Copy.ProProfileTitle)</MudText>
+                <EmptyState Icon="@Icons.Material.Outlined.PersonOff" Title="@T.Get(Copy.ProNotFoundTitle)"
+                            Text="@T.Get(Copy.ProNotFound)" OnRetry="LoadAsync" />
             }
             else
             {
@@ -37,7 +38,7 @@
                 {
                     <MudStack Spacing="5">
                         <ProfileHero Listing="_pro" SeekerTownId="@Workspace.Request.CityId" />
-                        <ProfileStatRow Listing="_pro" Reviews="@ProfileFacts.Summary(_reviews)" />
+                        <ProfileStatRow Listing="_pro" Reviews="@StatReviews" />
                     </MudStack>
                 }
                 <MudDivider />
@@ -46,7 +47,14 @@
                 <JobList Listing="_pro" />
 
                 <MudDivider />
-                <ReviewStrip Reviews="_reviews" AllHref="@SeekerRoutes.ProReviews(_pro.Id)" />
+                @if (_reviewsFailed)
+                {
+                    <EmptyState Icon="@Icons.Material.Outlined.RateReview" Text="@T.Get(Copy.ReviewsNotLoaded)" OnRetry="LoadReviewsAsync" Failed="true" />
+                }
+                else
+                {
+                    <ReviewStrip Reviews="_reviews" AllHref="@SeekerRoutes.ProReviews(_pro.Id)" />
+                }
             }
         </MudStack>
 

@@ -24,11 +24,18 @@ public partial class ThreadPage : ComponentBase, IDisposable
     [Inject] private PickedContact Contact { get; set; } = default!;
     [Inject] private AppVisibility Visibility { get; set; } = default!;
     [Inject] private SignInGate Gate { get; set; } = default!;
+    [Inject] private INetworkStatus Network { get; set; } = default!;
     [Inject] private NavigationManager Nav { get; set; } = default!;
 
     [Parameter] public string Id { get; set; } = string.Empty;
 
     private ProfessionalListing? _pro;
+
+    /// <summary>
+    /// The messages didn't come (a failed read comes back empty): offline, or the Inbox has this chat. The page says so
+    /// with Try again instead of looking like a new chat with a first message ready to send again.
+    /// </summary>
+    private bool _failed;
 
     /// <summary>Call and Text show: the Seeker picked their offer on a post. The page never holds the number (<see cref="PickedContact"/>).</summary>
     private bool _canContact;
@@ -91,12 +98,29 @@ public partial class ThreadPage : ComponentBase, IDisposable
             var canContact = Contact.IsOpenAsync(Id);
             var jobs = _jobs.LoadAsync();
             _history = await Workspace.GetMessagesAsync(Id);
-            _message = _history.Count == 0 ? Workspace.DefaultMessage(_pro) : null;
-            _watch = Workspace.WatchChat(Id, _history.LastId, chat => InvokeAsync(() => ReloadAsync(chat)));
+            _failed = _history.Count == 0 && (!Network.IsOnline || Workspace.ThreadWith(Id) is not null);
+            _message = _history.Count == 0 && !_failed ? Workspace.DefaultMessage(_pro) : null;
+            if (!_failed)
+            {
+                _watch = Workspace.WatchChat(Id, _history.LastId, chat => InvokeAsync(() => ReloadAsync(chat)));
+            }
+
             _canContact = await canContact;
             await jobs;
             await read;
         }
+    }
+
+    /// <summary>
+    /// The worker didn't load. A failed read comes back as no worker, so offline the page says "No internet" with Try
+    /// again (the <see cref="EmptyState"/>), never "not found", and reads the chat again once back online.
+    /// </summary>
+    private async Task RetryAsync()
+    {
+        _loading = true;
+        _watch?.Dispose();
+        await LoadAsync();
+        _loading = false;
     }
 
     private async Task SendAsync()

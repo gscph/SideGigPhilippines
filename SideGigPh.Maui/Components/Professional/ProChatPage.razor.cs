@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Components;
 using Microsoft.Extensions.Logging;
+using MobileAppTheme.Services;
 using MudBlazor;
 using SideGigPh.Maui.Models;
 using SideGigPh.Maui.Services;
@@ -25,6 +26,7 @@ public partial class ProChatPage : ComponentBase, IDisposable
     [Inject] private AppVisibility Visibility { get; set; } = default!;
     [Inject] private SignInGate Gate { get; set; } = default!;
     [Inject] private ChatAlerts Alerts { get; set; } = default!;
+    [Inject] private INetworkStatus Network { get; set; } = default!;
 
     [Parameter] public string ChatId { get; set; } = string.Empty;
 
@@ -51,6 +53,9 @@ public partial class ProChatPage : ComponentBase, IDisposable
     /// <summary>The messages have loaded, so the list can open scrolled to the newest.</summary>
     private bool _loaded;
 
+    /// <summary>The chat couldn't be read while offline: "No internet" with Try again, not an endless skeleton.</summary>
+    private bool _offline;
+
     protected override void OnInitialized()
     {
         // A push for another chat or a new request opens it; the Inbox and the Requests feed are read again.
@@ -71,14 +76,33 @@ public partial class ProChatPage : ComponentBase, IDisposable
         }
 
         _error = null;
+        await OpenAsync();
+    }
+
+    /// <summary>
+    /// Reads the chat and starts watching it. A failed read comes back as no chat: offline the page stays with "No
+    /// internet" and Try again (and reads it again by itself once back online), so a notification tapped offline isn't
+    /// lost; online a chat that isn't there goes back to the Inbox.
+    /// </summary>
+    private async Task OpenAsync()
+    {
         _loaded = false;
+        _offline = false;
         _watch?.Dispose();
         _jobs?.Dispose();
         _jobs = null;
         await LoadAsync();
         if (_chat is null)
         {
-            Nav.NavigateTo(ProRoutes.Inbox, replace: true);
+            if (Network.IsOnline)
+            {
+                Nav.NavigateTo(ProRoutes.Inbox, replace: true);
+            }
+            else
+            {
+                _offline = true;
+            }
+
             return;
         }
 
