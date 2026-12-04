@@ -1573,7 +1573,7 @@ Tawag nang tawag, hindi naman tuloy? 📵
 
 Sayang ang load. Sayang ang biyahe.
 
-Sa Tarbaho, kita mo muna ang request: ano ang sira, may picture, at magkano ang budget. Chat sa app bago ka pumunta. Libre ang profile, sa'yo ang buong bayad.
+Sa Tarbaho, kita mo muna ang request: ano ang sira, may picture, at magkano ang budget. Chat sa app bago ka pumunta. Libre ang profile, bayad sa'yo pagkatapos ng gawa.
 
 I-download ang Tarbaho. 👉 [Google Play link]
 
@@ -1623,7 +1623,7 @@ Bawat natapos mo, may review. ⭐
 
 Nadadagdag sa profile mo, kasama ang picture ng gawa mo at ilang taon ka na.
 
-Sa Tarbaho, kita ng mga household sa Angono, Antipolo at Taytay ang reviews mo bago sila mag-message. Libre ang profile, sa'yo ang buong bayad.
+Sa Tarbaho, kita ng mga household sa Angono, Antipolo at Taytay ang reviews mo bago sila mag-message. Libre ang profile, bayad sa'yo pagkatapos ng gawa.
 
 I-download ang Tarbaho. 👉 [Google Play link]
 
@@ -1753,7 +1753,7 @@ When: any time · Images: `out/w48-libre-feed.png`, `out/w48-libre-story.png`
 ```
 Libre ang profile. 🆓
 
-Libre ang profile. Walang monthly. Bayad sa'yo pagkatapos ng gawa.
+Libre ang profile. Walang monthly. Sa'yo ang buong bayad.
 
 Gumawa ng profile sa Tarbaho ngayon, para makita ka ng mga household sa Angono, Antipolo at Taytay.
 

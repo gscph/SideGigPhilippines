@@ -32,14 +32,14 @@ CAROUSELS = [
                      steps=["Gumawa ng libreng profile: serbisyo, presyo, at mga bayan mo",
                             "Ang mga household na malapit ang magme-message sa'yo",
                             "Sa Requests, mag-alok ng sarili mong presyo",
-                            "Sa'yo ang buong bayad. Walang komisyon."],
-                     cta="I-download ang Tarbaho. Walang komisyon.")],
+                            "Bayad sa'yo pagkatapos ng gawa. Libre ang profile."],
+                     cta="I-download ang Tarbaho. Libre.")],
         caption=(
             "Gusto mo ng dagdag na customer? Ganito gumagana ang Tarbaho: 👇\n\n"
             "1️⃣ Gumawa ng libreng profile: ang serbisyo mo, ang presyo mo, at ang mga bayan na pinupuntahan mo.\n"
             "2️⃣ Ang mga household sa Angono, Antipolo at Taytay ang magme-message sa'yo.\n"
             "3️⃣ Sa Requests, makikita mo ang mga bahay na may kailangang ipagawa. Mag-alok ng sarili mong presyo.\n"
-            "4️⃣ Sa'yo ang buong bayad. Walang komisyon.\n\n"
+            "4️⃣ Bayad sa'yo pagkatapos ng gawa. Libre ang profile.\n\n"
             "I-download ang Tarbaho. 👉 {link}\n\n"
             "#Tarbaho #Sideline #Raket #Angono #Antipolo #Taytay"
         ),
@@ -85,14 +85,14 @@ CAROUSELS = [
                         "Ang mga household na malapit ang magme-message sa'yo",
                         "Tingnan ang Requests at mag-alok ng sarili mong presyo"]),
             dict(kind="cta", title="I-download ang Tarbaho.",
-                 body="Walang komisyon. Sa'yo ang buong bayad."),
+                 body="Libre ang profile. Bayad sa'yo pagkatapos ng gawa."),
         ],
         caption=(
             "Marunong ka. Pero walang tumatawag? 🧰\n\n"
             "Swipe para makita kung paano ka mahahanap ng mga customer sa bayan mo. 👉\n\n"
             "Sa Tarbaho, gumawa ng libreng profile. Ang mga household sa Angono, Antipolo at Taytay ang magme-message "
             "sa'yo, at makikita mo ang mga Request nila para makapag-alok ka ng presyo mo.\n\n"
-            "Walang komisyon. Sa'yo ang buong bayad. 👉 {link}\n\n"
+            "Libre ang profile. Bayad sa'yo pagkatapos ng gawa. 👉 {link}\n\n"
             "#Tarbaho #Sideline #Raket #Angono #Antipolo #Taytay"
         ),
     ),

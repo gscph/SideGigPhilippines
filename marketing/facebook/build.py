@@ -193,7 +193,7 @@ body {{ font-family: 'DM Sans', sans-serif; background: #5B2A86; color: #ffffff;
 </style></head><body><div class="box">
 <div class="brand">{LOGO.format(c="#ffffff")}Tarbaho</div>
 <div class="lines">May sira sa bahay? Mga skilled worker na malapit sa'yo.<br>
-<span class="g">Skilled worker ka? Walang komisyon, sa'yo ang buong bayad.</span></div>
+<span class="g">Skilled worker ka? Libre ang profile, bayad sa'yo pagkatapos ng gawa.</span></div>
 <div class="icons">{icons}</div>
 <div class="towns">Angono · Antipolo · Taytay</div>
 </div></body></html>"""

@@ -195,4 +195,4 @@ Not SignalR: SignalR only reaches an app that is open, and the open app already 
 
 ## 7. Later (alpha feedback decides)
 
-businesses / org accounts · photos in chat · review photos · a Skilled Worker's reply to a review · "available today" toggle · saved workers · unblocking · perceptual hash for edited copies of photos · GCash · PostGIS distance search.
+businesses / org accounts · photos in chat · review photos · a Skilled Worker's reply to a review · "available today" toggle · saved workers · unblocking · GCash · PostGIS distance search.

@@ -42,7 +42,7 @@ for f in "${FILES[@]}"; do
   esac
 
   # Text between tags that isn't Razor (@...), e.g. <MudText>Hello</MudText>.
-  # LanguagePage is the one allowed exception: no language is chosen yet (taglish-copy skill).
+  # LanguagePage is the one allowed exception: no language is chosen yet (CLAUDE.md, Bilingual copy).
   [ "$base" = "LanguagePage.razor" ] && skip_literal=1 || skip_literal=0
   [ "$skip_literal" -eq 1 ] || grep -noE '>[^<>@]*[A-Za-z]{2,}[^<>@]*<' "$f" | while IFS= read -r hit; do
     text="$(echo "$hit" | sed -E 's/^[0-9]+:>//; s/<$//; s/^[[:space:]]+|[[:space:]]+$//g')"

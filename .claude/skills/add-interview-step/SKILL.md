@@ -11,7 +11,7 @@ The onboarding is language, then sign in, then the role fork, then a Seeker or P
 
 | Piece | File |
 |---|---|
-| Saved answers (on device, no account) | `Models/OnboardingState.cs` (`SeekerAnswers`, `ProfessionalDraft`), persisted by `IOnboardingStore` (`Services/Local/FileOnboardingStore.cs`) |
+| Saved answers (on the phone) | `Models/OnboardingState.cs` (`SeekerAnswers`, `ProfessionalDraft`), persisted by `IOnboardingStore` (`Services/Local/FileOnboardingStore.cs`) |
 | Seeker steps | `enum SeekerStep` and its rules in `Services/OnboardingSteps.cs`; page `Components/Onboarding/SeekerInterview.razor(.cs)` |
 | Pro steps | `enum ProStep` and its rules in `Services/OnboardingSteps.cs`; page `Components/Onboarding/ProfessionalInterview.razor(.cs)` |
 | Start routing / resume | `Components/Onboarding/LaunchRouter.razor.cs` |

@@ -32,12 +32,12 @@ flowchart TD
     F -->|May ipapagawa ako| S1
     F -->|Mag hanap ng Tarbaho| P1
 
-    subgraph Seeker["Seeker: 5 taps to results"]
+    subgraph Seeker["Seeker: 6 taps to results or a post"]
       S1[What do you need done?] --> S2[What kind of job?]
       S2 --> S3[Which town? one home town]
       S3 --> S4[When?]
       S4 --> S5[What's your budget?]
-      S5 --> LI[Finding pros... loader]
+      S5 --> S6{Search or post?}
     end
 
     subgraph Pro["Professional: listing in about 2 min"]
@@ -50,7 +50,8 @@ flowchart TD
       P7 --> PV[Preview: how customers see you]
     end
 
-    LI --> R[Results, budget fits first]
+    S6 -->|Search| R[Results, cheaper fits first]
+    S6 -->|Post| JP[Post form, filled in]
     PV --> PH[Pro home]
     PH -.->|Publish; Google with no number: add phone| LIVE[Listing live]
 ```
@@ -84,7 +85,7 @@ Then step 7 shows the next page's shape in gray (`ResultsSkeleton`, or the post 
 
 **Results:**
 - A summary pill at the top opens the search sheet (`/seeker/find`).
-- Pros in the budget come first, with a green badge.
+- Cheaper workers within the budget rank higher, with a gray "Fits your budget" pill; a worker over it shows "Above your budget" and ranks lower, never hidden.
 - Each worker is a `ResultRow` that opens their profile; Contact opens the in-app chat with a ready first message. Call and Text show on the chat only after the household picks that worker's offer (numbers stay private until then).
 - **Cold start:** if no one serves the town, widen to the other served towns and say so. Never show an empty screen without a reason.
 
@@ -203,10 +204,10 @@ Thumbtack, TaskRabbit, Upwork and Carousell weren't reachable on Page Flows. The
 | `/` | `Onboarding/LaunchRouter` | Loads `IOnboardingStore`, applies the language and redirects to `/start`, `/start/role`, the resume step, `/seeker` or `/professional`. The splash shows at once only on the app's first visit (after `index.html`'s); the language and sign-in pass through here too, and then it shows only past `ShowSplashAfter` (300 ms), so a quick hop never flashes it. |
 | `/start` | `Onboarding/LanguagePage` | English / Taglish. |
 | `/start/role` | `Onboarding/RolePage` | Seeker / Professional fork. |
-| `/start/seeker/{step?}` | `Onboarding/SeekerInterview` | S1–S6, plus the loader at step 7. |
+| `/start/seeker/{step?}` | `Onboarding/SeekerInterview` | S1–S6, then step 7 shows a skeleton of the next page while the answers save. |
 | `/start/pro/{step?}` | `Onboarding/ProfessionalInterview` | 1 trade, 2 jobs, 3 rate, 4 towns, 5 experience, 6 selfie (required, `SelfieField`), 7 verified number (`NumberField`, only for a Google/Apple account with no number while an SMS code can still be sent today, "Do this later" moves on), 8 preview; its Done opens `/professional/publish` (which asks for the number again if it was put off). |
 | `/seeker` | `Seeker/SeekerHome` | Seeker home in the shared `AppShell` (top bar + tabs Home, Post, Inbox, Me): the search pill, trade icon rail, post card, recent searches, recent messages. |
-| `/seeker/search` | `Search/SearchPage` | Free-text or tapped search, job chips, town/budget filters; ranked results grouped by town. The Seeker interview lands here. |
+| `/seeker/search` | `Search/SearchPage` | Free-text or tapped search, the summary pill (opens the search sheet `/seeker/find`), Budget and Sort menus; ranked results grouped by town. The Seeker interview lands here or on the post form. |
 | `/pro/{id}` | `Search/PublicProfilePage` | A pro's public profile with a pinned Contact button. |
 | `/inbox` · `/inbox/{id}` | `Inbox/InboxPage` · `Inbox/ThreadPage` | Contacted pros; the thread has a ready message and Send; Call and Text only after a pick. |
 | `/me` · `/me/reviews` · `/me/reviews/rate/{id}` | `Seeker/*Page` | The Me tab (`SeekerMePage`: name, "Become a Skilled Worker" card (or Switch to Skilled Worker once set up), Your reviews link, language, Delete account), the Seeker's reviews and pros to rate, and writing a review. |
@@ -277,13 +278,13 @@ A silent anonymous session at launch gives a UID for API calls and App Check wit
 - **Pro activation:** preview confirmed (later, listing live). Also drafts left unfinished, and the distribution of rates and goals per trade and town. That last one is real data for the seeker's price hints.
 
 ## 8. Open questions
-1. **Edit name:** a Skilled Worker's listing shows the account name. A shop name ("Mang Jun Aircon Services") needs an edit-name option on the Me page.
+1. ~~**Edit name**~~: done, Me → Change name (the skeleton name page in edit mode).
 2. **Monetization:** subscription, boost or lead fees? This decides when GCash is collected.
-4. **Barangay-level location:** the 3 towns' barangays are server data now (`dbo.Barangays`, optional on the Seeker's town step and the post form); search and the workers' feed don't rank by barangay yet, and workers don't pick barangays.
-5. ~~**Non-trade pros**~~: done, the "Others" tile saves what they type as their trade.
-6. **Per-service town coverage:** today a pro's towns apply to all their services. If pros need "I do installs only in Taytay", coverage has to move to each service (and later to barangays).
-7. **Category count (6 + Others today):** past about 10 tiles, S1 should show popular categories first with a "More" option, or add search (Hick's Law).
-8. **Viber / Messenger** contact buttons, alongside Call and Text.
+3. **Barangay-level location:** the 3 towns' barangays are server data now (`dbo.Barangays`, optional on the Seeker's town step and the post form); search and the workers' feed don't rank by barangay yet, and workers don't pick barangays.
+4. ~~**Non-trade pros**~~: done, the "Others" tile saves what they type as their trade.
+5. **Per-service town coverage:** today a pro's towns apply to all their services. If pros need "I do installs only in Taytay", coverage has to move to each service (and later to barangays).
+6. **Category count (6 + Others today):** past about 10 tiles, S1 should show popular categories first with a "More" option, or add search (Hick's Law).
+7. **Viber / Messenger** contact buttons, alongside Call and Text.
 
 ## 9. Build order
 1. ✅ **Phase 1 (local-first interview):** language, role, both interviews, the money hooks, the store, sample-data results with Call/Text, the pro preview and home. `AuthPage` moved to `/verify`.
