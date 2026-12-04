@@ -3,7 +3,7 @@
 
 <MudStack Spacing="5">
     <MudStack Row="true" AlignItems="AlignItems.Center">
-        <MudIconButton Icon="@Icons.Material.Filled.ArrowBack" Href="@SeekerRoutes.Pro(Id)" aria-label="@T.Get(CommonCopy.Back)" />
+        <MudIconButton Icon="@Icons.Material.Rounded.ArrowBack" Color="Color.Dark" Href="@SeekerRoutes.Pro(Id)" aria-label="@T.Get(CommonCopy.Back)" />
     </MudStack>
 
     @if (_loading)
@@ -17,7 +17,9 @@
     }
     else if (_reviews.Count == 0)
     {
-        <MudText Typo="Typo.h4" HtmlTag="h1">@T.Get(Copy.ProProfileNoReviews)</MudText>
+        <MudText Typo="Typo.h4" HtmlTag="h1" Class="app-visually-hidden">@T.Get(Copy.ReviewsTitle)</MudText>
+        <EmptyState Icon="@Icons.Material.Outlined.StarOutline" Title="@T.Get(Copy.ProProfileNoReviews)"
+                    Text="@T.Get(Copy.ProReviewsEmpty)" OnRetry="LoadAsync" />
     }
     else
     {

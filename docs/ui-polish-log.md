@@ -183,3 +183,99 @@ listed here.
 - **Why:** an empty state must never lie; Airbnb's offline home says it can't load, not that you have no trips. Code:
   `MobileAppTheme/Components/Shared/EmptyState`, `CommonCopy.SectionOffline`, `Professional/ProfessionalHome.razor`,
   MobileAppTheme README.
+
+## 16. Worker profile offline: "No internet" and Try again, not "not found"
+
+- **Before:** a profile that failed to load (no connection, a server that didn't answer) said "Skilled worker not
+  found / This listing isn't available anymore": a failed read comes back as no worker, so a Seeker offline was told
+  the worker was gone, with no way to try again but Back (seen in the #147 QA).
+- **After:** the not-found text is the skeleton `EmptyState` (person-off picture, bold title, gray line) with
+  `OnRetry`: offline it says "No internet" with Try again and reloads the profile by itself once the connection is
+  back; online it still says the listing is gone. The page keeps one h1 for `FocusOnNavigate`, now visually hidden
+  ("Skilled worker's profile" / "Profile ng skilled worker", `Copy.ProProfileTitle`). Build-checked; not walked on
+  the Galaxy A15 (its Wi-Fi blocks the API, so search lists no worker to open).
+- **Why:** an empty state must never lie (iteration 15); Airbnb's listing page offline says it can't load and offers
+  a retry. Code: `Search/PublicProfilePage.razor(.cs)` (`LoadAsync`).
+- **Seen, not changed:** an open chat that fails offline still says "not found". A later iteration.
+
+## 17. Household's chat offline: "No internet" and Try again, not "not found"
+
+- **Before:** opening a chat (`/inbox/{id}`, e.g. from a notification) that couldn't read the worker offline said
+  "Skilled worker not found / This listing isn't available anymore", left over from iteration 16's list.
+- **After:** the same `EmptyState` as the profile: offline "No internet" with Try again, and the chat reads again by
+  itself once back online (`ThreadPage.RetryAsync`); online it still says the listing is gone. The page's h1 is the
+  visually hidden "Skilled worker's profile" (`Copy.ProProfileTitle`). Build-checked; not walked on the Galaxy A15
+  (its Wi-Fi blocks the API).
+- **Why:** an empty state must never lie (iterations 15–16). Code: `Inbox/ThreadPage.razor(.cs)`.
+- **Seen, not changed:** the worker's chat (`ProChatPage`) shows its skeleton for as long as the chat is missing, so a
+  chat that never loads looks like it is still loading. A later iteration.
+
+## 18. Worker's chat offline: "No internet" and Try again, not a silent jump to the Inbox
+
+- **Before:** a worker's chat that couldn't be read (a notification tapped offline) sent them back to the Inbox
+  without a word, so the customer's message they tapped on was lost from view; the chat's skeleton (seen in
+  iteration 17) showed until then.
+- **After:** offline, the chat stays open with the skeleton `EmptyState` ("No internet" + Try again, chat-bubble
+  picture) and opens by itself once the connection is back (`ProChatPage.OpenAsync`, `INetworkStatus`); online a
+  chat that isn't there still goes back to the Inbox. Visually hidden h1 "Chat" (`Copy.ChatTitle`), line
+  `Copy.ChatNotOpened`. Build-checked; not walked on the Galaxy A15 (its Wi-Fi blocks the API).
+- **Why:** a tap on a notification is a promise to show that message; Airbnb keeps you on the thread with a retry
+  rather than dropping you on the list. Code: `Professional/ProChatPage.razor(.cs)`.
+
+## 19. Offline strip: solid, so the page no longer shows through it
+
+- **Before:** the sticky "you're offline" strip used MudAlert's Normal severity, whose background is a see-through
+  tint (`--mud-palette-dark-hover`), so a page scrolling under it (the Me page's avatar, a chat's bubbles) showed
+  through the words (seen on the Galaxy A15 in the #147 QA).
+- **After:** the strip is solid gray (`--mud-palette-background-gray`) with the same hairline under it as the top
+  bar, so it reads as part of the bar, not a sheet over the page. CSS only (`.app-offline-banner` in
+  `mobile-app-theme.css`). Build-checked; not seen on the A15 (unplugged this run).
+- **Why:** Airbnb's sticky bars are opaque with a hairline; text over moving content is hard to read and looks like
+  a rendering glitch.
+
+## 20. All reviews: an honest empty state, and the same Back as the profile
+
+- **Before:** "Show all N reviews" (`/pro/{id}/reviews`) that failed to load offline said only "No reviews yet" as a
+  bare page title, so a Seeker read a well-rated worker as unreviewed; its Back was the filled, theme-colored arrow
+  while the profile it returns to uses the rounded ink one.
+- **After:** the empty case is the skeleton `EmptyState` (star picture, "No reviews yet" over "Customers rate a
+  worker after the service. Their reviews show up here." / Taglish, `Copy.ProReviewsEmpty`): offline it says "No
+  internet" with Try again and reloads once back online (`ProReviewsPage.LoadAsync`). The h1 is the visually hidden
+  "Reviews" (`Copy.ReviewsTitle`). Back is `Rounded.ArrowBack` in `Color.Dark`, like the profile and chats.
+  Build-checked; not seen on the A15 (unplugged this run).
+- **Why:** an empty state must never lie (iterations 15–18), and Airbnb's Back looks the same on every screen. Code:
+  `Search/ProReviewsPage.razor(.cs)`.
+
+## 21. One Back arrow everywhere
+
+- **Before:** two screens still drew Back as the square-ended filled arrow: the worker profile (`ProfileActions`, on
+  the cover and on the plain top) and the badge proof page (`BadgeProofPage`, also in the theme's purple instead of
+  ink). Every other screen uses the rounded ink arrow, so the profile's Back looked different from the reviews page
+  it opens (fixed in iteration 20).
+- **After:** both use `Icons.Material.Rounded.ArrowBack` in `Color.Dark`. A grep for `ArrowBack` finds no other
+  style left in the app or the skeleton. Build-checked; not seen on the A15 (unplugged this run).
+- **Why:** Airbnb's Back is the same glyph and color on every screen; a different arrow reads as a different app.
+
+## 22. Your own reviews pages: a title, a next step, and honest offline
+
+- **Before:** the worker's Reviews tab page and the household's Me → Reviews page showed one long gray line ("No
+  reviews yet. After the work, ask your customer…") with no title, and said it offline too, even to a worker with
+  reviews (a failed read is an empty list).
+- **After:** both use `EmptyState` with the bold "No reviews yet" over what to do next ("After the work, ask your
+  customer to rate you on Tarbaho." / `Copy.ReviewsEmptyHow`; the household's `SeekerReviewsEmpty` lost its "No
+  reviews yet." prefix), and `OnRetry` = the workspace's `RefreshActivityAsync`: offline "No internet" + Try again,
+  reloading once back online. Worker home's one-line section keeps `ReviewsEmpty`. Build-checked; not seen on the
+  A15 (unplugged this run).
+- **Why:** the same empty-state shape as the Inbox and Post tab (iterations 12–13), and never "nothing here" when
+  it's really "couldn't load" (15–20). Code: `Professional/ReviewsPage.razor`, `Seeker/SeekerReviewsPage.razor`.
+
+## 23. Feedback board: a title over the empty board, and honest offline
+
+- **Before:** an empty board (Me → Suggest a feature) showed one gray line, "No ideas yet. Be the first to suggest
+  one.", also when the board simply hadn't loaded offline, which told people nobody had posted.
+- **After:** `EmptyState` with the bold "No ideas yet" / "Wala pang idea" (`Copy.FeedbackEmptyTitle`) over "Be the
+  first: tap Suggest a feature below." (pointing at the pinned button by its own words), and `OnRetry` =
+  `FeedbackBoard.LoadAsync`: offline "No internet" + Try again, reloading once back online. Build-checked; not seen
+  on the A15 (unplugged this run).
+- **Why:** the same empty-state shape as the rest of the app (iterations 12–22); the next step names the button
+  that does it. Code: `Feedback/FeedbackPage.razor`.

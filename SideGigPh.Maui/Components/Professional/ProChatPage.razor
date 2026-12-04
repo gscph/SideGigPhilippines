@@ -24,7 +24,12 @@
     </Header>
 
     <ChildContent>
-        @if (_chat is null)
+        @if (_offline)
+        {
+            <MudText Typo="Typo.h4" HtmlTag="h1" Class="app-visually-hidden">@T.Get(Copy.ChatTitle)</MudText>
+            <EmptyState Icon="@Icons.Material.Outlined.ChatBubbleOutline" Text="@T.Get(Copy.ChatNotOpened)" OnRetry="OpenAsync" Failed="true" />
+        }
+        else if (_chat is null)
         {
             <ChatSkeleton />
         }

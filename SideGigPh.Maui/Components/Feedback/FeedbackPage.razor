@@ -25,7 +25,8 @@
             }
             else if (Board.Posts.Count == 0)
             {
-                <EmptyState Icon="@Icons.Material.Outlined.Lightbulb" Text="@T.Get(Copy.FeedbackEmpty)" />
+                <EmptyState Icon="@Icons.Material.Outlined.Lightbulb" Title="@T.Get(Copy.FeedbackEmptyTitle)" Text="@T.Get(Copy.FeedbackEmpty)"
+                            OnRetry="Board.LoadAsync" />
             }
             else
             {
