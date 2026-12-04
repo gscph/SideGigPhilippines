@@ -28,14 +28,14 @@ Some enums (`Severity`, `MaxWidth`, `InputType`) have no XML docs, so `enum` pri
 | Semantic section/header | `MudStack HtmlTag="section"` / `"header"` (MudStack has `HtmlTag`; **MudPaper does not**) |
 | Page width | `MudContainer MaxWidth="MaxWidth.Small"` (600px; pages) or `ExtraSmall` (narrow, centered screens). `Gutters="false"` when the child pads itself |
 | Any text | `MudText Typo=... Color=...`; page title = `Typo.h4 HtmlTag="h1"` (`FocusOnNavigate` focuses the `h1`) |
-| Muted/helper text | `Color="Color.Secondary"` (Secondary is the slate gray in `AppTheme`, not a brand accent) |
+| Muted/helper text | `Color="Color.Secondary"` (Secondary is the muted gray in `AppTheme`, not a brand accent) |
 | Ink text inside a colored parent | `Color="Color.Dark"`. `Color.Default` adds no class and **inherits**, so inside a primary button it turns blue |
 | Two-column grid | `MudGrid Spacing` + `MudItem xs="6"` (only when a real grid is needed) |
 | Buttons | `MudButton Variant Color Size FullWidth StartIcon Disabled OnClick`; icon-only → `MudIconButton` with `aria-label` |
 | Text input | `MudTextField T="string" @bind-Value Immediate="true" Variant="Variant.Filled" Underline="false" Class="app-field"` (search boxes: `Variant.Outlined` + `app-pill-input`) InputType InputMode MaxLength Placeholder`; validation → `Error` + `ErrorText`. Plain lowercase HTML attributes (`autocomplete`, `aria-label`) splat through |
 | Card | `MudCard Outlined` + `MudCardHeader` (`CardHeaderAvatar`, `CardHeaderContent`) + `MudCardContent` + `MudCardActions` |
 | Pill / tag | `MudChip T="string"` (needs `T`; works without `MudChipSet`). Has `Icon` (start) and `OnClick`, **no `EndIcon`**. Add `Class="ma-0"` inside a MudStack |
-| Notice / banner | `MudAlert Severity Variant="Variant.Text" Dense Icon`; neutral gray = `Severity.Normal`, brand blue = `Severity.Info` |
+| Notice / banner | `MudAlert Severity Variant="Variant.Text" Dense Icon`; neutral gray = `Severity.Normal` (never `Severity.Info`: Info is the badge-nudge amber) |
 | Spinner | `MudProgressCircular Indeterminate="true" Color="Color.Primary"` |
 | Progress bar | `MudProgressLinear Value="0..100" Rounded="true" Size` |
 | Placeholder bars | `MudSkeleton Width="55%" Animation="Animation.False"` |
@@ -58,7 +58,7 @@ Useful built-in utility classes (verified): `pa-*`/`px-*`/`py-*`/`ma-0`, `flex-1
 
 ## Theme
 
-`SideGigPh.Maui/Components/Layout/AppTheme.cs` is the single source of truth for SideGigPh's colors and radius (`AppTheme.Style`, a skeleton `BrandStyle`) and its name + logo icon (`AppTheme.Brand`, an `AppBrand`). The skeleton's `MobileTheme.Create` (`MobileAppTheme/Branding/`) maps them to the `MudTheme` palette and adds the typography; its `MainLayout` passes the theme to `MudThemeProvider`. To restyle the app, edit only `AppTheme.cs`; change `MobileTheme` only for a typography/mapping change every app should get. Primary = brand purple `#5B2A86`, Info = badge-nudge amber `#E8710A`, Tertiary = verified blue `#1877F2` (the only blue; both fixed exceptions, see CLAUDE.md), Secondary = muted gray, Dark = near-black ink `#222222` (selected tiles, Next, own bubbles), buttons `TextTransform = "none"` 16px, radius 8px, page titles `Typo.h4`. Clean Airbnb-style look: flat buttons, `Variant.Filled` + `app-field` text fields. Typography types in v9 are `DefaultTypography`, `H5Typography`, `ButtonTypography`… with string `FontWeight`. If you change the primary or background color, also update the splash fallbacks in `app.css` (`var(--mud-palette-primary, #0078d4)`), because the splash paints before the theme exists.
+`SideGigPh.Maui/Components/Layout/AppTheme.cs` is the single source of truth for SideGigPh's colors and radius (`AppTheme.Style`, a skeleton `BrandStyle`) and its name + logo icon (`AppTheme.Brand`, an `AppBrand`). The skeleton's `MobileTheme.Create` (`MobileAppTheme/Branding/`) maps them to the `MudTheme` palette and adds the typography; its `MainLayout` passes the theme to `MudThemeProvider`. To restyle the app, edit only `AppTheme.cs`; change `MobileTheme` only for a typography/mapping change every app should get. Primary = brand purple `#5B2A86`, Info = badge-nudge amber `#E8710A`, Tertiary = verified blue `#1877F2` (the only blue; both fixed exceptions, see CLAUDE.md), Secondary = muted gray, Dark = near-black ink `#222222` (selected tiles, Next, own bubbles), buttons `TextTransform = "none"` 16px, radius 8px, page titles `Typo.h4`. Clean Airbnb-style look: flat buttons, `Variant.Filled` + `app-field` text fields. Typography types in v9 are `DefaultTypography`, `H5Typography`, `ButtonTypography`… with string `FontWeight`. If you change the primary or background color, also update the splash fallbacks in `app.css` (`var(--mud-palette-primary, #5B2A86)`), because the splash paints before the theme exists.
 
 ## Component rules that interact with MudBlazor
 
@@ -72,7 +72,7 @@ Useful built-in utility classes (verified): `pa-*`/`px-*`/`py-*`/`ma-0`, `flex-1
 |---|---|---|
 | `CS0103: The name 'search' does not exist` on a lowercase attribute like `inputmode="search"` | Attribute names match parameters **case-insensitively**, so `inputmode` binds to `MudTextField.InputMode` (an enum) and the value is parsed as C# | Use the parameter: `InputMode="InputMode.search"`. Only attributes with no matching parameter (`aria-label`, `autocomplete`, `enterkeyhint`) splat through |
 | `CS0104: 'Size' is an ambiguous reference` in a `.razor.cs` | MAUI's global usings bring `Microsoft.Maui.Graphics.Size` alongside `MudBlazor.Size` | `using Size = MudBlazor.Size;` (see `PersonAvatar.razor.cs`) |
-| Text inside a whole-card link turns brand blue | `MudLink` defaults to `Color.Primary` and `MudText` inherits | `MudLink Underline="Underline.None" Color="Color.Inherit"` (see `ResultCard`, `ThreadRow`) |
+| Text inside a whole-card link turns brand blue | `MudLink` defaults to `Color.Primary` and `MudText` inherits | `MudLink Underline="Underline.None" Color="Color.Inherit"` (see `ResultRow`, `ChatRow`) |
 | `MudAppBar Color="Color.Surface"` / `MudPaper HtmlTag` | No `mud-theme-surface` class (transparent bar); MudPaper has no `HtmlTag` | White fixed bar = `MudPaper Square Elevation` + a gap class; landmarks via `role="navigation"`. `MudPaper` does have `MaxWidth`/`MinWidth` |
 | `mud-api.sh params MudTextField` shows no `DebounceInterval` | The script skips the `MudDebouncedInput` base class | They exist: `DebounceInterval`, `OnDebounceIntervalElapsed` (MudBlazor docs) |
 

@@ -22,7 +22,7 @@ Big marketplaces (Airbnb, Thumbtack, Yelp, Google Local Services) split search i
 | **Job** | Only workers who list the exact job (`ServiceId`). If nobody lists it, there are no results. There's no fallback to the whole trade (`SearchPageDto.ServiceFallback` is always `false` and stays in the contract only for older apps). |
 | **Town** (forgiving) | Workers who go to the Seeker's town make up the first group, `InTown`. Workers from other towns we serve come after as "Other towns nearby". Workers who only go to towns we don't serve are left out. A great worker from a nearby town never jumps above a worker from the Seeker's own town. |
 
-## 2. The score (0–100, plus up to 10 for badges and 3 for work photos, within each group)
+## 2. The score (0–100, plus up to 7 for badges and 3 for work photos, within each group)
 
 Each part is a 0–1 feature multiplied by a weight. The weights add up to 100 and are named constants in `SearchRanker`.
 `SearchRanker.Score` returns a `RankScore` with each part, so any ranking can be explained.
@@ -53,8 +53,8 @@ score above. Both keep the "your town" then "nearby" groups.
 without badges scores exactly as before, and nobody's order changes until someone earns a badge. Between two
 otherwise equal workers the one with a badge comes first; a worker with both gains 7 points, less than
 the whole experience part is worth, so badges help but can't carry a worker who ignores chats or has poor reviews. It
-is the one signal a brand-new worker can earn on day one. Seekers see the same badges as chips on the result card
-(`BadgeChips`) and under "What we checked" on the profile, so the order can be read off the screen. Approving a
+is the one signal a brand-new worker can earn on day one. Seekers see a blue Verified check after the name on each result
+(`ResultRow`), chips on `ProCard` (`BadgeChips`) and the badges under "What we checked" on the profile, so the order can be read off the screen. Approving a
 badge clears the 30 s search cache.
 
 ### Work photos: up to +3 on top

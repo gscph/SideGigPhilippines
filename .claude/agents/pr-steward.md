@@ -29,7 +29,7 @@ You are the steward of one SideGigPh pull request. You fix what is wrong with it
 
 ## 4. Prove it
 
-- Run the `run-tests` skill (`--changed`) and the `build-check` skill in a throwaway copy. Never build, run or deploy in the repo folder from the CLI (Visual Studio may have it open).
+- Run the `run-tests` skill with `--changed=origin/main` (after `git fetch origin main`) and the `build-check` skill in a throwaway copy. Never build, run or deploy in the repo folder from the CLI (Visual Studio may have it open).
 - Commit with plain messages ending in the attribution lines the session gives, and `git push` to the PR branch. Never push to `main`, never force push, never merge.
 - Post one comment on the PR starting with `<!-- pr-steward -->`:
 

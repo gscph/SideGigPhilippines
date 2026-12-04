@@ -24,22 +24,6 @@ Download Tarbaho. 👉 [Google Play link]
 #Tarbaho #AirconCleaning #Angono #Antipolo #Taytay
 ```
 
-#### Ang laki na naman ng Meralco?
-
-When: Mar-May · Images: `out/h8-solar-feed.png`, `out/h8-solar-story.png`
-
-```
-Ang laki na naman ng Meralco? 💡
-
-Buong summer naka-aircon. Ramdam sa bill.
-
-Iniisip mo na mag-solar? Sa Tarbaho, magtanong sa mga solar panel tech sa Angono, Antipolo at Taytay. Kumuha ng presyo at ikumpara bago pumili. Pwede rin pa-linis ng panels mo.
-
-Download Tarbaho. 👉 [Google Play link]
-
-#Tarbaho #Solar #Angono #Antipolo #Taytay
-```
-
 #### Ubos ang Sabado mo sa pila?
 
 When: any time · Images: `out/h9-pakisuyo-feed.png`, `out/h9-pakisuyo-story.png`
@@ -1003,7 +987,7 @@ Maraming nanay at nagtatrabaho ang walang oras pumila sa bayad-center o mag-groc
 
 Sa Tarbaho, tumanggap ng pakisuyo sa Angono, Antipolo at Taytay: bayad ng bills, grocery, PasaBuy, padala. Ikaw ang nagtatakda ng presyo.
 
-Walang komisyon. Sa'yo ang buong bayad. 👉 [Google Play link]
+Libre ang profile. Bayad sa'yo pagkatapos ng gawa. 👉 [Google Play link]
 
 #Tarbaho #Pakisuyo #PasaBuy #Angono #Antipolo #Taytay
 ```
@@ -1019,7 +1003,7 @@ Magaling ang gawa mo. Pero hindi ito nakikita.
 
 Sa Tarbaho, ipakita ang gawa mo: picture ng mga natapos mo, reviews ng mga household, at ilang taon ka na. Mas maraming bahay sa Angono, Antipolo at Taytay ang makakakita sa'yo.
 
-Walang komisyon. 👉 [Google Play link]
+Libre ang profile. 👉 [Google Play link]
 
 #Tarbaho #SkilledWorker #Angono #Antipolo #Taytay
 ```
@@ -1035,7 +1019,7 @@ Sabado't Linggo, nakatambay ka lang? 📅
 
 Sa Tarbaho, ikaw ang pipili kung kailan ka libre. Kita mo ang mga request ng household sa Angono, Antipolo at Taytay. Mag-offer ng presyo mo.
 
-Walang komisyon. 👉 [Google Play link]
+Libre ang profile. 👉 [Google Play link]
 
 #Tarbaho #Sideline #Raket #Angono #Antipolo #Taytay
 ```
@@ -1051,7 +1035,7 @@ Pero ikaw ang unang dumarating sa site at huling umuuwi.
 
 Sa Tarbaho, may sarili kang profile at sariling presyo. Buhat, hakot, linis ng site, para sa mga household sa Angono, Antipolo at Taytay.
 
-Walang komisyon. 👉 [Google Play link]
+Libre ang profile. 👉 [Google Play link]
 
 #Tarbaho #Construction #Angono #Antipolo #Taytay
 ```
@@ -1067,7 +1051,7 @@ May skills ka. Wala pang suki dito.
 
 Sa Tarbaho, gumawa ng libreng profile: serbisyo mo, presyo mo, at mga bayan mo. Makikita ka ng mga household sa Angono, Antipolo at Taytay.
 
-Walang komisyon. Sa'yo ang buong bayad. 👉 [Google Play link]
+Libre ang profile. Bayad sa'yo pagkatapos ng gawa. 👉 [Google Play link]
 
 #Tarbaho #OFW #Angono #Antipolo #Taytay
 ```
@@ -1083,7 +1067,7 @@ Malapit lang sila. Hindi ka lang nila nakita, kaya iba ang natawagan.
 
 Sa Tarbaho, makikita ka ng mga household sa Angono, Antipolo at Taytay, kasama ang presyo mo at reviews.
 
-Walang komisyon. Sa'yo ang buong bayad. 👉 [Google Play link]
+Libre ang profile. Bayad sa'yo pagkatapos ng gawa. 👉 [Google Play link]
 
 #Tarbaho #Raket #Angono #Antipolo #Taytay
 ```
@@ -1103,7 +1087,7 @@ Isang linggo na. Wala pa rin. Tuloy ang gastos sa bahay.
 
 Habang naghihintay, may mga bahay sa Angono, Antipolo at Taytay na nagpo-post ng kailangan nila: karpintero, mason, tiles, welding, tubero, electrician. Kita mo sa Requests, ikaw ang mag-o-offer ng presyo.
 
-Walang komisyon. Sa'yo ang buong bayad. 👉 [Google Play link]
+Libre ang profile. Bayad sa'yo pagkatapos ng gawa. 👉 [Google Play link]
 
 #Tarbaho #Construction #Angono #Antipolo #Taytay
 ```
@@ -1119,7 +1103,7 @@ Ang laki ng napupunta sa biyahe. Kulang na ang naiuuwi.
 
 Sa Tarbaho, ikaw ang nagsasabi kung hanggang saan ka lang pupunta. Ang makikita mo, mga household na malapit sa'yo sa Angono, Antipolo at Taytay.
 
-Walang komisyon. Sa'yo ang buong bayad. 👉 [Google Play link]
+Libre ang profile. Bayad sa'yo pagkatapos ng gawa. 👉 [Google Play link]
 
 #Tarbaho #Sideline #Angono #Antipolo #Taytay
 ```
@@ -1135,7 +1119,7 @@ Bigas, gas, kuryente, tumaas lahat. Ang arawan mo, hindi.
 
 Sa Tarbaho, dagdag na customer sa bayan mo. Ikaw ang nagtatakda ng presyo mo. Ang mga household sa Angono, Antipolo at Taytay ang magme-message sa'yo.
 
-Walang komisyon. Sa'yo ang buong bayad. 👉 [Google Play link]
+Libre ang profile. Bayad sa'yo pagkatapos ng gawa. 👉 [Google Play link]
 
 #Tarbaho #Raket #Angono #Antipolo #Taytay
 ```
@@ -1151,7 +1135,7 @@ Magaling ka. Pero ang customer mo, puro kakilala lang. Pag walang tumawag, walan
 
 Sa Tarbaho, gumawa ng libreng profile: serbisyo mo, presyo mo, at mga bayan na pinupuntahan mo. Ang mga household sa Angono, Antipolo at Taytay ang magme-message sa'yo.
 
-Walang komisyon. Sa'yo ang buong bayad. 👉 [Google Play link]
+Libre ang profile. Bayad sa'yo pagkatapos ng gawa. 👉 [Google Play link]
 
 #Tarbaho #Raket #Sideline #Angono #Antipolo #Taytay
 ```
@@ -1167,7 +1151,7 @@ Tigil ang site. Pero tuloy ang bayarin sa bahay.
 
 Habang tag-ulan, ang daming bahay sa Angono, Antipolo at Taytay ang may tulo sa bubong, barado na alulod at basang kisame. Nasa Tarbaho ang mga request nila. Mag-offer ng presyo mo.
 
-Walang komisyon. 👉 [Google Play link]
+Libre ang profile. 👉 [Google Play link]
 
 #Tarbaho #Construction #Angono #Antipolo #Taytay
 ```
@@ -1183,7 +1167,7 @@ Hulog sa motor, tuition, kuryente. Sabay-sabay pa.
 
 Sa Tarbaho, dagdag na customer sa bayan mo. Ang mga household sa Angono, Antipolo at Taytay ang magme-message, at ikaw ang nagtatakda ng presyo mo.
 
-Walang komisyon. Sa'yo ang buong bayad. 👉 [Google Play link]
+Libre ang profile. Bayad sa'yo pagkatapos ng gawa. 👉 [Google Play link]
 
 #Tarbaho #Raket #Angono #Antipolo #Taytay
 ```
@@ -1199,7 +1183,7 @@ Pero tuloy ang Noche Buena, ang regalo, ang bayarin.
 
 Sa Tarbaho, may mga household sa Angono, Antipolo at Taytay na nagpapaayos bago mag-Pasko: pintura, ilaw, gripo, kisame. Mag-offer ng presyo mo.
 
-Walang komisyon. Sa'yo ang buong bayad. 👉 [Google Play link]
+Libre ang profile. Bayad sa'yo pagkatapos ng gawa. 👉 [Google Play link]
 
 #Tarbaho #Pasko #Angono #Antipolo #Taytay
 ```
@@ -1215,7 +1199,7 @@ Saan ang susunod? Kailan ang susunod na tawag?
 
 Habang naghihintay, may mga household sa Angono, Antipolo at Taytay na may ipapagawa. Nasa Tarbaho ang mga request nila. Mag-offer ng presyo mo.
 
-Walang komisyon. 👉 [Google Play link]
+Libre ang profile. 👉 [Google Play link]
 
 #Tarbaho #Construction #Angono #Antipolo #Taytay
 ```
@@ -1231,7 +1215,7 @@ Para sa ₱500 na gawa. Kalahati, napunta lang sa gas.
 
 Sa Tarbaho, ikaw ang pipili kung gaano kalayo ka lang pupunta. Mga customer sa Angono, Antipolo at Taytay na malapit sa'yo.
 
-Walang komisyon. 👉 [Google Play link]
+Libre ang profile. 👉 [Google Play link]
 
 #Tarbaho #Raket #Angono #Antipolo #Taytay
 ```
@@ -1247,7 +1231,7 @@ Pasukan na. Bawat raket, malaking tulong.
 
 Sa Tarbaho, dagdag na customer sa Angono, Antipolo at Taytay. Ang mga household ang magme-message, at ikaw ang nagtatakda ng presyo mo.
 
-Walang komisyon. Sa'yo ang buong bayad. 👉 [Google Play link]
+Libre ang profile. Bayad sa'yo pagkatapos ng gawa. 👉 [Google Play link]
 
 #Tarbaho #Pasukan #Angono #Antipolo #Taytay
 ```
@@ -1267,7 +1251,7 @@ General cleaning, pull-out, chemical wash, walang lamig. Sunod-sunod ang naghaha
 
 Sa Tarbaho, kita mo ang mga request ng household sa Angono, Antipolo at Taytay. Mag-offer ng presyo mo. Pag pinili ka, sila ang magme-message.
 
-Walang komisyon. Sa'yo ang buong bayad. 👉 [Google Play link]
+Libre ang profile. Bayad sa'yo pagkatapos ng gawa. 👉 [Google Play link]
 
 #Tarbaho #AirconTech #Angono #Antipolo #Taytay
 ```
@@ -1283,7 +1267,7 @@ Maraming bahay ang nagpapaayos bago mag-Pasko: pintura, ilaw, gripo, linis.
 
 Sa Tarbaho, kita mo ang mga request nila sa Angono, Antipolo at Taytay. Mag-offer ng presyo mo. Pag pinili ka, sila ang magme-message.
 
-Walang komisyon. Sa'yo ang buong bayad. 👉 [Google Play link]
+Libre ang profile. Bayad sa'yo pagkatapos ng gawa. 👉 [Google Play link]
 
 #Tarbaho #Pasko #Angono #Antipolo #Taytay
 ```
@@ -1299,7 +1283,7 @@ Ang susunod mong customer, baka nasa kabilang kanto lang. Hindi ka lang nila kil
 
 Sa Tarbaho, may Requests ka: mga household na malapit sa'yo na may kailangang ipagawa, kasama ang budget nila. Mag-offer ng presyo mo.
 
-Walang komisyon. Libre i-download. 👉 [Google Play link]
+Libre i-download. 👉 [Google Play link]
 
 #Tarbaho #Sideline #Angono #Antipolo #Taytay
 ```
@@ -1315,7 +1299,7 @@ Maraming bahay ang nangangailangan niyan. Hindi ka lang nila kilala.
 
 Sa Tarbaho, ilagay ang picture ng mga natapos mo, ang presyo mo, at ang mga bayan na pinupuntahan mo. Ang mga household sa Angono, Antipolo at Taytay ang magme-message sa'yo.
 
-Walang komisyon. 👉 [Google Play link]
+Libre ang profile. 👉 [Google Play link]
 
 #Tarbaho #Welding #Angono #Antipolo #Taytay
 ```
@@ -1331,25 +1315,9 @@ Matagal bago kumalat ang pangalan mo. Isang bahay, isang kwento.
 
 Sa Tarbaho, nakikita ng mga household sa Angono, Antipolo at Taytay ang reviews at picture ng gawa mo. Bawat natapos mo, nadadagdag sa profile mo.
 
-Walang komisyon. 👉 [Google Play link]
+Libre ang profile. 👉 [Google Play link]
 
 #Tarbaho #Suki #Angono #Antipolo #Taytay
-```
-
-#### Solar tech ka? Summer na.
-
-When: Mar-May · Images: `out/w18-solar-feed.png`, `out/w18-solar-story.png`
-
-```
-Solar tech ka? Summer na. ☀️
-
-Summer na. Maraming bahay ang nagtatanong na tungkol sa solar.
-
-Sa Tarbaho, makikita ka ng mga household sa Angono, Antipolo at Taytay. Ilagay ang presyo mo at mag-offer sa mga request nila.
-
-Walang komisyon. 👉 [Google Play link]
-
-#Tarbaho #Solar #Angono #Antipolo #Taytay
 ```
 
 #### Tile setter ka? Ang daming lumang CR.
@@ -1363,7 +1331,7 @@ Basag na tiles, may tagas. Gusto nang ipaayos, walang mahanap.
 
 Sa Tarbaho, kita mo ang mga request ng household sa Angono, Antipolo at Taytay, may picture at budget. Mag-offer ng presyo mo, pakyaw man o per square meter.
 
-Walang komisyon. 👉 [Google Play link]
+Libre ang profile. 👉 [Google Play link]
 
 #Tarbaho #Construction #Angono #Antipolo #Taytay
 ```
@@ -1379,7 +1347,7 @@ Christmas lights, saksakan, breaker na nagti-trip. Sunod-sunod 'yan ngayong Disy
 
 Nasa Tarbaho ang mga request ng household sa Angono, Antipolo at Taytay. Mag-offer ng presyo mo.
 
-Walang komisyon. Sa'yo ang buong bayad. 👉 [Google Play link]
+Libre ang profile. Bayad sa'yo pagkatapos ng gawa. 👉 [Google Play link]
 
 #Tarbaho #Electrician #Angono #Antipolo #Taytay
 ```
@@ -1395,7 +1363,7 @@ May mga kotse sa bayan mo na ayaw mag-start. Hindi ka lang nila kilala.
 
 Sa Tarbaho, makikita ka ng mga household sa Angono, Antipolo at Taytay. Ilagay ang presyo mo at ang mga serbisyo mo: tune-up, change oil, battery, preno.
 
-Walang komisyon. 👉 [Google Play link]
+Libre ang profile. 👉 [Google Play link]
 
 #Tarbaho #Mekaniko #Angono #Antipolo #Taytay
 ```
@@ -1411,7 +1379,7 @@ May mga pamilyang naghahanap ng tulong tuwing Sabado.
 
 Sa Tarbaho, gumawa ng libreng profile at ilagay ang presyo mo. Ikaw ang pipili ng oras at ng mga bayan: Angono, Antipolo o Taytay.
 
-Walang komisyon. Sa'yo ang buong bayad. 👉 [Google Play link]
+Libre ang profile. Bayad sa'yo pagkatapos ng gawa. 👉 [Google Play link]
 
 #Tarbaho #Raket #Angono #Antipolo #Taytay
 ```
@@ -1427,7 +1395,7 @@ Barado, basang kisame, sirang saksakan. Kailangan ka ng mga bahay.
 
 Nasa Tarbaho ang mga request ng household sa Angono, Antipolo at Taytay, may picture at budget. Mag-offer ng presyo mo.
 
-Walang komisyon. 👉 [Google Play link]
+Libre ang profile. 👉 [Google Play link]
 
 #Tarbaho #Baha #Angono #Antipolo #Taytay
 ```
@@ -1443,7 +1411,7 @@ Extension, second floor, kusina. May mga bahay na nagpapagawa.
 
 Nasa Tarbaho ang mga request ng household sa Angono, Antipolo at Taytay, may picture at budget. Mag-offer ng presyo mo, arawan man o pakyaw.
 
-Walang komisyon. Sa'yo ang buong bayad. 👉 [Google Play link]
+Libre ang profile. Bayad sa'yo pagkatapos ng gawa. 👉 [Google Play link]
 
 #Tarbaho #Construction #Angono #Antipolo #Taytay
 ```
@@ -1459,7 +1427,7 @@ CR, lababo, kanal. Barado lahat. Sunod-sunod ang nagpapaayos.
 
 Nasa Tarbaho ang mga request ng household sa Angono, Antipolo at Taytay, may picture at budget. Mag-offer ng presyo mo.
 
-Walang komisyon. Sa'yo ang buong bayad. 👉 [Google Play link]
+Libre ang profile. Bayad sa'yo pagkatapos ng gawa. 👉 [Google Play link]
 
 #Tarbaho #Tubero #Angono #Antipolo #Taytay
 ```
@@ -1475,7 +1443,7 @@ Pinto na ayaw sumara, cabinet na bumigay, kisame na lumulubog. Maraming sira sa 
 
 Nasa Tarbaho ang mga request ng household sa Angono, Antipolo at Taytay, may picture at budget. Mag-offer ng presyo mo.
 
-Walang komisyon. Sa'yo ang buong bayad. 👉 [Google Play link]
+Libre ang profile. Bayad sa'yo pagkatapos ng gawa. 👉 [Google Play link]
 
 #Tarbaho #Karpintero #Angono #Antipolo #Taytay
 ```
@@ -1491,7 +1459,7 @@ Tag-ulan. Tubo nang tubo ang damo sa bakuran ng mga bahay.
 
 Nasa Tarbaho ang mga household sa Angono, Antipolo at Taytay na nagpapalinis ng bakuran. Mag-offer ng presyo mo.
 
-Walang komisyon. 👉 [Google Play link]
+Libre ang profile. 👉 [Google Play link]
 
 #Tarbaho #Raket #Angono #Antipolo #Taytay
 ```
@@ -1523,7 +1491,7 @@ Grocery, PasaBuy, bayad ng bills. May mga bahay na kailangan ng tulong.
 
 Sa Tarbaho, tumanggap ng pakisuyo sa Angono, Antipolo o Taytay. Ikaw ang nagtatakda ng presyo mo at ng oras mo.
 
-Walang komisyon. Sa'yo ang buong bayad. 👉 [Google Play link]
+Libre ang profile. Bayad sa'yo pagkatapos ng gawa. 👉 [Google Play link]
 
 #Tarbaho #Pakisuyo #Raket #Angono #Antipolo #Taytay
 ```
@@ -1539,7 +1507,7 @@ Maraming may kotse ang walang oras pumila sa carwash. Ikaw na ang pupunta sa bah
 
 Sa Tarbaho, makikita ka ng mga household sa Angono, Antipolo at Taytay. Ilagay ang presyo mo.
 
-Walang komisyon. Sa'yo ang buong bayad. 👉 [Google Play link]
+Libre ang profile. Bayad sa'yo pagkatapos ng gawa. 👉 [Google Play link]
 
 #Tarbaho #CarWash #Raket #Angono #Antipolo #Taytay
 ```
@@ -1555,7 +1523,7 @@ Bakod, pader, bitak, sahig. Maraming bahay sa bayan mo ang may ipapagawa.
 
 Nasa Tarbaho ang mga request ng household sa Angono, Antipolo at Taytay, may picture at budget. Mag-offer ng presyo mo, arawan man o pakyaw.
 
-Walang komisyon. Sa'yo ang buong bayad. 👉 [Google Play link]
+Libre ang profile. Bayad sa'yo pagkatapos ng gawa. 👉 [Google Play link]
 
 #Tarbaho #Mason #Angono #Antipolo #Taytay
 ```
@@ -1571,9 +1539,9 @@ O sa ahente na kumukuha ng parte?
 
 Sa Tarbaho, ikaw mismo ang kausap ng household. Chat sa app, ikaw ang nagtatakda ng presyo, at sa'yo ang buong bayad. Angono, Antipolo at Taytay.
 
-Walang komisyon. 👉 [Google Play link]
+Libre ang profile. 👉 [Google Play link]
 
-#Tarbaho #WalangKomisyon #Angono #Antipolo #Taytay
+#Tarbaho #Angono #Antipolo #Taytay
 ```
 
 #### Linis season na.
@@ -1587,7 +1555,7 @@ General cleaning bago mag-Pasko: kisame, bintana, kurtina, CR.
 
 Nasa Tarbaho ang mga household sa Angono, Antipolo at Taytay na nagpapalinis. Mag-offer ng presyo mo.
 
-Walang komisyon. Sa'yo ang buong bayad. 👉 [Google Play link]
+Libre ang profile. Bayad sa'yo pagkatapos ng gawa. 👉 [Google Play link]
 
 #Tarbaho #Pasko #Angono #Antipolo #Taytay
 ```
@@ -1595,22 +1563,6 @@ Walang komisyon. Sa'yo ang buong bayad. 👉 [Google Play link]
 ### 4. Product aware
 
 _They know Tarbaho but aren't sold. Give the difference._
-
-#### May kaltas ba ang bawat bayad sa'yo?
-
-When: any time · Images: `out/w9-komisyon-feed.png`, `out/w9-komisyon-story.png`
-
-```
-May kaltas ba ang bawat bayad sa'yo? 💸
-
-Ikaw ang nagpagod. Bakit may hati ang iba?
-
-Sa Tarbaho, walang komisyon. Ang bayad ng customer, diretso sa'yo. Buo. Ikaw pa ang nagtatakda ng presyo mo.
-
-I-download ang Tarbaho. 👉 [Google Play link]
-
-#Tarbaho #WalangKomisyon #Angono #Antipolo #Taytay
-```
 
 #### Tawag nang tawag, hindi naman tuloy?
 
@@ -1621,7 +1573,7 @@ Tawag nang tawag, hindi naman tuloy? 📵
 
 Sayang ang load. Sayang ang biyahe.
 
-Sa Tarbaho, kita mo muna ang request: ano ang sira, may picture, at magkano ang budget. Chat sa app bago ka pumunta. Walang komisyon, sa'yo ang buong bayad.
+Sa Tarbaho, kita mo muna ang request: ano ang sira, may picture, at magkano ang budget. Chat sa app bago ka pumunta. Libre ang profile, sa'yo ang buong bayad.
 
 I-download ang Tarbaho. 👉 [Google Play link]
 
@@ -1639,9 +1591,9 @@ Walang ahente na nagtatakda. Walang patong sa customer.
 
 Sa Tarbaho, ilagay ang average price mo kada serbisyo. Gabay lang 'yan, kayo ng customer ang magkakasundo sa final. Sa Requests, ikaw rin ang mag-o-offer ng presyo.
 
-Walang komisyon. Sa'yo ang buong bayad. 👉 [Google Play link]
+Libre ang profile. Bayad sa'yo pagkatapos ng gawa. 👉 [Google Play link]
 
-#Tarbaho #WalangKomisyon #Angono #Antipolo #Taytay
+#Tarbaho #Angono #Antipolo #Taytay
 ```
 
 #### Bakit Tarbaho, hindi FB group?
@@ -1651,7 +1603,7 @@ When: any time · Images: `out/w28-why-feed.png`, `out/w28-why-story.png`
 ```
 Bakit Tarbaho, hindi FB group? 🤷
 
-✅ Walang komisyon, sa'yo ang buong bayad
+✅ Libre ang profile, bayad sa'yo pagkatapos ng gawa
 ✅ Malapit lang: Angono, Antipolo, Taytay
 ✅ Kita mo ang request, picture at budget bago pumunta
 ✅ Ikaw ang nagtatakda ng presyo mo
@@ -1671,7 +1623,7 @@ Bawat natapos mo, may review. ⭐
 
 Nadadagdag sa profile mo, kasama ang picture ng gawa mo at ilang taon ka na.
 
-Sa Tarbaho, kita ng mga household sa Angono, Antipolo at Taytay ang reviews mo bago sila mag-message. Walang komisyon, sa'yo ang buong bayad.
+Sa Tarbaho, kita ng mga household sa Angono, Antipolo at Taytay ang reviews mo bago sila mag-message. Libre ang profile, sa'yo ang buong bayad.
 
 I-download ang Tarbaho. 👉 [Google Play link]
 
@@ -1687,7 +1639,7 @@ Customer ang lalapit. 🔔
 
 'Di mo na kailangang mag-post araw-araw sa FB group.
 
-Sa Tarbaho, may profile ka na kita ng mga household sa Angono, Antipolo at Taytay. Kapag may nag-message, may notification ka. Walang komisyon.
+Sa Tarbaho, may profile ka na kita ng mga household sa Angono, Antipolo at Taytay. Kapag may nag-message, may notification ka. Libre ang profile.
 
 I-download ang Tarbaho. 👉 [Google Play link]
 
@@ -1705,7 +1657,7 @@ Hindi na kailangang ikwento. Kita na nila.
 
 Sa Tarbaho, maglagay ng hanggang 6 na picture ng mga natapos mo. Kita ng mga household sa Angono, Antipolo at Taytay bago sila mag-message.
 
-Walang komisyon. 👉 [Google Play link]
+Libre ang profile. 👉 [Google Play link]
 
 #Tarbaho #Angono #Antipolo #Taytay
 ```
@@ -1721,7 +1673,7 @@ Kita ito ng mga household sa profile mo.
 
 Sa Tarbaho, magpadala ng picture ng government ID mo. Kapag na-check, may badge ka sa profile. Pwede ring NBI o police clearance.
 
-Walang komisyon. Sa'yo ang buong bayad. 👉 [Google Play link]
+Libre ang profile. Bayad sa'yo pagkatapos ng gawa. 👉 [Google Play link]
 
 #Tarbaho #Angono #Antipolo #Taytay
 ```
@@ -1729,22 +1681,6 @@ Walang komisyon. Sa'yo ang buong bayad. 👉 [Google Play link]
 ### 5. Most aware
 
 _Ready. Just the offer and "download now"._
-
-#### Libre. Walang komisyon. Malapit lang.
-
-When: any time · Images: `out/w11-now-feed.png`, `out/w11-now-story.png`
-
-```
-Libre. Walang komisyon. Malapit lang. 👇
-
-Gumawa ng profile ngayon, para makita ka ng mga household sa bayan mo.
-
-Aircon, construction, tubero, electrician, linis, pakisuyo at iba pa, sa Angono, Antipolo at Taytay.
-
-I-download ang Tarbaho ngayon. 👉 [Google Play link]
-
-#Tarbaho #Angono #Antipolo #Taytay
-```
 
 #### Gawa ng profile ngayon. Libre.
 
@@ -1757,7 +1693,7 @@ Serbisyo mo, presyo mo, mga bayan na pinupuntahan mo. Selfie at number. Tapos na
 
 Makikita ka na ng mga household sa Angono, Antipolo at Taytay, at makikita mo ang mga request nila.
 
-Walang komisyon. Sa'yo ang buong bayad. 👉 [Google Play link]
+Libre ang profile. Bayad sa'yo pagkatapos ng gawa. 👉 [Google Play link]
 
 #Tarbaho #Raket #Angono #Antipolo #Taytay
 ```
@@ -1771,7 +1707,7 @@ Tag-ulan na. Mag-profile na. 🌧️
 
 Dami nang nagpapaayos ng bubong, alulod at kisame.
 
-Sa Tarbaho, libre ang profile at walang komisyon. Ang mga household sa Angono, Antipolo at Taytay ang magme-message, at makikita mo ang mga request nila.
+Sa Tarbaho, libre ang profile. Ang mga household sa Angono, Antipolo at Taytay ang magme-message, at makikita mo ang mga request nila.
 
 I-download ang Tarbaho ngayon. 👉 [Google Play link]
 
@@ -1787,7 +1723,7 @@ Summer na. Mag-profile na. ☀️
 
 Init na. Dami nang nagpapalinis ng aircon, nagpapakabit, nagpapa-check ng freon.
 
-Sa Tarbaho, libre ang profile at walang komisyon. Ang mga household sa Angono, Antipolo at Taytay ang magme-message, at makikita mo ang mga request nila.
+Sa Tarbaho, libre ang profile. Ang mga household sa Angono, Antipolo at Taytay ang magme-message, at makikita mo ang mga request nila.
 
 I-download ang Tarbaho ngayon. 👉 [Google Play link]
 
@@ -1803,7 +1739,7 @@ Isang profile. Tatlong bayan. 📍
 
 Angono, Antipolo, Taytay. Ikaw ang pipili kung saan ka lang pupunta.
 
-Libre ang Tarbaho at walang komisyon. Ang mga household ang magme-message, at makikita mo ang mga request nila.
+Libre ang Tarbaho. Ang mga household ang magme-message, at makikita mo ang mga request nila.
 
 I-download ang Tarbaho ngayon. 👉 [Google Play link]
 
@@ -1817,13 +1753,13 @@ When: any time · Images: `out/w48-libre-feed.png`, `out/w48-libre-story.png`
 ```
 Libre ang profile. 🆓
 
-Walang komisyon. Walang monthly. Sa'yo ang buong bayad.
+Libre ang profile. Walang monthly. Bayad sa'yo pagkatapos ng gawa.
 
 Gumawa ng profile sa Tarbaho ngayon, para makita ka ng mga household sa Angono, Antipolo at Taytay.
 
 I-download ang Tarbaho ngayon. 👉 [Google Play link]
 
-#Tarbaho #WalangKomisyon #Angono #Antipolo #Taytay
+#Tarbaho #Angono #Antipolo #Taytay
 ```
 
 ## Page cover photo
@@ -1836,18 +1772,18 @@ One post a day, around 7 to 9 PM. Pin both "how it works" images first. Lead wit
 
 **Now to December**
 
-- Skilled workers: May motor ka at may bakanteng oras? → Sampung taon ka na. Kapitbahay lang ang nakakakilala. → Sabado't Linggo, nakatambay ka lang? → "Helper lang" daw? → Umuwi ka galing abroad? → Ilang customer na ang lumampas? → Wala nang project. Nag-aantay ng tawag ni Maestro. → Mahal ng gas. Malayo pa ang customer. → Tumaas ang bilihin. Ang kita, hindi. → Kailangan mo ng extra? → Ang daming bayarin? → Disyembre. Tigil ang site. → Tapos na ang project. → Isang oras na biyahe. → Pandagdag pang-Noche Buena? → Pagod ka na mag-antay ng tawag? → Welder ka? Gate, grills, railings? → Ang suki mo, galing lang sa sabi-sabi? → Tile setter ka? Ang daming lumang CR. → Electrician ka? Kabit-ilaw na. → Marunong ka sa makina? → Ate, sanay ka maglinis ng bahay? → Foreman ka? Kaya mo ang renovation. → Karpintero ka? → Driver ka? Bakante ngayong linggo? → Bakante tuwing umaga? → May car wash kit ka? → Mason ka? → Sa'yo ba ang suki mo? → Linis season na. → May kaltas ba ang bawat bayad sa'yo? → Tawag nang tawag, hindi naman tuloy? → Ikaw ang magsasabi ng presyo mo. → Bakit Tarbaho, hindi FB group? → Bawat natapos mo, may review. → Customer ang lalapit. → Picture ng gawa mo, nasa profile. → May ID badge ka? → Libre. Walang komisyon. Malapit lang. → Gawa ng profile ngayon. Libre. → Isang profile. Tatlong bayan. → Libre ang profile.
+- Skilled workers: May motor ka at may bakanteng oras? → Sampung taon ka na. Kapitbahay lang ang nakakakilala. → Sabado't Linggo, nakatambay ka lang? → "Helper lang" daw? → Umuwi ka galing abroad? → Ilang customer na ang lumampas? → Wala nang project. Nag-aantay ng tawag ni Maestro. → Mahal ng gas. Malayo pa ang customer. → Tumaas ang bilihin. Ang kita, hindi. → Kailangan mo ng extra? → Ang daming bayarin? → Disyembre. Tigil ang site. → Tapos na ang project. → Isang oras na biyahe. → Pandagdag pang-Noche Buena? → Pagod ka na mag-antay ng tawag? → Welder ka? Gate, grills, railings? → Ang suki mo, galing lang sa sabi-sabi? → Tile setter ka? Ang daming lumang CR. → Electrician ka? Kabit-ilaw na. → Marunong ka sa makina? → Ate, sanay ka maglinis ng bahay? → Foreman ka? Kaya mo ang renovation. → Karpintero ka? → Driver ka? Bakante ngayong linggo? → Bakante tuwing umaga? → May car wash kit ka? → Mason ka? → Sa'yo ba ang suki mo? → Linis season na. → Tawag nang tawag, hindi naman tuloy? → Ikaw ang magsasabi ng presyo mo. → Bakit Tarbaho, hindi FB group? → Bawat natapos mo, may review. → Customer ang lalapit. → Picture ng gawa mo, nasa profile. → May ID badge ka? → Gawa ng profile ngayon. Libre. → Isang profile. Tatlong bayan. → Libre ang profile.
 - Households: Ubos ang Sabado mo sa pila? → Ilang taon mo nang tinitiis ang CR? → Bakit ang taas ng bill sa tubig? → Sino 'yung nasa gate kagabi? → Mainit ang saksakan? → May bitak na ang pader? → Madulas ang CR ni Lola? → Nakalimutan ang due date? → Barado na naman yung CR? → Darating na ang bisita sa Pasko. → Nag-trip na naman ang breaker? → Pagod sa trabaho. Makalat pa sa bahay. → Ayaw mag-start ng sasakyan? → Flight mo, 5 AM bukas? → Ang dumi na naman ng kotse? → Patay-sindi na naman ang Christmas lights? → Tagaytay sa Sabado? → Amoy kanal na naman ang lababo? → Kumakalampag na ang gate? → Walang oras mamalengke? → May check-up si Nanay bukas? → Mahina ang tubig sa shower? → Tulo nang tulo ang gripo? → Mahal na ang bilihin. → "May kilala ba kayong tubero?" → Si Mama, mag-isa sa bahay. Sira ang gripo. → General cleaning bago mag-Pasko? → Sabado lang ang free mo? → ₱800 daw. Naging ₱2,000. → Bakit Tarbaho, hindi FB group? → Takot i-post ang number? → Isang post. Ilang offer. → ₱1,500 lang ang budget? → Kita mo muna ang reviews. → Walang patong ng ahente. → Malapit lang sila. → Lowest offer na malapit sa'yo. → Bayad pagkatapos ng trabaho. → Pasko na. Ipaayos na. → Ikaw ang pipili.
 
 **January to February**
 
-- Skilled workers: May motor ka at may bakanteng oras? → Sampung taon ka na. Kapitbahay lang ang nakakakilala. → Sabado't Linggo, nakatambay ka lang? → "Helper lang" daw? → Umuwi ka galing abroad? → Ilang customer na ang lumampas? → Wala nang project. Nag-aantay ng tawag ni Maestro. → Mahal ng gas. Malayo pa ang customer. → Tumaas ang bilihin. Ang kita, hindi. → Kailangan mo ng extra? → Ang daming bayarin? → Tapos na ang project. → Isang oras na biyahe. → Pagod ka na mag-antay ng tawag? → Welder ka? Gate, grills, railings? → Ang suki mo, galing lang sa sabi-sabi? → Tile setter ka? Ang daming lumang CR. → Marunong ka sa makina? → Ate, sanay ka maglinis ng bahay? → Foreman ka? Kaya mo ang renovation. → Karpintero ka? → Driver ka? Bakante ngayong linggo? → Bakante tuwing umaga? → May car wash kit ka? → Mason ka? → Sa'yo ba ang suki mo? → May kaltas ba ang bawat bayad sa'yo? → Tawag nang tawag, hindi naman tuloy? → Ikaw ang magsasabi ng presyo mo. → Bakit Tarbaho, hindi FB group? → Bawat natapos mo, may review. → Customer ang lalapit. → Picture ng gawa mo, nasa profile. → May ID badge ka? → Libre. Walang komisyon. Malapit lang. → Gawa ng profile ngayon. Libre. → Isang profile. Tatlong bayan. → Libre ang profile.
+- Skilled workers: May motor ka at may bakanteng oras? → Sampung taon ka na. Kapitbahay lang ang nakakakilala. → Sabado't Linggo, nakatambay ka lang? → "Helper lang" daw? → Umuwi ka galing abroad? → Ilang customer na ang lumampas? → Wala nang project. Nag-aantay ng tawag ni Maestro. → Mahal ng gas. Malayo pa ang customer. → Tumaas ang bilihin. Ang kita, hindi. → Kailangan mo ng extra? → Ang daming bayarin? → Tapos na ang project. → Isang oras na biyahe. → Pagod ka na mag-antay ng tawag? → Welder ka? Gate, grills, railings? → Ang suki mo, galing lang sa sabi-sabi? → Tile setter ka? Ang daming lumang CR. → Marunong ka sa makina? → Ate, sanay ka maglinis ng bahay? → Foreman ka? Kaya mo ang renovation. → Karpintero ka? → Driver ka? Bakante ngayong linggo? → Bakante tuwing umaga? → May car wash kit ka? → Mason ka? → Sa'yo ba ang suki mo? → Tawag nang tawag, hindi naman tuloy? → Ikaw ang magsasabi ng presyo mo. → Bakit Tarbaho, hindi FB group? → Bawat natapos mo, may review. → Customer ang lalapit. → Picture ng gawa mo, nasa profile. → May ID badge ka? → Gawa ng profile ngayon. Libre. → Isang profile. Tatlong bayan. → Libre ang profile.
 - Households: Ubos ang Sabado mo sa pila? → Ilang taon mo nang tinitiis ang CR? → Bakit ang taas ng bill sa tubig? → Sino 'yung nasa gate kagabi? → Mainit ang saksakan? → May bitak na ang pader? → Madulas ang CR ni Lola? → Nakalimutan ang due date? → Barado na naman yung CR? → Nag-trip na naman ang breaker? → Pagod sa trabaho. Makalat pa sa bahay. → Ayaw mag-start ng sasakyan? → Flight mo, 5 AM bukas? → Ang dumi na naman ng kotse? → Tagaytay sa Sabado? → Amoy kanal na naman ang lababo? → Kumakalampag na ang gate? → Walang oras mamalengke? → May check-up si Nanay bukas? → Mahina ang tubig sa shower? → Tulo nang tulo ang gripo? → Mahal na ang bilihin. → "May kilala ba kayong tubero?" → Si Mama, mag-isa sa bahay. Sira ang gripo. → Sabado lang ang free mo? → ₱800 daw. Naging ₱2,000. → Bakit Tarbaho, hindi FB group? → Takot i-post ang number? → Isang post. Ilang offer. → ₱1,500 lang ang budget? → Kita mo muna ang reviews. → Walang patong ng ahente. → Malapit lang sila. → Lowest offer na malapit sa'yo. → Bayad pagkatapos ng trabaho. → Ikaw ang pipili.
 
 **March to May (init, aircon)**
 
-- Skilled workers: May motor ka at may bakanteng oras? → Sampung taon ka na. Kapitbahay lang ang nakakakilala. → Sabado't Linggo, nakatambay ka lang? → "Helper lang" daw? → Umuwi ka galing abroad? → Ilang customer na ang lumampas? → Wala nang project. Nag-aantay ng tawag ni Maestro. → Mahal ng gas. Malayo pa ang customer. → Tumaas ang bilihin. Ang kita, hindi. → Kailangan mo ng extra? → Ang daming bayarin? → Tapos na ang project. → Isang oras na biyahe. → Aircon tech ka? Peak season na. → Pagod ka na mag-antay ng tawag? → Welder ka? Gate, grills, railings? → Ang suki mo, galing lang sa sabi-sabi? → Solar tech ka? Summer na. → Tile setter ka? Ang daming lumang CR. → Marunong ka sa makina? → Ate, sanay ka maglinis ng bahay? → Foreman ka? Kaya mo ang renovation. → Karpintero ka? → Driver ka? Bakante ngayong linggo? → Bakante tuwing umaga? → May car wash kit ka? → Mason ka? → Sa'yo ba ang suki mo? → May kaltas ba ang bawat bayad sa'yo? → Tawag nang tawag, hindi naman tuloy? → Ikaw ang magsasabi ng presyo mo. → Bakit Tarbaho, hindi FB group? → Bawat natapos mo, may review. → Customer ang lalapit. → Picture ng gawa mo, nasa profile. → May ID badge ka? → Libre. Walang komisyon. Malapit lang. → Gawa ng profile ngayon. Libre. → Summer na. Mag-profile na. → Isang profile. Tatlong bayan. → Libre ang profile.
-- Households: Kailan mo huling pinalinis ang aircon? → Ang laki na naman ng Meralco? → Ubos ang Sabado mo sa pila? → Ilang taon mo nang tinitiis ang CR? → Bakit ang taas ng bill sa tubig? → Sino 'yung nasa gate kagabi? → Mainit ang saksakan? → May bitak na ang pader? → Madulas ang CR ni Lola? → Nakalimutan ang due date? → Sobrang init. Sira pa ang aircon. → Barado na naman yung CR? → Nag-trip na naman ang breaker? → Pagod sa trabaho. Makalat pa sa bahay. → Ayaw mag-start ng sasakyan? → Flight mo, 5 AM bukas? → Ang dumi na naman ng kotse? → Tagaytay sa Sabado? → Amoy kanal na naman ang lababo? → Kumakalampag na ang gate? → Walang oras mamalengke? → May check-up si Nanay bukas? → Maingay na ang aircon? → Mahina ang tubig sa shower? → Tulo nang tulo ang gripo? → Amoy kulob ang aircon? → Mahal na ang bilihin. → "May kilala ba kayong tubero?" → Si Mama, mag-isa sa bahay. Sira ang gripo. → Sabado lang ang free mo? → Pakabit ng ceiling fan? → ₱800 daw. Naging ₱2,000. → Bakit Tarbaho, hindi FB group? → Takot i-post ang number? → Magkano ba talaga ang linis ng aircon? → Isang post. Ilang offer. → ₱1,500 lang ang budget? → Kita mo muna ang reviews. → Walang patong ng ahente. → Malapit lang sila. → Lowest offer na malapit sa'yo. → Bayad pagkatapos ng trabaho. → Ikaw ang pipili.
+- Skilled workers: May motor ka at may bakanteng oras? → Sampung taon ka na. Kapitbahay lang ang nakakakilala. → Sabado't Linggo, nakatambay ka lang? → "Helper lang" daw? → Umuwi ka galing abroad? → Ilang customer na ang lumampas? → Wala nang project. Nag-aantay ng tawag ni Maestro. → Mahal ng gas. Malayo pa ang customer. → Tumaas ang bilihin. Ang kita, hindi. → Kailangan mo ng extra? → Ang daming bayarin? → Tapos na ang project. → Isang oras na biyahe. → Aircon tech ka? Peak season na. → Pagod ka na mag-antay ng tawag? → Welder ka? Gate, grills, railings? → Ang suki mo, galing lang sa sabi-sabi? → Tile setter ka? Ang daming lumang CR. → Marunong ka sa makina? → Ate, sanay ka maglinis ng bahay? → Foreman ka? Kaya mo ang renovation. → Karpintero ka? → Driver ka? Bakante ngayong linggo? → Bakante tuwing umaga? → May car wash kit ka? → Mason ka? → Sa'yo ba ang suki mo? → Tawag nang tawag, hindi naman tuloy? → Ikaw ang magsasabi ng presyo mo. → Bakit Tarbaho, hindi FB group? → Bawat natapos mo, may review. → Customer ang lalapit. → Picture ng gawa mo, nasa profile. → May ID badge ka? → Gawa ng profile ngayon. Libre. → Summer na. Mag-profile na. → Isang profile. Tatlong bayan. → Libre ang profile.
+- Households: Kailan mo huling pinalinis ang aircon? → Ubos ang Sabado mo sa pila? → Ilang taon mo nang tinitiis ang CR? → Bakit ang taas ng bill sa tubig? → Sino 'yung nasa gate kagabi? → Mainit ang saksakan? → May bitak na ang pader? → Madulas ang CR ni Lola? → Nakalimutan ang due date? → Sobrang init. Sira pa ang aircon. → Barado na naman yung CR? → Nag-trip na naman ang breaker? → Pagod sa trabaho. Makalat pa sa bahay. → Ayaw mag-start ng sasakyan? → Flight mo, 5 AM bukas? → Ang dumi na naman ng kotse? → Tagaytay sa Sabado? → Amoy kanal na naman ang lababo? → Kumakalampag na ang gate? → Walang oras mamalengke? → May check-up si Nanay bukas? → Maingay na ang aircon? → Mahina ang tubig sa shower? → Tulo nang tulo ang gripo? → Amoy kulob ang aircon? → Mahal na ang bilihin. → "May kilala ba kayong tubero?" → Si Mama, mag-isa sa bahay. Sira ang gripo. → Sabado lang ang free mo? → Pakabit ng ceiling fan? → ₱800 daw. Naging ₱2,000. → Bakit Tarbaho, hindi FB group? → Takot i-post ang number? → Magkano ba talaga ang linis ng aircon? → Isang post. Ilang offer. → ₱1,500 lang ang budget? → Kita mo muna ang reviews. → Walang patong ng ahente. → Malapit lang sila. → Lowest offer na malapit sa'yo. → Bayad pagkatapos ng trabaho. → Ikaw ang pipili.
 
 **May to June (enrollment, lipat-bahay)**
 
@@ -1856,7 +1792,7 @@ One post a day, around 7 to 9 PM. Pin both "how it works" images first. Lead wit
 
 **June to October (ulan, baha, bagyo)**
 
-- Skilled workers: May motor ka at may bakanteng oras? → Sampung taon ka na. Kapitbahay lang ang nakakakilala. → Sabado't Linggo, nakatambay ka lang? → "Helper lang" daw? → Umuwi ka galing abroad? → Ilang customer na ang lumampas? → Wala nang project. Nag-aantay ng tawag ni Maestro. → Mahal ng gas. Malayo pa ang customer. → Tumaas ang bilihin. Ang kita, hindi. → Kailangan mo ng extra? → Tag-ulan. Walang buhos, walang arawan. → Ang daming bayarin? → Tapos na ang project. → Isang oras na biyahe. → Pagod ka na mag-antay ng tawag? → Welder ka? Gate, grills, railings? → Ang suki mo, galing lang sa sabi-sabi? → Tile setter ka? Ang daming lumang CR. → Marunong ka sa makina? → Ate, sanay ka maglinis ng bahay? → Pagkatapos ng baha, ang daming aayusin. → Foreman ka? Kaya mo ang renovation. → Tubero ka? Tag-ulan na. → Karpintero ka? → Marunong ka mag-garden? → Driver ka? Bakante ngayong linggo? → Bakante tuwing umaga? → May car wash kit ka? → Mason ka? → Sa'yo ba ang suki mo? → May kaltas ba ang bawat bayad sa'yo? → Tawag nang tawag, hindi naman tuloy? → Ikaw ang magsasabi ng presyo mo. → Bakit Tarbaho, hindi FB group? → Bawat natapos mo, may review. → Customer ang lalapit. → Picture ng gawa mo, nasa profile. → May ID badge ka? → Libre. Walang komisyon. Malapit lang. → Gawa ng profile ngayon. Libre. → Tag-ulan na. Mag-profile na. → Isang profile. Tatlong bayan. → Libre ang profile.
+- Skilled workers: May motor ka at may bakanteng oras? → Sampung taon ka na. Kapitbahay lang ang nakakakilala. → Sabado't Linggo, nakatambay ka lang? → "Helper lang" daw? → Umuwi ka galing abroad? → Ilang customer na ang lumampas? → Wala nang project. Nag-aantay ng tawag ni Maestro. → Mahal ng gas. Malayo pa ang customer. → Tumaas ang bilihin. Ang kita, hindi. → Kailangan mo ng extra? → Tag-ulan. Walang buhos, walang arawan. → Ang daming bayarin? → Tapos na ang project. → Isang oras na biyahe. → Pagod ka na mag-antay ng tawag? → Welder ka? Gate, grills, railings? → Ang suki mo, galing lang sa sabi-sabi? → Tile setter ka? Ang daming lumang CR. → Marunong ka sa makina? → Ate, sanay ka maglinis ng bahay? → Pagkatapos ng baha, ang daming aayusin. → Foreman ka? Kaya mo ang renovation. → Tubero ka? Tag-ulan na. → Karpintero ka? → Marunong ka mag-garden? → Driver ka? Bakante ngayong linggo? → Bakante tuwing umaga? → May car wash kit ka? → Mason ka? → Sa'yo ba ang suki mo? → Tawag nang tawag, hindi naman tuloy? → Ikaw ang magsasabi ng presyo mo. → Bakit Tarbaho, hindi FB group? → Bawat natapos mo, may review. → Customer ang lalapit. → Picture ng gawa mo, nasa profile. → May ID badge ka? → Gawa ng profile ngayon. Libre. → Tag-ulan na. Mag-profile na. → Isang profile. Tatlong bayan. → Libre ang profile.
 - Households: Ubos ang Sabado mo sa pila? → Ilang taon mo nang tinitiis ang CR? → May bagyo raw ngayong linggo. → Bakit ang taas ng bill sa tubig? → Sino 'yung nasa gate kagabi? → Mainit ang saksakan? → May bitak na ang pader? → Madulas ang CR ni Lola? → Nakalimutan ang due date? → Nabasa ang saksakan? → Barado na naman yung CR? → Bumaha na naman? → May timba na naman sa sala? → Nag-trip na naman ang breaker? → Pagod sa trabaho. Makalat pa sa bahay. → Ayaw mag-start ng sasakyan? → Flight mo, 5 AM bukas? → Ang dumi na naman ng kotse? → May mantsa na naman sa kisame? → Ang taas na ng damo sa bakuran? → Tagaytay sa Sabado? → Amoy kanal na naman ang lababo? → Kumakalampag na ang gate? → Nalubog ang kotse sa baha? → Walang oras mamalengke? → May check-up si Nanay bukas? → Natanggal ang yero sa bagyo? → Mahina ang tubig sa shower? → Tulo nang tulo ang gripo? → Puno na ang poso negro? → Mahal na ang bilihin. → "May kilala ba kayong tubero?" → Si Mama, mag-isa sa bahay. Sira ang gripo. → Sabado lang ang free mo? → ₱800 daw. Naging ₱2,000. → Bakit Tarbaho, hindi FB group? → Takot i-post ang number? → Isang post. Ilang offer. → ₱1,500 lang ang budget? → Kita mo muna ang reviews. → Walang patong ng ahente. → Malapit lang sila. → Lowest offer na malapit sa'yo. → Bayad pagkatapos ng trabaho. → Ikaw ang pipili.
 
 ## How it works
@@ -1890,7 +1826,7 @@ Gusto mo ng dagdag na customer? Ganito gumagana ang Tarbaho: 👇
 1️⃣ Gumawa ng libreng profile: ang serbisyo mo, ang presyo mo, at ang mga bayan na pinupuntahan mo.
 2️⃣ Ang mga household sa Angono, Antipolo at Taytay ang magme-message sa'yo.
 3️⃣ Sa Requests, makikita mo ang mga bahay na may kailangang ipagawa. Mag-alok ng sarili mong presyo.
-4️⃣ Sa'yo ang buong bayad. Walang komisyon.
+4️⃣ Bayad sa'yo pagkatapos ng gawa. Libre ang profile.
 
 I-download ang Tarbaho. 👉 [Google Play link]
 
@@ -1928,7 +1864,7 @@ Swipe para makita kung paano ka mahahanap ng mga customer sa bayan mo. 👉
 
 Sa Tarbaho, gumawa ng libreng profile. Ang mga household sa Angono, Antipolo at Taytay ang magme-message sa'yo, at makikita mo ang mga Request nila para makapag-alok ka ng presyo mo.
 
-Walang komisyon. Sa'yo ang buong bayad. 👉 [Google Play link]
+Libre ang profile. Bayad sa'yo pagkatapos ng gawa. 👉 [Google Play link]
 
 #Tarbaho #Sideline #Raket #Angono #Antipolo #Taytay
 ```

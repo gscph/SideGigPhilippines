@@ -95,6 +95,6 @@ tarbaho, tarbaho app, tarbaho.com, tarbaho rizal, tarbaho angono, sidegig ph.
 ## Next ideas (not done)
 
 - One page per town and per trade ("Aircon cleaning in Angono") ranks far better than one page for everything. The
-  site is one page today; adding pages means real routes and a fuller sitemap.
+  site has the home page plus help and legal pages; town and trade pages would be new routes added to `sitemap.xml`.
 - A Google Business Profile as a service-area business (Angono, Antipolo, Taytay) puts Tarbaho on Maps searches.
 - Links from the Facebook Page, Rizal community groups and barangay pages to www.tarbaho.com.
