@@ -51,8 +51,8 @@ changing that area.**
 - **Workspaces** (`ProWorkspace`, `SeekerWorkspace`, singletons) hold each side's data and actions and raise
   `Changed`; pages call them, keep rules in `Services/` (tests compile only `Models/` and `Services/`).
 - **Lists come in pages:** search (`Paging.Search` 4, ranked on the server), chat messages (`Paging.Messages` 20,
-  `ChatHistory`), Inbox (`Paging.Inbox` 30, `InboxPages`); each scrolls with the skeleton `LoadMoreOnScroll`. The
-  server still answers old apps that don't send `take`.
+  `ChatHistory`), Inbox (`Paging.Inbox` 30, `InboxPages`); each scrolls with the skeleton `LoadMoreOnScroll`. A
+  request without `take` gets one page too.
 - **Caching windows are named constants:** app `SearchFreshFor` 60 s, `ListingFreshFor` 5 min, `ActivityFreshFor`
   15 s, chat poll `WatchInterval` 5 s (paused while the app is hidden, skeleton `AppVisibility`); server
   `ListingCache` 30 s, `ConfigStore.ConfigFor` 12 h; the app config `RemoteConfigRules.FreshFor` 12 h (only for the app build that saved it: an update asks at once), then

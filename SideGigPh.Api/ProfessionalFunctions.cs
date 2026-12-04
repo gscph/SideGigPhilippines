@@ -70,28 +70,6 @@ public sealed class ProfessionalFunctions(
     private static int? Number(string? value, int missing) =>
         string.IsNullOrEmpty(value) ? missing : int.TryParse(value, out var number) ? number : null;
 
-    /// <summary><c>GET professionals?categoryId=aircon&amp;areaId=rizal</c> (areaId optional), unranked: for app versions before paging.</summary>
-    [Function("SearchProfessionals")]
-    public async Task<IActionResult> Search(
-        [HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "professionals")] HttpRequest request,
-        CancellationToken cancellationToken)
-    {
-        if (await auth.GetUidAsync(request, cancellationToken) is not { } uid)
-        {
-            return new UnauthorizedResult();
-        }
-
-        string? categoryId = request.Query["categoryId"];
-        string? areaId = request.Query["areaId"];
-        if (string.IsNullOrEmpty(categoryId))
-        {
-            return ApiResults.BadRequest("categoryId-required");
-        }
-
-        var hidden = await HiddenInSearchAsync(uid, cancellationToken);
-        return new OkObjectResult(await professionals.SearchAsync(categoryId, string.IsNullOrEmpty(areaId) ? null : areaId, hidden, cancellationToken));
-    }
-
     [Function("GetProfessional")]
     public async Task<IActionResult> Get(
         [HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "professionals/{id}")] HttpRequest request,

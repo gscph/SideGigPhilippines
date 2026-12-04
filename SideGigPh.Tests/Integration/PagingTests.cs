@@ -125,7 +125,7 @@ public class PagingTests(ApiTestHost api)
     }
 
     [IntegrationFact]
-    public async Task Messages_WithoutTake_AreEveryMessage_ForAppsBeforePaging()
+    public async Task Messages_WithoutTake_AreTheLatestPage_AndBadPagesAreRefused()
     {
         var worker = await TestPhone.WorkerReadyToPublishAsync(api, "Kulas");
         await worker.Pro.PublishAsync();
@@ -143,25 +143,22 @@ public class PagingTests(ApiTestHost api)
         var beforeUnknown = await client.GetFromJsonAsync($"chats/{chatId}/messages?take=5&before=no-such-message", ApiJson.Default.ListMessageDto);
         using var badTake = await client.GetAsync($"chats/{chatId}/messages?take=0");
 
-        every!.Should().HaveCount(Paging.Messages + 1);
+        every!.Should().HaveCount(Paging.Messages);
+        every![^1].Text.Should().Be($"Message {Paging.Messages + 1}");
         beforeUnknown.Should().BeEmpty();
         badTake.StatusCode.Should().Be(HttpStatusCode.BadRequest);
         (await badTake.Content.ReadFromJsonAsync(ApiJson.Default.ApiError))!.Error.Should().Be(ApiErrors.Invalid("take"));
     }
 
     [IntegrationFact]
-    public async Task Search_UnrankedListRoute_StillAnswers_ForAppsBeforePaging_AndBadPagesAreRefused()
+    public async Task Search_BadPagesAreRefused()
     {
-        var worker = await TestPhone.WorkerReadyToPublishAsync(api, "Mando", trade: "errand_runner", jobs: ["errand-parcel"], towns: ["angono"]);
-        await worker.Pro.PublishAsync();
         var client = api.Client(api.Tokens.For("old-app"));
 
-        var listings = await client.GetFromJsonAsync("professionals?categoryId=errand_runner&areaId=rizal", ApiJson.Default.ListListingDto);
         using var badSkip = await client.GetAsync("search/professionals?categoryId=errand_runner&skip=-1");
         using var badTake = await client.GetAsync("search/professionals?categoryId=errand_runner&take=x");
         using var noTrade = await client.GetAsync("search/professionals");
 
-        listings.Should().Contain(l => l.Id == worker.Uid);
         badSkip.StatusCode.Should().Be(HttpStatusCode.BadRequest);
         badTake.StatusCode.Should().Be(HttpStatusCode.BadRequest);
         noTrade.StatusCode.Should().Be(HttpStatusCode.BadRequest);

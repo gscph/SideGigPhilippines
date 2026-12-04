@@ -33,15 +33,6 @@ public sealed class ProfessionalStore(SideGigPhDb db, PhotoLinks photoLinks, Lis
     public const int MaxSearchPage = 50;
 
     /// <summary>
-    /// One trade's listings with their stars, in one area when given, unranked. <c>GET professionals</c> for app
-    /// versions before paging; <see cref="SearchPageAsync"/> ranks.
-    /// </summary>
-    /// <param name="hidden">People hidden from the caller (blocks, <see cref="SafetyStore.HiddenForAsync"/>), left out after the shared cache.</param>
-    public async Task<IReadOnlyList<ListingDto>> SearchAsync(
-        string categoryId, string? areaId, IReadOnlySet<string> hidden, CancellationToken cancellationToken) =>
-        [.. (await CandidatesAsync(categoryId, areaId, cancellationToken)).Where(c => !hidden.Contains(c.Listing.Id)).Select(c => c.Listing)];
-
-    /// <summary>
     /// One page of a trade's workers ranked for this Seeker (<see cref="SearchRanker"/>), <paramref name="take"/> at
     /// most <see cref="MaxSearchPage"/>. The listings come from the 30 s <see cref="ListingCache"/>, so the next pages
     /// rank the same list again without reading the database.

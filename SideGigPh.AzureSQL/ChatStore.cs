@@ -43,13 +43,12 @@ public sealed class ChatStore(SideGigPhDb db)
     public const int MaxInboxPage = 100;
 
     /// <summary>
-    /// The person's chats on one side, most recent message first. With <paramref name="take"/>, one page: the
-    /// <paramref name="take"/> (at most <see cref="MaxInboxPage"/>) that come after chat <paramref name="beforeChatId"/>
-    /// in that order, or the newest without it (an unknown chat gives an empty page). Without <paramref name="take"/>,
-    /// every chat (app versions before Inbox paging).
+    /// One page of the person's chats on one side, most recent message first: the <paramref name="take"/> (at most
+    /// <see cref="MaxInboxPage"/>) that come after chat <paramref name="beforeChatId"/> in that order, or the newest
+    /// without it (an unknown chat gives an empty page).
     /// </summary>
     public async Task<IReadOnlyList<ChatDto>> InboxAsync(
-        string uid, bool asSeeker, int? take, string? beforeChatId, CancellationToken cancellationToken)
+        string uid, bool asSeeker, int take, string? beforeChatId, CancellationToken cancellationToken)
     {
         // A chat with someone either of them blocked leaves both Inboxes.
         var chats = asSeeker
@@ -57,12 +56,6 @@ public sealed class ChatStore(SideGigPhDb db)
                 && !db.Blocks.Any(b => (b.BlockerUid == uid && b.BlockedUid == c.ProfessionalId) || (b.BlockerUid == c.ProfessionalId && b.BlockedUid == uid)))
             : db.Chats.AsNoTracking().Where(c => c.ProfessionalId == uid
                 && !db.Blocks.Any(b => (b.BlockerUid == uid && b.BlockedUid == c.SeekerId) || (b.BlockerUid == c.SeekerId && b.BlockedUid == uid)));
-        if (take is null)
-        {
-            return (await chats.OrderByDescending(c => c.LastMessageAt).ThenByDescending(c => c.Id).ToListAsync(cancellationToken))
-                .Select(ToDto).ToList();
-        }
-
         if (beforeChatId is not null)
         {
             var before = await chats.Where(c => c.Id == beforeChatId).Select(c => (DateTimeOffset?)c.LastMessageAt).FirstOrDefaultAsync(cancellationToken);
@@ -76,7 +69,7 @@ public sealed class ChatStore(SideGigPhDb db)
 
         var rows = await chats
             .OrderByDescending(c => c.LastMessageAt).ThenByDescending(c => c.Id)
-            .Take(Math.Clamp(take.Value, 1, MaxInboxPage))
+            .Take(Math.Clamp(take, 1, MaxInboxPage))
             .ToListAsync(cancellationToken);
         return rows.Select(ToDto).ToList();
     }
@@ -90,14 +83,13 @@ public sealed class ChatStore(SideGigPhDb db)
     public const int MaxPage = 100;
 
     /// <summary>
-    /// The chat's messages, oldest first, or null when the caller isn't in it. With <paramref name="take"/>, only the
-    /// newest <paramref name="take"/> (at most <see cref="MaxPage"/>) that came before message
-    /// <paramref name="beforeId"/>, or before now without it: the chat opens on its latest page and loads older ones
-    /// as the person scrolls up. Without <paramref name="take"/> it is every message (app versions before paging).
+    /// One page of the chat's messages, oldest first, or null when the caller isn't in it: the newest
+    /// <paramref name="take"/> (at most <see cref="MaxPage"/>) that came before message <paramref name="beforeId"/>, or
+    /// before now without it. The chat opens on its latest page and loads older ones as the person scrolls up.
     /// Messages sent in the same millisecond keep a fixed order by id.
     /// </summary>
     public async Task<IReadOnlyList<MessageDto>?> MessagesAsync(
-        string chatId, string uid, int? take, string? beforeId, CancellationToken cancellationToken)
+        string chatId, string uid, int take, string? beforeId, CancellationToken cancellationToken)
     {
         if (!await db.Chats.AnyAsync(c => c.Id == chatId && (c.SeekerId == uid || c.ProfessionalId == uid), cancellationToken))
         {
@@ -105,11 +97,6 @@ public sealed class ChatStore(SideGigPhDb db)
         }
 
         var messages = db.ChatMessages.AsNoTracking().Where(m => m.ChatId == chatId);
-        if (take is null)
-        {
-            return await messages.OrderBy(m => m.At).ThenBy(m => m.Id).Select(MessageToDto).ToListAsync(cancellationToken);
-        }
-
         if (beforeId is not null)
         {
             var before = await messages.Where(m => m.Id == beforeId).Select(m => (DateTimeOffset?)m.At).FirstOrDefaultAsync(cancellationToken);
@@ -123,7 +110,7 @@ public sealed class ChatStore(SideGigPhDb db)
 
         var newest = await messages
             .OrderByDescending(m => m.At).ThenByDescending(m => m.Id)
-            .Take(Math.Clamp(take.Value, 1, MaxPage))
+            .Take(Math.Clamp(take, 1, MaxPage))
             .Select(MessageToDto)
             .ToListAsync(cancellationToken);
         newest.Reverse();
