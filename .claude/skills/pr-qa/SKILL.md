@@ -83,7 +83,7 @@ Check in this order and report in these sections:
    - Android on a device, REQUIRED when the PR changes the app (SideGigPh.Maui, MobileAppTheme*, .razor, csproj):
      `adb devices` must list an emulator or phone (the main session made sure). Install from the build-check copy
      and walk, tapping through the real screens: the flows the PR touches, then onboarding as a worker through
-     the selfie (take one with the camera, and once with "Choose from your photos") and Ready, a Seeker search,
+     the selfie (the guide, then the camera: the shutter works only while a face fills the oval) and Ready, a Seeker search,
      a job post with a photo, an offer, and a chat message. Leave the app in the background for 2+ minutes (open
      the camera or Home) and come back, then post or upload: a write after a pause must not say "offline".
      Watch for "you're offline" or "No internet" on a working connection: that is a bug, never a pass. build-check's Debug build can't be installed as it is (Fast Deployment "No

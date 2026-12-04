@@ -9,9 +9,9 @@ without making the app feel slower. Status of each item is tracked in the table 
 |---|---|---|
 | **Azure SQL (serverless)** | per second while the database is awake (min ~0.5 vCore), then it pauses after the auto-pause delay | **The big one.** Any request that touches SQL wakes it, and it stays billed until the delay runs out. Today the app wakes it on purpose (`GET warmup` on every app open), every phone sends error reports every 10 min (`POST error-reports` → SQL), an open chat polls every 5 s, and the Seeker/Pro home refreshes every 15 s. A handful of users spread over the day can keep it awake ~24 h. Always-on 0.5 vCore is roughly **US$150–200 a month**; the free offer covers only ~55 awake hours a month. |
 | **Functions (Flex Consumption)** | per execution + GB-seconds, after a monthly free grant | Cheap if the request count is low and instances are capped (2 GB instances, at most 2; the free grant is counted in GB-seconds). Every poll and refresh counts. |
-| **Blob Storage (photos)** | storage + reads + egress | Pennies. Photos are already content-addressed with a 1-year immutable cache header. Full 1280 px photos on result cards waste egress. |
+| **Blob Storage (photos)** | storage + reads + egress | Pennies. Photos get a new random id per upload, with a 1-year immutable cache header. Full 1280 px photos on result cards waste egress. |
 | **Application Insights** | per GB ingested | Can grow quietly with logs; needs a daily cap. |
-| **Firebase Auth (phone SMS)** | per SMS sent (Blaze plan); Google sign-in and FCM are free | SMS is the only real Firebase cost: phone is the first sign-in option for everyone, Resend has no cooldown, and without App Check bots can request codes (**SMS pumping fraud**). |
+| **Firebase Auth (phone SMS)** | per SMS sent (Blaze plan); Google sign-in and FCM are free | SMS is the only real Firebase cost: phone is the first sign-in option for everyone, codes are rationed (360 s apart, 3 a day per phone), and without App Check bots can request codes (**SMS pumping fraud**). |
 
 The idea, in one line: **reads come from files, not from the database; the database wakes only when someone
 writes something; anything not urgent goes through a queue.**
@@ -24,8 +24,7 @@ writes something; anything not urgent goes through a queue.**
   `Cache-Control`). The phone reads them straight from Blob: no Function, no SQL. Search is the hottest path; with 3
   towns and ~10 trades it is ~30 small files.
 
-**Photos on the server: yes, for workers.** They are the worker's proof and the anti-fraud hash check needs them
-server-side. Keep them in Blob (already), add a small **thumbnail** (≈320 px) made at upload for cards and lists, so
+**Photos on the server: yes, for workers.** They are the worker's proof (selfie and work photos). Keep them in Blob (already), add a small **thumbnail** (≈320 px) made at upload for cards and lists, so
 the 1280 px photo loads only on the profile. Seeker photos: use the Google account photo URL when there is one.
 
 **Service Bus: no. Azure Storage Queues: yes.** Service Bus Standard has a monthly base fee and we don't need its
@@ -50,10 +49,9 @@ signs in without SMS. A Firebase sign-in already lasts until sign-out or reinsta
 reinstall signs back in with Google, or Apple on iOS, where the phone's own PIN, fingerprint or Face ID does the
 unlocking. So:
 - ~~**Everyone signs in with Google (Apple on iOS).**~~ Reversed 2026-11-17 (owner decision): the phone number is the main sign-in again for everyone, Google/Apple below it; the SMS cost is accepted. Workers who sign in with Google/Apple still verify their number once.
-- **Workers verify their number first, once:** right after choosing "Skilled Worker", before the interview (anti-fraud
-  rule 1; the number is linked to the Google/Apple account, so the uid stays the same). The server records when the
-  account's number was verified (`Users.PhoneVerifiedAt`), and the app never asks that account again: not after a
-  reinstall, a new phone or an edit.
+- **Workers verify their number once:** at the interview's number step (anti-fraud rule 1; the number is linked to
+  the Google/Apple account, so the uid stays the same). The number stays on the sign-in account, so the app never
+  asks that account again: not after a reinstall, a new phone or an edit.
 - **Seekers are never asked for a number.**
 - **Resend waits 360 s,** and at most 3 codes a day per phone (remembered on the device), with a friendly message
   after that.
@@ -72,7 +70,7 @@ feature (`perf(chat): push instead of polling`). Items are ordered so the cheap,
 
 | # | Branch | What | Why it saves |
 |---|---|---|---|
-| 0 | *(portal / script, you run it)* | `azure/cloudshell-cost-guardrails.sh`: SQL serverless max 1 vCore, auto-pause delay at the minimum (or move to the SQL free offer); Function App instance memory 2 GB, max instances 2, no always-ready; Insights daily cap + sampling; Azure budget (alerts at US$5/10/20); Firebase: budget alert, App Check (Play Integrity) on Auth, SMS regions = PH | Caps the worst case on day one; no code |
+| 0 | *(portal / script, you run it)* | (script never added; set by hand in the portal): SQL serverless max 1 vCore, auto-pause delay at the minimum (or move to the SQL free offer); Function App instance memory 2 GB, max instances 2, no always-ready; Insights daily cap + sampling; Azure budget (alerts at US$5/10/20); Firebase: budget alert, App Check (Play Integrity) on Auth, SMS regions = PH | Caps the worst case on day one; no code |
 | 1 | `fix/crash-capture-offline` | The crash capture and offline work already done (uncommitted now) + this plan | — |
 | 1b | `auth/sms-once` | Sign-in with Google (Apple on iOS) first, the SMS code behind a link for phone-only accounts; workers verify their number once, right after choosing the worker role (the number stays on the sign-in account, so it is never asked again); Seekers never; Resend after 360 s, max 3 codes a day per phone; tests for the rules | One SMS per worker, ever; none for Seekers |
 | 2 | `perf/error-reports-table-storage` | Error reports and "Others" notes → Azure Table Storage; send on launch / going to background, not every 10 min; the read endpoint reads Table Storage | Every phone stops waking SQL every 10 min |
@@ -100,9 +98,9 @@ answers them first. When every item is done, the loop stops itself.
 
 | # | State | PR |
 |---|---|---|
-| 0 | PR open (#2) | `chore/cost-guardrails` |
+| 0 | dropped (PR #2 closed) | `chore/cost-guardrails` |
 | 1 | merged (#1), review fixes PR #3 | `fix/crash-capture-offline`, `fix/offline-review` |
-| 1b | PR open | `auth/sms-once` |
+| 1b | merged (#4) | `auth/sms-once` |
 | 2 | not started | — |
 | 3 | not started | — |
 | 4 | not started | — |

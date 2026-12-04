@@ -36,7 +36,7 @@ These are project rules, not extras. Never remove them:
 
 ## Prove nothing changed
 
-- Before cutting, run the `run-tests` skill (`--changed`) once to know the starting state.
+- Before cutting, run the `run-tests` skill with `--changed=origin/main` (after `git fetch origin main`) once to know the starting state.
 - Make the cuts in small commits, one idea each, plain messages ending in the attribution lines the session gives.
 - After, run `run-tests` and the `build-check` skill again in a throwaway copy. Never build, run or deploy in the repo folder from the CLI (Visual Studio may have it open). If a test fails, undo that cut instead of changing the test.
 - `git push` to the PR branch. Never push to `main`, never force push, never merge.
