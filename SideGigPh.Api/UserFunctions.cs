@@ -27,7 +27,7 @@ public sealed class UserFunctions(
 
     /// <summary>
     /// <c>PUT users/me</c>. The number saved is the token's verified one, never the body's, so a profile can't claim
-    /// someone else's number (publishing refuses a number another account uses as a Job Seeker).
+    /// someone else's number.
     /// </summary>
     [Function("SaveMe")]
     public async Task<IActionResult> Save(

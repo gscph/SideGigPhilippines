@@ -5,7 +5,7 @@ using SideGigPh.Maui.Models;
 namespace SideGigPh.Maui.Services.Local;
 
 /// <summary>
-/// The error log on the phone: one JSON file in app-private storage (<c>diagnostics.json</c>). Start over keeps it
+/// The error log on the phone: one JSON file in app-private storage (<c>diagnostics.json</c>). Sign-out and Delete account keep it
 /// (it is about the app, not the person). It logs nothing: its logger would feed the error log it stores.
 /// </summary>
 public sealed class FileErrorLogStore : IErrorLogStore

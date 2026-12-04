@@ -12,7 +12,7 @@ namespace SideGigPh.Api;
 public sealed record PhotoQualityResult(int Width, int Height, double Sharpness, double GlareShare, double DarkShare, IReadOnlyList<string> Problems);
 
 /// <summary>
-/// Looks at a badge proof (an ID, a clearance, a certificate) the moment it arrives, so a worker hears "this looks
+/// Looks at a badge proof (an ID or a clearance) the moment it arrives, so a worker hears "this looks
 /// blurry, take it again?" in seconds instead of an operator's rejection hours later. It is only advice: nothing is
 /// refused for it (the worker can always send it anyway), and the numbers are stored so the cut-offs below can be
 /// set from real photos and the operator's decisions. Free: Magick.NET, already used for every photo, no vendor.

@@ -79,7 +79,7 @@ public sealed class SafetyStore(SideGigPhDb db, AppEventStore events)
                 await db.SaveChangesAsync(cancellationToken);
                 await events.LogAsync(new AppEvent(AppEventNames.BlockUser) { UserId = uid, Reason = reason });
             }
-            catch (DbUpdateException ex) when (SqlErrors.Violates(ex, "PK_Blocks"))
+            catch (DbUpdateException ex) when (SqlErrors.Violates(ex, Constraints.BlockKey))
             {
                 // The same block saved by a retry at the same moment: already done.
             }
@@ -87,6 +87,13 @@ public sealed class SafetyStore(SideGigPhDb db, AppEventStore events)
 
         return true;
     }
+
+    /// <summary>Whether either of the two blocked the other.</summary>
+    public Task<bool> IsBlockedAsync(string uid, string otherUid, CancellationToken cancellationToken) =>
+        BlockedEitherWayAsync(db, uid, otherUid, cancellationToken);
+
+    internal static Task<bool> BlockedEitherWayAsync(SideGigPhDb db, string uid, string otherUid, CancellationToken cancellationToken) =>
+        db.Blocks.AnyAsync(b => (b.BlockerUid == uid && b.BlockedUid == otherUid) || (b.BlockerUid == otherUid && b.BlockedUid == uid), cancellationToken);
 
     /// <summary>Everyone hidden from the caller: the people they blocked and the people who blocked them.</summary>
     public async Task<IReadOnlySet<string>> HiddenForAsync(string uid, CancellationToken cancellationToken)

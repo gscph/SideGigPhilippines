@@ -70,28 +70,6 @@ public sealed class ProfessionalFunctions(
     private static int? Number(string? value, int missing) =>
         string.IsNullOrEmpty(value) ? missing : int.TryParse(value, out var number) ? number : null;
 
-    /// <summary><c>GET professionals?categoryId=aircon&amp;areaId=rizal</c> (areaId optional), unranked: for app versions before paging.</summary>
-    [Function("SearchProfessionals")]
-    public async Task<IActionResult> Search(
-        [HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "professionals")] HttpRequest request,
-        CancellationToken cancellationToken)
-    {
-        if (await auth.GetUidAsync(request, cancellationToken) is not { } uid)
-        {
-            return new UnauthorizedResult();
-        }
-
-        string? categoryId = request.Query["categoryId"];
-        string? areaId = request.Query["areaId"];
-        if (string.IsNullOrEmpty(categoryId))
-        {
-            return ApiResults.BadRequest("categoryId-required");
-        }
-
-        var hidden = await HiddenInSearchAsync(uid, cancellationToken);
-        return new OkObjectResult(await professionals.SearchAsync(categoryId, string.IsNullOrEmpty(areaId) ? null : areaId, hidden, cancellationToken));
-    }
-
     [Function("GetProfessional")]
     public async Task<IActionResult> Get(
         [HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "professionals/{id}")] HttpRequest request,
@@ -104,7 +82,7 @@ public sealed class ProfessionalFunctions(
         }
 
         // Someone either of them blocked has no profile for the caller.
-        if (id != uid && (await safety.HiddenForAsync(uid, cancellationToken)).Contains(id))
+        if (id != uid && await safety.IsBlockedAsync(uid, id, cancellationToken))
         {
             return new NotFoundResult();
         }
@@ -163,7 +141,7 @@ public sealed class ProfessionalFunctions(
 
         // A worker's own photo is a selfie: a new one must have come through POST photos/selfie from this account, so
         // a modified app can't put a gallery or work photo there. The photo a live listing already has stays.
-        var current = (await professionals.GetAsync(caller.Uid, cancellationToken, withNumber: true))?.ProfilePhoto?.Id;
+        var current = await professionals.ProfilePhotoIdAsync(caller.Uid, cancellationToken);
         if (listing.ProfilePhotoId != current
             && !await PhotoFunctions.IsSelfieOfAsync(photos, caller.Uid, listing.ProfilePhotoId!, cancellationToken))
         {

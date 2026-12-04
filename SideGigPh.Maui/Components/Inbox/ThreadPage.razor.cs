@@ -40,15 +40,14 @@ public partial class ThreadPage : ComponentBase, IDisposable
     /// <summary>Call and Text show: the Seeker picked their offer on a post. The page never holds the number (<see cref="PickedContact"/>).</summary>
     private bool _canContact;
 
+    /// <summary>The picked jobs with this pro, watched while the newest waits on the worker (marking done sends no message).</summary>
+    private PickedJobsTracker? _jobs;
+
     /// <summary>The newest picked job with this pro (null when the Seeker never picked their offer).</summary>
-    private PickedJob? _job;
+    private PickedJob? Job => _jobs?.Newest;
     private ChatHistory _history = ChatHistory.Empty;
     private IDisposable? _watch;
     private IDisposable? _alerts;
-
-    /// <summary>Re-reads the picked job while it waits on the worker (marking done sends no message).</summary>
-    private PickedJobWatch? _jobWatch;
-    private IReadOnlyList<PickedJob> _jobs = [];
     private string? _message;
     private string? _error;
     private bool _loading = true;
@@ -70,21 +69,16 @@ public partial class ThreadPage : ComponentBase, IDisposable
     protected override async Task OnParametersSetAsync()
     {
         // Signed out (e.g. "Sign in with this number", then Back to this chat): sign in first, as the tab layouts do.
-        if (await Gate.RedirectAsync("/") is { } signIn)
+        if (await PageEntry.RedirectAsync(Gate, Workspace.EnsureLoadedAsync) is { } away)
         {
-            Nav.NavigateTo(signIn, replace: true);
-            return;
-        }
-
-        if (!await Workspace.EnsureLoadedAsync())
-        {
-            Nav.NavigateTo("/", replace: true);
+            Nav.NavigateTo(away, replace: true);
             return;
         }
 
         _loading = true;
         _error = null;
-        _jobWatch?.Dispose();
+        _jobs?.Dispose();
+        _jobs = null;
         _watch?.Dispose();
         await LoadAsync();
         _loading = false;
@@ -94,12 +88,15 @@ public partial class ThreadPage : ComponentBase, IDisposable
     {
         _pro = Workspace.ThreadWith(Id)?.Pro ?? await Workspace.GetProAsync(Id);
         _canContact = false;
-        _job = null;
         if (_pro is not null)
         {
+            // Any completed job (an earlier one too) lets the Seeker review at once.
+            var proId = Id;
+            _jobs = new PickedJobsTracker(Board, Visibility, proId, Redraw,
+                jobs => { if (jobs.Any(job => job.IsCompleted)) { Workspace.CompletedJobWith(proId); } });
             var read = Workspace.MarkReadAsync(Id);
             var canContact = Contact.IsOpenAsync(Id);
-            var jobs = Board.PickedJobsAsync(Id);
+            var jobs = _jobs.LoadAsync();
             _history = await Workspace.GetMessagesAsync(Id);
             _failed = _history.Count == 0 && (!Network.IsOnline || Workspace.ThreadWith(Id) is not null);
             _message = _history.Count == 0 && !_failed ? Workspace.DefaultMessage(_pro) : null;
@@ -109,7 +106,7 @@ public partial class ThreadPage : ComponentBase, IDisposable
             }
 
             _canContact = await canContact;
-            WatchJobs(await jobs);
+            await jobs;
             await read;
         }
     }
@@ -169,36 +166,13 @@ public partial class ThreadPage : ComponentBase, IDisposable
 
     private void ShowProblem(string? message) => _error = message;
 
-    /// <summary>
-    /// The picked jobs as the server now has them: the card shows the newest, any completed one (an earlier job too)
-    /// lets the Seeker review at once, and while the newest waits on the worker a fresh watch re-reads it from this
-    /// state (so a read started before the Seeker's own Mark done never undoes it).
-    /// </summary>
-    private void WatchJobs(IReadOnlyList<PickedJob> jobs)
+    private Task Redraw(Action change) => InvokeAsync(() =>
     {
-        _jobs = jobs;
-        _job = jobs.FirstOrDefault();
-        if (jobs.Any(job => job.IsCompleted))
-        {
-            Workspace.CompletedJobWith(Id);
-        }
+        change();
+        StateHasChanged();
+    });
 
-        _jobWatch?.Dispose();
-        PickedJobWatch? watch = null;
-        watch = _jobWatch = PickedJobWatch.Start(Board, Visibility, Id, jobs, changed => InvokeAsync(() =>
-        {
-            if (!ReferenceEquals(watch, _jobWatch))
-            {
-                return; // a newer state replaced this watch: its last read is stale
-            }
-
-            WatchJobs(changed);
-            StateHasChanged();
-        }));
-    }
-
-    /// <summary>The card's own change (Mark done, a rating): the newest job as the server answered.</summary>
-    private void JobChanged(PickedJob job) => WatchJobs([job, .. _jobs.Skip(1)]);
+    private void JobChanged(PickedJob job) => _jobs?.Changed(job);
 
     /// <summary>
     /// The card called the job off: drop it, check again whether Call and Text show (only while a pick links the two) and send
@@ -206,7 +180,7 @@ public partial class ThreadPage : ComponentBase, IDisposable
     /// </summary>
     private async Task JobCancelledAsync(string message)
     {
-        WatchJobs([.. _jobs.Skip(1)]);
+        _jobs?.Cancelled();
         _canContact = await Contact.IsOpenAsync(Id);
         _message = message;
         await SendAsync();
@@ -250,10 +224,10 @@ public partial class ThreadPage : ComponentBase, IDisposable
         _scrollToEnd = true;
         await Workspace.MarkReadAsync(Id);
 
-        // A new message may come with a pick made meanwhile (an empty answer is a failed read: keep the card).
-        if (await Board.PickedJobsAsync(Id) is { Count: > 0 } jobs)
+        // A new message may come with a pick made meanwhile.
+        if (_jobs is not null)
         {
-            WatchJobs(jobs);
+            await _jobs.RefreshAsync();
         }
 
         StateHasChanged();
@@ -284,6 +258,6 @@ public partial class ThreadPage : ComponentBase, IDisposable
         Workspace.Changed -= ShowUnread;
         _alerts?.Dispose();
         _watch?.Dispose();
-        _jobWatch?.Dispose();
+        _jobs?.Dispose();
     }
 }

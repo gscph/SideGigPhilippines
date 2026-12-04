@@ -26,7 +26,7 @@ public class StableIdsTests
         {
             ReferenceData.ServicesByCategory.Should().ContainKey(category.Id);
             var last = ReferenceData.ServicesByCategory[category.Id].Last();
-            last.Id.Should().EndWith(ReferenceData.OtherJobSuffix,
+            last.Id.Should().EndWith("-other",
                 "every trade ends with an \"Others / Wala sa nabanggit\" option so nobody is forced into a wrong pick");
             last.Label.Should().Be(new LocalizedText("Others", "Wala sa nabanggit"));
             ReferenceData.IsOtherJob(last.Id).Should().BeTrue();
@@ -55,7 +55,6 @@ public class StableIdsTests
         ReferenceData.Experience.Select(e => e.Id).Should().Equal("under-1", "1-3", "3-10", "10-plus");
         ReferenceData.TopExperienceId.Should().Be("10-plus");
         ReferenceData.Urgencies.Select(u => u.Id).Should().Equal("today", "this-week", "canvassing");
-        ReferenceData.IncomeGoals.Select(g => g.Id).Should().Equal("5000", "10000", "20000", "30000-up");
         ReferenceData.OtherTradeId.Should().Be("other");
     }
 

@@ -51,34 +51,40 @@ public sealed partial class PhotoFunctions(BlobContainerClient photos, FirebaseT
             return ApiResults.TooMany();
         }
 
-        var bytes = await ReadAtMostAsync(request.Body, MaxBytes + 1, cancellationToken);
+        // iPhone HEIC and PNG become JPEG.
+        var picture = await ReadPictureAsync(request.Body, PhotoImage.ToStoredJpeg, cancellationToken);
+        return picture.Jpeg is { } jpeg ? await StoreAsync(jpeg, uid, cancellationToken) : picture.Refusal!;
+    }
+
+    /// <summary>
+    /// Reads an uploaded picture (a work photo or a badge proof) and makes the JPEG to store with
+    /// <paramref name="toJpeg"/>, or answers why not: <see cref="ApiErrors.TooLarge"/> (413),
+    /// <see cref="ApiErrors.UnsupportedFormat"/> or <see cref="ApiErrors.BrokenImage"/> (400). A picture bigger than any
+    /// phone camera takes is refused from its header, before its pixels are decoded.
+    /// </summary>
+    internal static async Task<(byte[]? Jpeg, IActionResult? Refusal)> ReadPictureAsync(
+        Stream body, Func<byte[], PhotoKind, byte[]> toJpeg, CancellationToken cancellationToken)
+    {
+        var tooLarge = new ObjectResult(new ApiError(ApiErrors.TooLarge)) { StatusCode = StatusCodes.Status413PayloadTooLarge };
+        var bytes = await ReadAtMostAsync(body, MaxBytes + 1, cancellationToken);
         if (bytes.Length > MaxBytes)
         {
-            return new ObjectResult(new { error = "too-large" }) { StatusCode = StatusCodes.Status413PayloadTooLarge };
+            return (null, tooLarge);
         }
 
         if (PhotoImage.Detect(bytes) is not { } kind)
         {
-            return new BadRequestObjectResult(new { error = "unsupported-format" });
+            return (null, ApiResults.BadRequest(ApiErrors.UnsupportedFormat));
         }
 
-        // iPhone HEIC and PNG become JPEG. A photo bigger than any phone camera takes is refused from its header, before
-        // its pixels are decoded.
         try
         {
-            if (PhotoImage.IsTooBig(bytes, kind))
-            {
-                return new ObjectResult(new { error = "too-large" }) { StatusCode = StatusCodes.Status413PayloadTooLarge };
-            }
-
-            bytes = PhotoImage.ToStoredJpeg(bytes, kind);
+            return PhotoImage.IsTooBig(bytes, kind) ? (null, tooLarge) : (toJpeg(bytes, kind), null);
         }
         catch (MagickException)
         {
-            return new BadRequestObjectResult(new { error = "broken-image" });
+            return (null, ApiResults.BadRequest(ApiErrors.BrokenImage));
         }
-
-        return await StoreAsync(bytes, uid, cancellationToken);
     }
 
     /// <summary>
@@ -154,7 +160,7 @@ public sealed partial class PhotoFunctions(BlobContainerClient photos, FirebaseT
 
         if (!PhotoId().IsMatch(id))
         {
-            return new BadRequestObjectResult(new { error = "bad-id" });
+            return ApiResults.BadRequest("bad-id");
         }
 
         var blob = photos.GetBlobClient($"{id}.jpg");

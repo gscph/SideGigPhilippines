@@ -569,15 +569,6 @@ body:has(.app-offline-banner) .app-chat-header {
     z-index: 1;
 }
 
-/* A + button floats above the bottom tabs, bottom right. */
-.app-fab {
-    position: fixed;
-    right: 16px;
-    bottom: calc(var(--app-bottom-nav-height) + 1.25rem + env(safe-area-inset-bottom, 0px));
-    z-index: var(--mud-zindex-appbar);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12), 0 1px 3px rgba(0, 0, 0, 0.08) !important;
-}
-
 /* ==========================================================================
    Blazor error UI (the #blazor-error-ui block in index.html)
    ========================================================================== */

@@ -2,6 +2,7 @@ using System.Text.RegularExpressions;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using SideGigPh.Contracts;
 
 namespace SideGigPh.AzureSQL;
 
@@ -86,4 +87,14 @@ internal static class Transactions
             await transaction.CommitAsync(ct);
             return result;
         }, cancellationToken);
+}
+
+internal static class JobOfferQueries
+{
+    /// <summary>
+    /// The completed jobs: a picked offer both sides marked done. Nested inside another query's lambda (an <c>Any</c>
+    /// or <c>Count</c> on <c>db.JobOffers</c>) EF can't call this, so those few places still spell the rule out.
+    /// </summary>
+    public static IQueryable<JobOfferRow> Completed(this IQueryable<JobOfferRow> offers) =>
+        offers.Where(o => o.Status == JobOfferStatuses.Picked && o.HouseholdDoneAt != null && o.WorkerDoneAt != null);
 }

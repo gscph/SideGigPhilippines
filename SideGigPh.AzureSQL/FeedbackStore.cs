@@ -147,7 +147,7 @@ public sealed class FeedbackStore(SideGigPhDb db)
             {
                 await db.SaveChangesAsync(cancellationToken);
             }
-            catch (DbUpdateException ex) when (SqlErrors.Violates(ex, "PK_FeedbackVotes"))
+            catch (DbUpdateException ex) when (SqlErrors.Violates(ex, Constraints.FeedbackVoteKey))
             {
                 // The same vote saved by a retry at the same moment: already counted.
                 db.ChangeTracker.Clear();

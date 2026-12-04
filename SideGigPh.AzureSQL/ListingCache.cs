@@ -25,8 +25,8 @@ public sealed class ListingCache(IMemoryCache cache)
     /// <summary>A listing or its reviews changed: the next search reads the database.</summary>
     public void Clear()
     {
-        var old = Interlocked.Exchange(ref _reset, new CancellationTokenSource());
-        old.Cancel();
-        old.Dispose();
+        // Not disposed: a search running at this moment may still read its Token (a disposed one throws), and a
+        // source without a timer holds nothing that needs freeing.
+        Interlocked.Exchange(ref _reset, new CancellationTokenSource()).Cancel();
     }
 }

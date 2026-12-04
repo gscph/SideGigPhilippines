@@ -19,7 +19,7 @@ public class ApiWiringTests(ApiTestHost api)
     public void EveryRouteTheAppCalls_IsServed() =>
         ApiTestHost.Routes.Should().BeEquivalentTo(
             "GET users/me", "PUT users/me", "DELETE users/me", "PUT users/me/devices", "DELETE users/me/account",
-            "GET professionals", "GET search/professionals", "GET professionals/{id}", "PUT professionals/me", "DELETE professionals/me", "GET professionals/me/references",
+            "GET search/professionals", "GET professionals/{id}", "PUT professionals/me", "DELETE professionals/me", "GET professionals/me/references",
             "GET reviews", "PUT reviews", "DELETE reviews/mine",
             "GET chats", "GET chats/{chatId}", "GET chats/{chatId}/messages", "POST chats/{chatId}/messages",
             "POST chats/{chatId}/read", "DELETE chats/mine",
@@ -176,12 +176,10 @@ public class ApiWiringTests(ApiTestHost api)
     {
         var client = api.Client(api.Tokens.For("uid"));
 
-        using var search = await client.GetAsync("professionals");
         using var reviews = await client.GetAsync("reviews");
         using var inbox = await client.GetAsync("chats");
         using var read = await client.PostAsync("chats/x_y/read", null);
 
-        search.StatusCode.Should().Be(HttpStatusCode.BadRequest);
         reviews.StatusCode.Should().Be(HttpStatusCode.BadRequest);
         inbox.StatusCode.Should().Be(HttpStatusCode.BadRequest);
         read.StatusCode.Should().Be(HttpStatusCode.BadRequest);

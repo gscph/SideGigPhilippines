@@ -53,8 +53,8 @@ public sealed record Decided(string Uid, string? DocumentBlob, bool ValidUntilNe
 
 /// <summary>
 /// Worker verification (<c>WorkerVerifications</c>, <c>VerificationAudit</c>): a worker sends a proof with their
-/// consent, an operator looks at it and decides, an approved one is a badge on the listing. Government IDs,
-/// certificates and payslips are sensitive personal information (Data Privacy Act, RA 10173), so: the file lives in a
+/// consent, an operator looks at it and decides, an approved one is a badge on the listing. Government IDs
+/// and police or NBI clearances are sensitive personal information (Data Privacy Act, RA 10173), so: the file lives in a
 /// private container, every look and decision is logged, and when the operator decides the file's name and
 /// everything read from it are cleared here (the caller deletes the file): only the result is kept.
 /// </summary>
@@ -104,19 +104,9 @@ public sealed class VerificationStore(SideGigPhDb db, PhotoLinks photoLinks, Lis
         {
             Uid = uid,
             Kind = submission.Kind,
-            DocumentBlob = documentBlob,
-            ScanStatus = scan.Status,
-            ScannedType = StoreText.Limit(scan.DocumentType, 60),
-            ScannedName = StoreText.Limit(scan.Name, 120),
-            ScannedNumber = StoreText.Limit(scan.Number, 60),
-            ScannedExpiry = scan.Expiry,
-            ScanConfidence = scan.Confidence,
-            PhotoProblems = check.Stored,
-            PhotoSharpness = check.Sharpness,
-            ScannedQr = StoreText.Limit(scan.Qr, MaxQr),
-            ConsentAt = now,
             CreatedAt = now,
         };
+        SetProof(row, documentBlob, scan, check, now);
 
         try
         {
@@ -161,17 +151,7 @@ public sealed class VerificationStore(SideGigPhDb db, PhotoLinks photoLinks, Lis
 
             var now = DateTimeOffset.UtcNow;
             var old = row.DocumentBlob;
-            row.DocumentBlob = documentBlob;
-            row.ScanStatus = scan.Status;
-            row.ScannedType = StoreText.Limit(scan.DocumentType, 60);
-            row.ScannedName = StoreText.Limit(scan.Name, 120);
-            row.ScannedNumber = StoreText.Limit(scan.Number, 60);
-            row.ScannedExpiry = scan.Expiry;
-            row.ScanConfidence = scan.Confidence;
-            row.ScannedQr = StoreText.Limit(scan.Qr, MaxQr);
-            row.PhotoProblems = check.Stored;
-            row.PhotoSharpness = check.Sharpness;
-            row.ConsentAt = now;
+            SetProof(row, documentBlob, scan, check, now);
             db.VerificationAudit.Add(Audit(row.Id, uid, "retaken", now));
             await db.SaveChangesAsync(ct);
             return (ToDto(row), old == documentBlob ? null : old);
@@ -309,6 +289,22 @@ public sealed class VerificationStore(SideGigPhDb db, PhotoLinks photoLinks, Lis
         var blobs = await db.WorkerVerifications.Where(v => v.Uid == uid && v.DocumentBlob != null).Select(v => v.DocumentBlob!).ToListAsync(cancellationToken);
         await db.WorkerVerifications.Where(v => v.Uid == uid).ExecuteDeleteAsync(cancellationToken);
         return blobs;
+    }
+
+    /// <summary>The proof photo and what was read from it, on a new request or a retake.</summary>
+    private static void SetProof(WorkerVerificationRow row, string documentBlob, IdScan scan, ProofCheck check, DateTimeOffset now)
+    {
+        row.DocumentBlob = documentBlob;
+        row.ScanStatus = scan.Status;
+        row.ScannedType = StoreText.Limit(scan.DocumentType, 60);
+        row.ScannedName = StoreText.Limit(scan.Name, 120);
+        row.ScannedNumber = StoreText.Limit(scan.Number, 60);
+        row.ScannedExpiry = scan.Expiry;
+        row.ScanConfidence = scan.Confidence;
+        row.ScannedQr = StoreText.Limit(scan.Qr, MaxQr);
+        row.PhotoProblems = check.Stored;
+        row.PhotoSharpness = check.Sharpness;
+        row.ConsentAt = now;
     }
 
     private static VerificationAuditRow Audit(long verificationId, string actorUid, string action, DateTimeOffset at) =>

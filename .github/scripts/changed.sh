@@ -31,8 +31,7 @@ esac
 
 since="${2:-}"
 if [ "$since" = "live-api" ]; then
-  since="$(curl -fsS -m 60 -D - -o /dev/null "${API_URL}config" 2> /dev/null \
-    | tr -d '\r' | sed -n 's/^[Xx]-[Aa]pi-[Vv]ersion: .*+\([0-9a-f]\{7,40\}\)$/\1/p' | head -n 1 || true)"
+  since="$(live_commit)"
   echo "The live API runs commit ${since:-unknown}." >&2
 fi
 

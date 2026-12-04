@@ -84,7 +84,7 @@ public sealed class ApiPhotoStore(ApiClient api, ApiOptions options, ILogger<Api
         catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException)
         {
             // The photo is already out of the listing; a failed delete only leaves an unlisted file
-            // behind, and must not stop the user's change (or Start over) half way.
+            // behind, and must not stop the user's change half way.
             logger.LogWarning(ex, "Photo delete failed for {PhotoId}.", photoId);
         }
     }

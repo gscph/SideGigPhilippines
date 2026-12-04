@@ -80,7 +80,6 @@ public class ProfileFactsTests
         var worker = TestData.Listing("Ana", services: ["aircon-cleaning", "nope"]);
 
         text.Jobs(worker).Should().Equal(("aircon-cleaning", "Aircon cleaning"));
-        text.JobLabels(worker).Should().Equal("Aircon cleaning");
     }
 
     [Theory]

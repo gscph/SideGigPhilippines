@@ -118,7 +118,7 @@ public class OthersAnswerTests
         };
 
         text.Trades(listing).Should().Be("Plaster ng kisame");
-        text.JobLabels(listing).Should().Equal("Plaster ng kisame");
+        text.Jobs(listing).Select(job => job.Label).Should().Equal("Plaster ng kisame");
         listing.TradeOptions().Should().ContainSingle().Which.Id.Should().Be(Other);
     }
 

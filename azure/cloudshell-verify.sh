@@ -2,7 +2,7 @@
 # SideGigPh: check the Azure photo setup. READ-ONLY: changes nothing.
 #
 # How: in https://shell.azure.com (Bash), paste this WHOLE file, press Enter. Run it after
-# cloudshell-setup.sh and after publishing SideGigPh.Api from Visual Studio.
+# cloudshell-setup.sh and after deploying SideGigPh.Api (GitHub Actions > Deploy API).
 # Each line says PASS or FAIL (with what to do). A summary is at the end.
 # The names must match the ones at the top of cloudshell-setup.sh.
 # =====================================================================================
@@ -56,7 +56,7 @@ if [ -n "$APP_GROUP" ]; then
   status=$(status_of -X POST "https://$host/api/photos" -H "Content-Type: image/jpeg" --data-binary "x")
   case "$status" in
     401) pass "the photo API is published and refuses requests without a sign-in" ;;
-    404) fail "the photo API isn't published yet: Visual Studio > SideGigPh.Api > Publish" ;;
+    404) fail "the photo API isn't published yet: GitHub > Actions > Deploy API" ;;
     500|503) fail "the photo API is crashing ($status): Azure portal > $FUNCTION_APP > Log stream" ;;
     *) fail "the photo API answered $status, expected 401" ;;
   esac

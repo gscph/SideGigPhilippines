@@ -5,7 +5,7 @@ using Azure.Storage.Blobs.Models;
 namespace SideGigPh.Api;
 
 /// <summary>
-/// Files nobody can read by URL: the ID photos, certificates and proofs workers send for verification. Only the API
+/// Files nobody can read by URL: the ID and clearance photos workers send for verification. Only the API
 /// reads them, for an operator, and each read is logged (<c>VerificationStore.ViewDocumentAsync</c>).
 /// </summary>
 public interface IPrivateFiles

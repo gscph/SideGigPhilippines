@@ -241,7 +241,6 @@ public class AppConfigTests
         read.Value.Cities.Should().Equal(builtIn.Cities);
         read.Value.Experience.Should().Equal(builtIn.Experience);
         read.Value.Urgencies.Should().Equal(builtIn.Urgencies);
-        read.Value.IncomeGoals.Should().Equal(builtIn.IncomeGoals);
         read.Value.Prices.Should().BeEquivalentTo(builtIn.Prices);
     }
 
@@ -278,7 +277,6 @@ public class AppConfigTests
         ReferenceData.CanUse(builtIn with { ServicesByCategory = new Dictionary<string, IReadOnlyList<CatalogOption>>() })
             .Should().BeFalse("a trade without jobs");
         ReferenceData.CanUse(builtIn with { Cities = [] }).Should().BeFalse();
-        ReferenceData.CanUse(builtIn with { IncomeGoals = [] }).Should().BeFalse();
         ReferenceData.CanUse(builtIn with { Experience = builtIn.Experience.Where(e => e.Id != ReferenceData.TopExperienceId).ToList() })
             .Should().BeFalse("the code highlights the top experience id");
         ReferenceData.CanUse(builtIn with { Urgencies = builtIn.Urgencies.Skip(1).ToList() })
@@ -383,7 +381,6 @@ public class AppConfigTests
         config.Cities.Should().Equal(new CatalogOption("taytay", new("Taytay", "Taytay")));
         config.Categories[0].Icon.Should().Be(AppImages.For("plumbing"), "pictures are the app's own, by id, not the server's emoji");
         config.ServicesByCategory["plumbing"].Select(s => s.Icon).Should().Equal(AppImages.For("plumbing-clog"), AppImages.More);
-        config.IncomeGoals.Single().Amount.Should().Be(10000);
         config.Prices.Should().BeEquivalentTo(new Dictionary<string, PriceGuide> { ["plumbing-clog"] = new(755, 1000, 1800) },
             "a job the server sends without a price (an older server) has no guide");
         config.Experience.Single().Id.Should().Be(ReferenceData.TopExperienceId);

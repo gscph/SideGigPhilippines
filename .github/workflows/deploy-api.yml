@@ -28,9 +28,6 @@ permissions:
 env:
   PROJECT: SideGigPh.Api/SideGigPh.Api.csproj
   FUNCTION_APP: SideGigPhApi
-  # azure/cloudshell-setup.sh creates the app on the Flex Consumption plan. If your app is on the
-  # classic Consumption or a Premium/App Service plan, set this to '' (empty).
-  FUNCTION_SKU: flexconsumption
 
 jobs:
   # Does the database need a look first? Compared with what is live, not with the last push, so a database run that
@@ -99,4 +96,4 @@ jobs:
         with:
           app-name: ${{ env.FUNCTION_APP }}
           package: ${{ github.workspace }}/output/api
-          sku: ${{ env.FUNCTION_SKU }}
+          sku: flexconsumption

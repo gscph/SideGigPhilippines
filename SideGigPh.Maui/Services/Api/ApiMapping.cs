@@ -4,7 +4,7 @@ using SideGigPh.Maui.Models;
 
 namespace SideGigPh.Maui.Services.Api;
 
-/// <summary>Between the app's models and the API's contracts. Only <c>Services/Api/</c> uses the contracts.</summary>
+/// <summary>Between the app's models and the API's contracts. Only <c>Services/Api/</c> maps one to the other.</summary>
 internal static partial class ApiMapping
 {
     public static ReportRequest ToDto(this UserReport report) => new(
@@ -389,7 +389,6 @@ internal static partial class ApiMapping
         Options(dto.Towns),
         Options(dto.Experience),
         Options(dto.Urgencies),
-        Options(dto.IncomeGoals),
         dto.Catalog.SelectMany(c => c.Services)
             .Where(s => s.Price is not null)
             .ToDictionary(s => s.Id, s => new PriceGuide(s.Price!.Min, s.Price.Average, s.Price.High)),
@@ -400,7 +399,7 @@ internal static partial class ApiMapping
             town => (IReadOnlyList<CatalogOption>)[.. town.Select(b => new CatalogOption(b.Id, new(b.English, b.Taglish)))]));
 
     private static IReadOnlyList<CatalogOption> Options(List<OptionDto>? options) =>
-        (options ?? []).Select(o => new CatalogOption(o.Id, new(o.English, o.Taglish), o.Icon is null ? null : AppImages.For(o.Id), Amount: o.Amount)).ToList();
+        (options ?? []).Select(o => new CatalogOption(o.Id, new(o.English, o.Taglish), o.Icon is null ? null : AppImages.For(o.Id))).ToList();
 
     public static OtherJobRequest ToRequest(this OtherJobNote note) =>
         new(note.CategoryId, note.Side == UserRole.Seeker ? Wire.Seeker : Wire.Professional, note.Text);

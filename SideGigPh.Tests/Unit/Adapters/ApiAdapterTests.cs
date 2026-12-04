@@ -408,14 +408,15 @@ public class ApiAdapterTests
         server.CountOf("DELETE chats/mine").Should().Be(1);
     }
 
-    // The open chat checks for a new message every few seconds; this waits for two real checks (about 10 s):
-    // the first finds nothing new and stays quiet, the second finds the new message.
+    // The open chat checks for a new message every few seconds (a test clock stands in for the wait): the first
+    // check finds nothing new and stays quiet, the second finds the new message.
     [Fact]
     public async Task Chats_Watch_StaysQuietUntilANewMessage_ThenReportsIt()
     {
         var server = new StubServer();
         server.Answer("GET chats/pro-1_seeker-1", HttpStatusCode.OK, Json(ChatDto("m1"), ApiJson.Default.ChatDto));
-        var chats = new ApiChatRepository(server.Client(), new AppVisibility(), NullLogger<ApiChatRepository>.Instance);
+        var clock = new ManualClock();
+        var chats = new ApiChatRepository(server.Client(), new AppVisibility(), NullLogger<ApiChatRepository>.Instance, clock);
         var reported = new List<string>();
         var arrived = new TaskCompletionSource<Chat>();
 
@@ -425,14 +426,17 @@ public class ApiAdapterTests
             arrived.TrySetResult(chat);
         }))
         {
-            while (server.CountOf("GET chats/pro-1_seeker-1") == 0)
+            clock.Advance(ApiChatRepository.WatchInterval);
+            var waited = TimeSpan.Zero;
+            while (server.CountOf("GET chats/pro-1_seeker-1") == 0 && waited < TimeSpan.FromSeconds(5))
             {
-                await Task.Delay(100);
+                await Task.Delay(20);
+                waited += TimeSpan.FromMilliseconds(20);
             }
 
             server.Answer("GET chats/pro-1_seeker-1", HttpStatusCode.OK, Json(ChatDto("m2"), ApiJson.Default.ChatDto));
-            var winner = await Task.WhenAny(arrived.Task, Task.Delay(ApiChatRepository.WatchInterval * 3));
-            winner.Should().Be(arrived.Task, "a new message shows without reopening the chat");
+            clock.Advance(ApiChatRepository.WatchInterval);
+            await arrived.Task.WaitAsync(TimeSpan.FromSeconds(5));
         }
 
         reported.Should().Equal("m2");
@@ -446,17 +450,20 @@ public class ApiAdapterTests
         server.Answer("GET chats/pro-1_seeker-1", HttpStatusCode.OK, Json(ChatDto("m2"), ApiJson.Default.ChatDto));
         var visibility = new AppVisibility();
         visibility.Set(false);
-        var chats = new ApiChatRepository(server.Client(), visibility, NullLogger<ApiChatRepository>.Instance);
+        var clock = new ManualClock();
+        var chats = new ApiChatRepository(server.Client(), visibility, NullLogger<ApiChatRepository>.Instance, clock);
         var arrived = new TaskCompletionSource<Chat>();
 
         using (chats.Watch("pro-1_seeker-1", "m1", chat => arrived.TrySetResult(chat)))
         {
-            await Task.Delay(ApiChatRepository.WatchInterval * 1.5);
+            clock.Advance(ApiChatRepository.WatchInterval);
+            await Task.Delay(100);
             server.CountOf("GET chats/pro-1_seeker-1").Should().Be(0, "a hidden app makes no requests");
 
             visibility.Set(true);
-            var winner = await Task.WhenAny(arrived.Task, Task.Delay(ApiChatRepository.WatchInterval * 3));
-            winner.Should().Be(arrived.Task, "the first check after the app comes back finds the new message");
+            clock.Advance(ApiChatRepository.WatchInterval);
+            (await arrived.Task.WaitAsync(TimeSpan.FromSeconds(5))).LastMessage.Id
+                .Should().Be("m2", "the first check after the app comes back finds the new message");
         }
     }
 

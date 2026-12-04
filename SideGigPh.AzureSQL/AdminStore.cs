@@ -101,7 +101,7 @@ public sealed class AdminStore(SideGigPhDb db)
             Posts7Days: await posts.CountAsync(p => p.CreatedAt >= week, cancellationToken),
             Offers: await offers.CountAsync(cancellationToken),
             PickedOffers: await offers.CountAsync(o => o.Status == JobOfferStatuses.Picked, cancellationToken),
-            CompletedJobs: await offers.CountAsync(o => o.Status == JobOfferStatuses.Picked && o.HouseholdDoneAt != null && o.WorkerDoneAt != null, cancellationToken),
+            CompletedJobs: await offers.Completed().CountAsync(cancellationToken),
             Chats: await db.Chats.CountAsync(cancellationToken),
             Chats7Days: await db.Chats.CountAsync(c => c.CreatedAt >= week, cancellationToken),
             Messages7Days: await db.ChatMessages.CountAsync(m => m.At >= week, cancellationToken),

@@ -11,7 +11,7 @@ public sealed class ChatFunctions(FirebaseTokenValidator auth, ChatStore chats, 
 {
     /// <summary>
     /// <c>GET chats?side=seeker&amp;take=30&amp;before={chatId}</c> (or <c>side=professional</c>): one page of the caller's
-    /// Inbox on that side, newest first; without <c>take</c>, all of it (app versions before Inbox paging). A
+    /// Inbox on that side, newest first (<c>take</c> left out: <see cref="Paging.Inbox"/>). A
     /// Skilled Worker reading theirs is active on the app (<see cref="UserStore.TouchAsync"/>, ranked in search).
     /// </summary>
     [Function("GetInbox")]
@@ -29,7 +29,7 @@ public sealed class ChatFunctions(FirebaseTokenValidator auth, ChatStore chats, 
             return ApiResults.BadRequest("side-required");
         }
 
-        if (Take(request) is not { } take)
+        if (Take(request, Paging.Inbox) is not { } take)
         {
             return ApiResults.BadRequest(ApiErrors.Invalid("take"));
         }
@@ -40,16 +40,16 @@ public sealed class ChatFunctions(FirebaseTokenValidator auth, ChatStore chats, 
         }
 
         string? before = request.Query["before"];
-        return new OkObjectResult(await chats.InboxAsync(uid, asSeeker, take.Count, string.IsNullOrEmpty(before) ? null : before, cancellationToken));
+        return new OkObjectResult(await chats.InboxAsync(uid, asSeeker, take, string.IsNullOrEmpty(before) ? null : before, cancellationToken));
     }
 
-    /// <summary>A page size from the query: <see cref="Count"/> is null when <c>take</c> was left out (old apps: everything).</summary>
-    private readonly record struct PageSize(int? Count);
-
-    /// <summary>The <c>take</c> query value, or null when it's there but isn't a positive whole number (a bad request).</summary>
-    private static PageSize? Take(HttpRequest request) =>
-        !request.Query.ContainsKey("take") ? new PageSize(null)
-        : int.TryParse(request.Query["take"], out var count) && count >= 1 ? new PageSize(count)
+    /// <summary>
+    /// The <c>take</c> query value (<paramref name="missing"/> when left out), or null when it isn't a positive whole
+    /// number (a bad request).
+    /// </summary>
+    private static int? Take(HttpRequest request, int missing) =>
+        !request.Query.ContainsKey("take") ? missing
+        : int.TryParse(request.Query["take"], out var count) && count >= 1 ? count
         : null;
 
     [Function("GetChat")]
@@ -68,7 +68,7 @@ public sealed class ChatFunctions(FirebaseTokenValidator auth, ChatStore chats, 
 
     /// <summary>
     /// <c>GET chats/{chatId}/messages?take=20&amp;before={messageId}</c>: one page of messages, oldest first: the newest
-    /// <c>take</c> before message <c>before</c> (or the latest without it). Without <c>take</c>, every message.
+    /// <c>take</c> before message <c>before</c> (or the latest without it); <c>take</c> left out: <see cref="Paging.Messages"/>.
     /// </summary>
     [Function("GetChatMessages")]
     public async Task<IActionResult> Messages(
@@ -81,13 +81,13 @@ public sealed class ChatFunctions(FirebaseTokenValidator auth, ChatStore chats, 
             return new UnauthorizedResult();
         }
 
-        if (Take(request) is not { } take)
+        if (Take(request, Paging.Messages) is not { } take)
         {
             return ApiResults.BadRequest(ApiErrors.Invalid("take"));
         }
 
         string? before = request.Query["before"];
-        return await chats.MessagesAsync(chatId, uid, take.Count, string.IsNullOrEmpty(before) ? null : before, cancellationToken) is { } messages
+        return await chats.MessagesAsync(chatId, uid, take, string.IsNullOrEmpty(before) ? null : before, cancellationToken) is { } messages
             ? new OkObjectResult(messages)
             : new NotFoundResult();
     }

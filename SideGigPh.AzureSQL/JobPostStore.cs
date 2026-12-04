@@ -342,7 +342,7 @@ public sealed class JobPostStore(SideGigPhDb db, PhotoLinks photoLinks, ConfigSt
             {
                 await db.SaveChangesAsync(cancellationToken);
             }
-            catch (DbUpdateException)
+            catch (DbUpdateException ex) when (SqlErrors.Violates(ex, Constraints.OfferKey))
             {
                 // A double tap got there first: that offer stands.
                 db.ChangeTracker.Clear();
@@ -470,10 +470,9 @@ public sealed class JobPostStore(SideGigPhDb db, PhotoLinks photoLinks, ConfigSt
                 Area = match.CityId, MinutesToMatch = minutes,
             });
 
-            var hiredBefore = await (from o in db.JobOffers
+            var hiredBefore = await (from o in db.JobOffers.Completed()
                                      join p in db.JobPosts on o.PostId equals p.Id
-                                     where p.SeekerUid == uid && o.ProUid == match.ProUid && o.Id != offerId && o.Status == JobOfferStatuses.Picked
-                                           && o.HouseholdDoneAt != null && o.WorkerDoneAt != null
+                                     where p.SeekerUid == uid && o.ProUid == match.ProUid && o.Id != offerId
                                      select o.Id).AnyAsync();
             if (hiredBefore)
             {
@@ -506,8 +505,7 @@ public sealed class JobPostStore(SideGigPhDb db, PhotoLinks photoLinks, ConfigSt
         var picked = await db.JobOffers.AnyAsync(o => o.Status == JobOfferStatuses.Picked
             && db.JobPosts.Any(p => p.Id == o.PostId
                 && ((p.SeekerUid == uid && o.ProUid == otherUid) || (p.SeekerUid == otherUid && o.ProUid == uid))), cancellationToken);
-        if (!picked || await db.Blocks.AnyAsync(b => (b.BlockerUid == uid && b.BlockedUid == otherUid)
-                                                     || (b.BlockerUid == otherUid && b.BlockedUid == uid), cancellationToken))
+        if (!picked || await SafetyStore.BlockedEitherWayAsync(db, uid, otherUid, cancellationToken))
         {
             return null;
         }
