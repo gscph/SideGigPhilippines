@@ -652,6 +652,8 @@ public static class Copy
         "Use your location at home or where you usually start from.", "Gamitin ang location mo sa bahay o kung saan ka usually umaalis.");
     public static readonly LocalizedText WorkAreaRadius = new("How far you go", "Gaano kalayo ka pumupunta");
     public static readonly LocalizedText RadiusKm = new("{0} km", "{0} km");
+    public static readonly LocalizedText WorkAreaRadiusHint = new(
+        "Drag to set it. You see requests up to {0} km from your base.", "I-drag para i-set. Makikita mo ang requests hanggang {0} km mula sa base mo.");
     public static readonly LocalizedText WorkAreaSave = new("Save", "I-save");
     public static readonly LocalizedText WorkAreaFailed = new("Didn't save. Try again.", "Di na-save. Try ulit.");
     public static readonly LocalizedText WorkAreaMenu = new("Where you work", "Saan ka nagse-service");
@@ -798,7 +800,6 @@ public static class Copy
     public static readonly LocalizedText ProfilePhotoAdd = new("Add your photo", "Maglagay ng photo mo");
     public static readonly LocalizedText ProfilePhotoChange = new("Change photo", "Palitan ang photo");
     public static readonly LocalizedText ProfileEdit = new("Edit listing", "Edit listing");
-    public static readonly LocalizedText ProfileNameChange = new("Change name", "Palitan ang pangalan");
     // Me page: the error reports switch (Services/Diagnostics).
     public static readonly LocalizedText ErrorReportsLabel = new("Send error reports", "Magpadala ng error reports");
     public static readonly LocalizedText ErrorReportsHelp = new(

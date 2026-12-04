@@ -5,16 +5,12 @@
     <MudStack HtmlTag="section" Spacing="4">
         <MudText Typo="Typo.body2" Color="Color.Secondary">@T.Get(Copy.ProPreviewTitle)</MudText>
         <ProfileLevelChip Level="Progress.Level" />
-        <ListingPreview Listing="Workspace.Listing" Reviews="Workspace.ReviewSummary" />
+        <ListingPreview Listing="Workspace.Listing" Reviews="Workspace.ReviewSummary" Compact="true" />
         <MudStack Row="true" Spacing="2" Wrap="Wrap.Wrap">
             <MudButton Variant="Variant.Outlined" Color="@(Progress.Photo == ProfileMark.Missing ? Color.Error : Color.Dark)"
                        Size="Size.Small" Class="rounded-pill px-4"
                        StartIcon="@Icons.Material.Rounded.PhotoCamera" Disabled="_busy" OnClick="ChangePhotoAsync">
                 <BusyText Busy="_uploading" Text="@T.Get(Workspace.ProfilePhotoUrl is null ? Copy.SelfieTake : Copy.SelfieNew)" />
-            </MudButton>
-            <MudButton Variant="Variant.Outlined" Color="Color.Dark" Size="Size.Small" Class="rounded-pill px-4"
-                       StartIcon="@Icons.Material.Rounded.Badge" Href="@AuthRoutes.EditName(ProRoutes.Me)">
-                @T.Get(Copy.ProfileNameChange)
             </MudButton>
         </MudStack>
         <PhotoAddNotice Result="_photoResult" Selfie="true" />

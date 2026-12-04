@@ -146,7 +146,7 @@ public sealed class ProfessionalDraft
 
     public double? BaseLongitude { get; set; }
 
-    /// <summary>How far they travel, in km (<c>WorkArea.RadiusChoices</c>); null until they pick (the server starts at 10).</summary>
+    /// <summary>How far they travel, in km (<c>WorkArea.MinRadiusKm</c> to <c>MaxRadiusKm</c>, a slider); null until they pick (the server starts at 10).</summary>
     public int? RadiusKm { get; set; }
 
     public GeoPoint? BasePoint =>

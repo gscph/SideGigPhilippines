@@ -183,3 +183,34 @@ listed here.
 - **Why:** an empty state must never lie; Airbnb's offline home says it can't load, not that you have no trips. Code:
   `MobileAppTheme/Components/Shared/EmptyState`, `CommonCopy.SectionOffline`, `Professional/ProfessionalHome.razor`,
   MobileAppTheme README.
+
+## 24. Worker's Me page: a smaller preview, and no name change
+
+(Loop 3; entries 16–23 are on the loop-2 branch.)
+
+- **Before:** Me showed "This is how customers will see you" as a pretend search: a search pill, a gray skeleton row,
+  the worker's own row, then another gray skeleton row, which pushed everything else down. A "Change name" button sat
+  beside "New selfie".
+- **After:** `ListingPreview Compact="true"` shows only the worker's own row (the interview's preview and the Ready
+  step keep the full pretend search). "Change name" is gone from the worker's Me page, on the owner's call: the name
+  customers see stays the one the worker signed up with. `Copy.ProfileNameChange` went with it. Checked on the
+  emulator.
+- **Why:** Me is a menu with more below; a preview there only needs the row itself. Code:
+  `Shared/ListingPreview.razor(.cs)`, `Professional/ProMePage.razor`.
+
+## 25. Where you work: drag the distance
+
+- **Before:** "How far you go" was six chips (3, 5, 10, 20, 30, 50 km); the value picked was only the chip's color.
+- **After:** a large filled `MudSlider` from 1 to 50 km (`WorkArea.MinRadiusKm`–`MaxRadiusKm`), dragged left and
+  right, with the distance big in purple beside the title ("10 km"), a line that says what it means ("You see requests
+  up to 10 km from your base", `Copy.WorkAreaRadiusHint`) and the ends labeled under the track. `WorkArea.RadiusChoices`
+  is gone. Dragged on the emulator (10 → 33 km).
+- **Why:** a distance is a range, and Airbnb's filters set ranges by dragging; any km the server takes can be picked.
+  Code: `Professional/WorkAreaPage.razor`, `Services/WorkArea.cs`.
+
+## 26. Search sheet: a page title for screen readers
+
+- **Before:** the full-screen search sheet (`/seeker/find`) had no h1, so `FocusOnNavigate` had nothing to focus and
+  `ui-lint.sh` failed on it.
+- **After:** a visually hidden h1, "Find a Skilled Worker" (`Copy.SearchTitle`). Nothing changes on screen.
+- **Why:** every page has one h1 (CLAUDE.md). Code: `Seeker/SearchSheetPage.razor`.

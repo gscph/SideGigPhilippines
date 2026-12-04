@@ -46,10 +46,9 @@ public class WorkAreaTests
     }
 
     [Fact]
-    public void TheRadiusChoices_StayInsideWhatTheServerTakes()
+    public void TheRadiusSlider_StaysInsideWhatTheServerTakes()
     {
-        WorkArea.RadiusChoices.Should().OnlyContain(km => km >= WorkArea.MinRadiusKm && km <= WorkArea.MaxRadiusKm);
-        WorkArea.RadiusChoices.Should().Contain(WorkArea.DefaultRadiusKm);
+        WorkArea.DefaultRadiusKm.Should().BeInRange(WorkArea.MinRadiusKm, WorkArea.MaxRadiusKm);
         WorkArea.ClampRadius(0).Should().Be(WorkArea.MinRadiusKm);
         WorkArea.ClampRadius(500).Should().Be(WorkArea.MaxRadiusKm);
     }
