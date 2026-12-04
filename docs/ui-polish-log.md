@@ -209,3 +209,15 @@ listed here.
 - **Why:** an empty state must never lie (iterations 15–16). Code: `Inbox/ThreadPage.razor(.cs)`.
 - **Seen, not changed:** the worker's chat (`ProChatPage`) shows its skeleton for as long as the chat is missing, so a
   chat that never loads looks like it is still loading. A later iteration.
+
+## 18. Worker's chat offline: "No internet" and Try again, not a silent jump to the Inbox
+
+- **Before:** a worker's chat that couldn't be read (a notification tapped offline) sent them back to the Inbox
+  without a word, so the customer's message they tapped on was lost from view; the chat's skeleton (seen in
+  iteration 17) showed until then.
+- **After:** offline, the chat stays open with the skeleton `EmptyState` ("No internet" + Try again, chat-bubble
+  picture) and opens by itself once the connection is back (`ProChatPage.OpenAsync`, `INetworkStatus`); online a
+  chat that isn't there still goes back to the Inbox. Visually hidden h1 "Chat" (`Copy.ChatTitle`), line
+  `Copy.ChatNotOpened`. Build-checked; not walked on the Galaxy A15 (its Wi-Fi blocks the API).
+- **Why:** a tap on a notification is a promise to show that message; Airbnb keeps you on the thread with a retry
+  rather than dropping you on the list. Code: `Professional/ProChatPage.razor(.cs)`.

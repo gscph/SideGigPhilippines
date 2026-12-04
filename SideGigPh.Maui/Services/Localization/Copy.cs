@@ -169,6 +169,8 @@ public static class Copy
     public static readonly LocalizedText ContactPro = new("Contact", "Contact");
 
     // --- Inbox and chat (both sides) -------------------------------------
+    public static readonly LocalizedText ChatTitle = new("Chat", "Chat");
+    public static readonly LocalizedText ChatNotOpened = new("This chat couldn't be opened.", "Hindi mabuksan ang chat na 'to.");
     public static readonly LocalizedText InboxTitle = new("Inbox", "Inbox");
     public static readonly LocalizedText InboxEmptyTitle = new("No messages yet", "Wala pang message");
     public static readonly LocalizedText InboxEmpty = new("Find a skilled worker and tap Contact. Your chats show up here.", "Hanap ka ng skilled worker tapos i-tap ang Contact. Dito lalabas ang mga chat mo.");
