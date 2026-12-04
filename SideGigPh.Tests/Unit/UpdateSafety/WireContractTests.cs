@@ -244,6 +244,9 @@ public class WireContractTests
         ApiErrors.PhoneTaken.Should().Be("phone-taken");
         ApiErrors.PhoneUsedBySeeker.Should().Be("phone-used-by-seeker");
         ApiErrors.PhotoInUse.Should().Be("photo-in-use");
+        ApiErrors.TooLarge.Should().Be("too-large");
+        ApiErrors.UnsupportedFormat.Should().Be("unsupported-format");
+        ApiErrors.BrokenImage.Should().Be("broken-image");
         ApiErrors.BadBody.Should().Be("bad-body");
         ApiErrors.PhoneRequired.Should().Be("phone-required");
         ApiErrors.NoChat.Should().Be("no-chat");

@@ -1,4 +1,3 @@
-using ImageMagick;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Azure.Functions.Worker;
@@ -31,9 +30,6 @@ public sealed class AdminList(string? setting)
 public sealed class VerificationFunctions(
     FirebaseTokenValidator auth, VerificationStore verifications, IPrivateFiles files, IIdDocumentReader reader, AdminList admins, CallerLimits limits)
 {
-    // What may be sent: an iPhone HEIC can be several MB before it's converted (the stored JPEG is far smaller).
-    private const int MaxBytes = 10 * 1024 * 1024;
-
     /// <summary>
     /// <c>POST verifications/{kind}?consent=true</c>, the body is the photo
     /// (like <c>POST photos</c>). <c>kind</c> is one of <see cref="VerificationKinds"/>; <c>consent=true</c> says the
@@ -71,29 +67,11 @@ public sealed class VerificationFunctions(
             return Refused(refused);
         }
 
-        var bytes = await PhotoFunctions.ReadAtMostAsync(request.Body, MaxBytes + 1, cancellationToken);
-        if (bytes.Length > MaxBytes)
+        // Upright, no EXIF or GPS, big enough for small print.
+        var picture = await PhotoFunctions.ReadPictureAsync(request.Body, PhotoImage.ToStoredProofJpeg, cancellationToken);
+        if (picture.Jpeg is not { } bytes)
         {
-            return new ObjectResult(new ApiError("too-large")) { StatusCode = StatusCodes.Status413PayloadTooLarge };
-        }
-
-        if (PhotoImage.Detect(bytes) is not { } format)
-        {
-            return ApiResults.BadRequest("unsupported-format");
-        }
-
-        try
-        {
-            if (PhotoImage.IsTooBig(bytes, format))
-            {
-                return new ObjectResult(new ApiError("too-large")) { StatusCode = StatusCodes.Status413PayloadTooLarge };
-            }
-
-            bytes = PhotoImage.ToStoredProofJpeg(bytes, format); // upright, no EXIF or GPS, big enough for small print
-        }
-        catch (MagickException)
-        {
-            return ApiResults.BadRequest("broken-image");
+            return picture.Refusal!;
         }
 
         var quality = PhotoQuality.Measure(bytes);

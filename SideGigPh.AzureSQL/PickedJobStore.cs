@@ -85,8 +85,7 @@ public sealed class PickedJobStore(SideGigPhDb db, ListingCache listings, AppEve
         }
 
         // A block either way hides the household's exact point from the other side, as it hides the phone number.
-        var blocked = await db.Blocks.AnyAsync(b => (b.BlockerUid == uid && b.BlockedUid == otherUid)
-                                                    || (b.BlockerUid == otherUid && b.BlockedUid == uid), cancellationToken);
+        var blocked = await SafetyStore.BlockedEitherWayAsync(db, uid, otherUid, cancellationToken);
 
         // The reviews between the two either way round (household → worker, worker → household), for the blind-review rule.
         var ofWorkers = await db.Reviews.AsNoTracking()
@@ -189,8 +188,7 @@ public sealed class PickedJobStore(SideGigPhDb db, ListingCache listings, AppEve
                 ServiceCategory = post.CategoryId, Area = post.CityId,
             });
 
-            var completed = await db.JobOffers.CountAsync(o => o.ProUid == proUid && o.Status == JobOfferStatuses.Picked
-                                                               && o.HouseholdDoneAt != null && o.WorkerDoneAt != null);
+            var completed = await db.JobOffers.Completed().CountAsync(o => o.ProUid == proUid);
             if (completed == 1 && !await events.HasAsync(AppEventNames.WorkerFirstJob, proUid))
             {
                 await events.LogAsync(new AppEvent(AppEventNames.WorkerFirstJob)
@@ -288,8 +286,7 @@ public sealed class PickedJobStore(SideGigPhDb db, ListingCache listings, AppEve
                            where o.PostId == postId && o.Status == JobOfferStatuses.Picked && p.SeekerUid == uid
                            select o)
             .FirstOrDefaultAsync(cancellationToken);
-        if (offer is null || await db.Blocks.AnyAsync(b => (b.BlockerUid == uid && b.BlockedUid == offer.ProUid)
-                                                           || (b.BlockerUid == offer.ProUid && b.BlockedUid == uid), cancellationToken))
+        if (offer is null || await SafetyStore.BlockedEitherWayAsync(db, uid, offer.ProUid, cancellationToken))
         {
             return (ShareLocationOutcome.NotFound, null);
         }
@@ -369,7 +366,5 @@ public sealed class PickedJobStore(SideGigPhDb db, ListingCache listings, AppEve
 
     /// <summary>The completed jobs (picked, both marked done) where <paramref name="seekerUid"/> picked <paramref name="proUid"/>.</summary>
     internal static IQueryable<JobOfferRow> Completed(SideGigPhDb db, string seekerUid, string proUid) =>
-        db.JobOffers.Where(o => o.ProUid == proUid && o.Status == JobOfferStatuses.Picked
-                                && o.HouseholdDoneAt != null && o.WorkerDoneAt != null
-                                && db.JobPosts.Any(p => p.Id == o.PostId && p.SeekerUid == seekerUid));
+        db.JobOffers.Completed().Where(o => o.ProUid == proUid && db.JobPosts.Any(p => p.Id == o.PostId && p.SeekerUid == seekerUid));
 }

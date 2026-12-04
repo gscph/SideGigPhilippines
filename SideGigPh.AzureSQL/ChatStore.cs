@@ -158,8 +158,7 @@ public sealed class ChatStore(SideGigPhDb db)
             return new SendResult(SendOutcome.Forbidden);
         }
 
-        if (await db.Blocks.AnyAsync(b => (b.BlockerUid == request.SeekerId && b.BlockedUid == request.ProfessionalId)
-            || (b.BlockerUid == request.ProfessionalId && b.BlockedUid == request.SeekerId), cancellationToken))
+        if (await SafetyStore.BlockedEitherWayAsync(db, request.SeekerId, request.ProfessionalId, cancellationToken))
         {
             return new SendResult(SendOutcome.Blocked);
         }
@@ -212,7 +211,7 @@ public sealed class ChatStore(SideGigPhDb db)
                     SeekerId = request.SeekerId,
                     ProfessionalName = StoreText.Name(professionalName, 60),
                     SeekerName = StoreText.Name(request.SeekerName, 60),
-                    ServiceId = Code(request.ServiceId),
+                    ServiceId = serviceId,
                     CityId = Code(request.CityId),
                     UrgencyId = Code(request.UrgencyId),
                     BudgetId = Code(request.BudgetId),

@@ -41,8 +41,17 @@ public static class ApiErrors
     /// <summary>Retired: no longer sent (the account holding the verified number now wins). Kept so the name is never reused.</summary>
     public const string PhoneUsedBySeeker = "phone-used-by-seeker";
 
-    /// <summary>409 on upload or publish: anti-fraud rule 2, another account has that photo.</summary>
+    /// <summary>409 on publish: that photo id is already on another listing (a copied id; the same picture uploaded twice is two photos).</summary>
     public const string PhotoInUse = "photo-in-use";
+
+    /// <summary>413 on a photo or proof upload: over 10 MB, or more pixels than any phone camera takes.</summary>
+    public const string TooLarge = "too-large";
+
+    /// <summary>400 on a photo or proof upload: not a JPEG, PNG, HEIC or other picture the server reads.</summary>
+    public const string UnsupportedFormat = "unsupported-format";
+
+    /// <summary>400 on a photo or proof upload: the picture can't be decoded.</summary>
+    public const string BrokenImage = "broken-image";
 
     /// <summary>400 on any write: the request body is missing or isn't the expected JSON.</summary>
     public const string BadBody = "bad-body";

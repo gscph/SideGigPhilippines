@@ -104,7 +104,7 @@ public sealed class ProfessionalFunctions(
         }
 
         // Someone either of them blocked has no profile for the caller.
-        if (id != uid && (await safety.HiddenForAsync(uid, cancellationToken)).Contains(id))
+        if (id != uid && await safety.IsBlockedAsync(uid, id, cancellationToken))
         {
             return new NotFoundResult();
         }
@@ -163,7 +163,7 @@ public sealed class ProfessionalFunctions(
 
         // A worker's own photo is a selfie: a new one must have come through POST photos/selfie from this account, so
         // a modified app can't put a gallery or work photo there. The photo a live listing already has stays.
-        var current = (await professionals.GetAsync(caller.Uid, cancellationToken, withNumber: true))?.ProfilePhoto?.Id;
+        var current = await professionals.ProfilePhotoIdAsync(caller.Uid, cancellationToken);
         if (listing.ProfilePhotoId != current
             && !await PhotoFunctions.IsSelfieOfAsync(photos, caller.Uid, listing.ProfilePhotoId!, cancellationToken))
         {

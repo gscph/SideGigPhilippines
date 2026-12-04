@@ -142,6 +142,10 @@ public sealed class ProfessionalStore(SideGigPhDb db, PhotoLinks photoLinks, Lis
             ? (await WithReviewsAsync([row], cancellationToken))[0] is var listing && withNumber ? listing with { MobileNumber = row.MobileNumber } : listing
             : null;
 
+    /// <summary>The photo id on <paramref name="uid"/>'s listing now, or null without a listing.</summary>
+    public Task<string?> ProfilePhotoIdAsync(string uid, CancellationToken cancellationToken) =>
+        db.Professionals.AsNoTracking().Where(p => p.Id == uid).Select(p => p.ProfilePhotoId).FirstOrDefaultAsync(cancellationToken);
+
     /// <summary>
     /// Makes <paramref name="uid"/>'s listing live, or replaces it. The number is the account's verified number
     /// (from the sign-in token), so one phone gets one listing and one account (anti-fraud rule 1; a stale account
@@ -325,8 +329,8 @@ public sealed class ProfessionalStore(SideGigPhDb db, PhotoLinks photoLinks, Lis
                 .ToDictionary(g => g.Key, g => (IReadOnlyList<BadgeDto>)[.. g.Select(v => new BadgeDto(v.Kind))]);
         var completed = ids.Count == 0
             ? new Dictionary<string, int>()
-            : await db.JobOffers.AsNoTracking()
-                .Where(o => ids.Contains(o.ProUid) && o.Status == JobOfferStatuses.Picked && o.HouseholdDoneAt != null && o.WorkerDoneAt != null)
+            : await db.JobOffers.AsNoTracking().Completed()
+                .Where(o => ids.Contains(o.ProUid))
                 .GroupBy(o => o.ProUid)
                 .Select(g => new { g.Key, Count = g.Count() })
                 .ToDictionaryAsync(g => g.Key, g => g.Count, cancellationToken);

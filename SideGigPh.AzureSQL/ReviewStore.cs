@@ -79,9 +79,8 @@ public sealed class ReviewStore(SideGigPhDb db, ListingCache listings)
 
     /// <summary>The completed jobs (picked, both marked done) with the household that posted each.</summary>
     private IQueryable<CompletedJob> CompletedJobs() =>
-        from o in db.JobOffers.AsNoTracking()
+        from o in db.JobOffers.AsNoTracking().Completed()
         join p in db.JobPosts.AsNoTracking() on o.PostId equals p.Id
-        where o.Status == JobOfferStatuses.Picked && o.HouseholdDoneAt != null && o.WorkerDoneAt != null
         select new CompletedJob { SeekerUid = p.SeekerUid, ProUid = o.ProUid };
 
     /// <summary>One completed job's two sides (settable properties, so EF can filter on them).</summary>

@@ -468,4 +468,7 @@ internal static class Constraints
     public const string PushDeviceKey = "PK_PushDevices";
     public const string VerificationPending = "UX_WorkerVerifications_Pending";
     public const string EarlyAccessKey = "PK_EarlyAccessSignups";
+    public const string FeedbackVoteKey = "PK_FeedbackVotes";
+    public const string BlockKey = "PK_Blocks";
+    public const string OfferKey = "UX_JobOffers_PostPro";
 }
