@@ -102,6 +102,18 @@ public partial class ThreadPage : ComponentBase, IDisposable
         }
     }
 
+    /// <summary>
+    /// The worker didn't load. A failed read comes back as no worker, so offline the page says "No internet" with Try
+    /// again (the <see cref="EmptyState"/>), never "not found", and reads the chat again once back online.
+    /// </summary>
+    private async Task RetryAsync()
+    {
+        _loading = true;
+        _watch?.Dispose();
+        await LoadAsync();
+        _loading = false;
+    }
+
     private async Task SendAsync()
     {
         if (_busy)

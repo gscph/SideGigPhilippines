@@ -197,3 +197,15 @@ listed here.
 - **Why:** an empty state must never lie (iteration 15); Airbnb's listing page offline says it can't load and offers
   a retry. Code: `Search/PublicProfilePage.razor(.cs)` (`LoadAsync`).
 - **Seen, not changed:** an open chat that fails offline still says "not found". A later iteration.
+
+## 17. Household's chat offline: "No internet" and Try again, not "not found"
+
+- **Before:** opening a chat (`/inbox/{id}`, e.g. from a notification) that couldn't read the worker offline said
+  "Skilled worker not found / This listing isn't available anymore", left over from iteration 16's list.
+- **After:** the same `EmptyState` as the profile: offline "No internet" with Try again, and the chat reads again by
+  itself once back online (`ThreadPage.RetryAsync`); online it still says the listing is gone. The page's h1 is the
+  visually hidden "Skilled worker's profile" (`Copy.ProProfileTitle`). Build-checked; not walked on the Galaxy A15
+  (its Wi-Fi blocks the API).
+- **Why:** an empty state must never lie (iterations 15–16). Code: `Inbox/ThreadPage.razor(.cs)`.
+- **Seen, not changed:** the worker's chat (`ProChatPage`) shows its skeleton for as long as the chat is missing, so a
+  chat that never loads looks like it is still loading. A later iteration.
