@@ -338,3 +338,14 @@ listed here.
   police clearance." (Taglish "…mo"), `Copy.BadgeIdNoteMine` / `BadgeClearanceNoteMine` through `BadgeText.BadgeNote(…,
   mine: true)`; the profile keeps "their".
 - **Why:** a page about you speaks to you. Code: `Services/Localization/BadgeText.cs`, `Professional/BadgesPage.razor.cs`.
+
+## 30. Post form: towns are tiles, and "Any day" is a choice, not a second button
+
+- **Before:** the Where sheet picked the town from a dropdown (`MudSelect`), while the interview and the search sheet
+  use tiles for the same three towns. The When sheet's "Any day is fine" was a full-width button that turned filled
+  purple whenever no day was picked (its default), so the sheet opened with two filled buttons (it and Save).
+- **After:** Where shows the towns as compact `ChoiceTiles` (`T.TownChoices()`), the barangay under them. When shows
+  "Any day is fine" as one compact tile with the calendar picture, outlined in purple while no day is picked; Save is
+  the only filled button.
+- **Why:** one control for one kind of answer across the app, and one filled button per screen. Code:
+  `JobPosts/PostPartFields.razor(.cs)`.
