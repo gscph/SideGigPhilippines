@@ -268,3 +268,14 @@ listed here.
   A15 (unplugged this run).
 - **Why:** the same empty-state shape as the Inbox and Post tab (iterations 12–13), and never "nothing here" when
   it's really "couldn't load" (15–20). Code: `Professional/ReviewsPage.razor`, `Seeker/SeekerReviewsPage.razor`.
+
+## 23. Feedback board: a title over the empty board, and honest offline
+
+- **Before:** an empty board (Me → Suggest a feature) showed one gray line, "No ideas yet. Be the first to suggest
+  one.", also when the board simply hadn't loaded offline, which told people nobody had posted.
+- **After:** `EmptyState` with the bold "No ideas yet" / "Wala pang idea" (`Copy.FeedbackEmptyTitle`) over "Be the
+  first: tap Suggest a feature below." (pointing at the pinned button by its own words), and `OnRetry` =
+  `FeedbackBoard.LoadAsync`: offline "No internet" + Try again, reloading once back online. Build-checked; not seen
+  on the A15 (unplugged this run).
+- **Why:** the same empty-state shape as the rest of the app (iterations 12–22); the next step names the button
+  that does it. Code: `Feedback/FeedbackPage.razor`.

@@ -883,7 +883,8 @@ public static class Copy
     public static readonly LocalizedText FeedbackWhy = new(
         "Vote for what you want most. We work on the top ones first.",
         "I-vote ang pinakagusto mo. Uunahin namin ang may pinakamaraming boto.");
-    public static readonly LocalizedText FeedbackEmpty = new("No ideas yet. Be the first to suggest one.", "Wala pang idea. Ikaw na ang mauna.");
+    public static readonly LocalizedText FeedbackEmptyTitle = new("No ideas yet", "Wala pang idea");
+    public static readonly LocalizedText FeedbackEmpty = new("Be the first: tap Suggest a feature below.", "Ikaw na ang mauna: i-tap ang Mag-suggest ng feature sa baba.");
     public static readonly LocalizedText FeedbackSuggest = new("Suggest a feature", "Mag-suggest ng feature");
     public static readonly LocalizedText FeedbackVote = new("Vote for this", "I-vote ito");
     public static readonly LocalizedText FeedbackUnvote = new("Take back your vote", "Bawiin ang boto mo");
