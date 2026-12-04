@@ -7,7 +7,7 @@ namespace SideGigPh.Maui.Components.Shared;
 
 /// <summary>
 /// "This is how customers will see you": the worker's own search result (<see cref="Search.ResultRow"/>, the row
-/// customers really get) between still gray rows, under the search a customer would type. Used by the interview's
+/// customers really get), alone: no pretend search or gray stand-in rows around it. Used by the interview's
 /// preview step, the Ready step and the worker's Me page.
 /// </summary>
 public partial class ListingPreview : ComponentBase
@@ -24,11 +24,4 @@ public partial class ListingPreview : ComponentBase
         Listing.CategoryIds.FirstOrDefault(), Listing.ServiceIds.FirstOrDefault(), Listing.CityIds.FirstOrDefault(), BudgetId: null);
 
     private SearchHit Hit => new(Listing, Reviews ?? Listing.Reviews, OffersService: true, ServesTown: true, FitsBudget: false, AboveBudget: false);
-
-    /// <summary>What a customer would have searched, e.g. "Linis ng aircon · Taytay".</summary>
-    private string SearchText => string.Join(" · ", new[]
-    {
-        ReferenceData.FindService(Request.ServiceId),
-        ReferenceData.Find(ReferenceData.Cities, Request.CityId),
-    }.OfType<CatalogOption>().Select(option => T.Get(option.Label)));
 }

@@ -34,9 +34,6 @@ public static class WorkArea
     public const int MaxRadiusKm = 50;
     public const int DefaultRadiusKm = 10;
 
-    /// <summary>The distances a worker picks from.</summary>
-    public static readonly IReadOnlyList<int> RadiusChoices = [3, 5, 10, 20, 30, 50];
-
     /// <summary>A point the phone is less sure of than this is "rough": not used.</summary>
     public const double RoughAfterMeters = 1000;
 

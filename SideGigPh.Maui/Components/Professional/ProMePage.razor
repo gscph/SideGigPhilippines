@@ -12,10 +12,6 @@
                        StartIcon="@Icons.Material.Rounded.PhotoCamera" Disabled="_busy" OnClick="ChangePhotoAsync">
                 <BusyText Busy="_uploading" Text="@T.Get(Workspace.ProfilePhotoUrl is null ? Copy.SelfieTake : Copy.SelfieNew)" />
             </MudButton>
-            <MudButton Variant="Variant.Outlined" Color="Color.Dark" Size="Size.Small" Class="rounded-pill px-4"
-                       StartIcon="@Icons.Material.Rounded.Badge" Href="@AuthRoutes.EditName(ProRoutes.Me)">
-                @T.Get(Copy.ProfileNameChange)
-            </MudButton>
         </MudStack>
         <PhotoAddNotice Result="_photoResult" Selfie="true" />
     </MudStack>

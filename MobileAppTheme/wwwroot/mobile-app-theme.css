@@ -35,6 +35,11 @@ h1:focus {
    utility class for. Keep this list short.
    ========================================================================== */
 
+/* An icon button (a page's Back) whose glyph lines up with the text under it: its touch padding hangs out left. */
+.app-edge-start {
+    margin-inline-start: -12px;
+}
+
 /* A page title read by screen readers but not drawn: a tab home or results page laid out without a visible title
    still has its one h1, which FocusOnNavigate focuses after each navigation. */
 .app-visually-hidden {

@@ -9,9 +9,10 @@ public static class BadgeText
     public static string Badge(this AppText text, Badge badge) =>
         text.Get(badge.Kind == BadgeKind.Clearance ? Copy.BadgeClearance : Copy.BadgeId);
 
-    /// <summary>What Tarbaho checked for it, one plain sentence.</summary>
-    public static string BadgeNote(this AppText text, Badge badge) =>
-        text.Get(badge.Kind == BadgeKind.Clearance ? Copy.BadgeClearanceNote : Copy.BadgeIdNote);
+    /// <summary>What Tarbaho checked for it, one plain sentence; <paramref name="mine"/> says it to the worker ("your ID").</summary>
+    public static string BadgeNote(this AppText text, Badge badge, bool mine = false) => text.Get(badge.Kind == BadgeKind.Clearance
+        ? mine ? Copy.BadgeClearanceNoteMine : Copy.BadgeClearanceNote
+        : mine ? Copy.BadgeIdNoteMine : Copy.BadgeIdNote);
 
     /// <summary>
     /// The badges to show as chips, most telling first (ID, then clearance), at most <paramref name="max"/>,

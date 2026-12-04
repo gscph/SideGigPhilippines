@@ -279,3 +279,62 @@ listed here.
   on the A15 (unplugged this run).
 - **Why:** the same empty-state shape as the rest of the app (iterations 12–22); the next step names the button
   that does it. Code: `Feedback/FeedbackPage.razor`.
+
+## 24. Worker's Me page: a smaller preview, and no name change
+
+- **Before:** Me showed "This is how customers will see you" as a pretend search: a search pill, a gray skeleton row,
+  the worker's own row, then another gray skeleton row, which pushed everything else down. A "Change name" button sat
+  beside "New selfie".
+- **After:** `ListingPreview Compact="true"` shows only the worker's own row (the interview's preview and the Ready
+  step keep the full pretend search). "Change name" is gone from the worker's Me page, on the owner's call: the name
+  customers see stays the one the worker signed up with. `Copy.ProfileNameChange` went with it. Checked on the
+  emulator.
+- **Why:** Me is a menu with more below; a preview there only needs the row itself. Code:
+  `Shared/ListingPreview.razor(.cs)`, `Professional/ProMePage.razor`.
+
+## 25. Where you work: drag the distance
+
+- **Before:** "How far you go" was six chips (3, 5, 10, 20, 30, 50 km); the value picked was only the chip's color.
+- **After:** a large filled `MudSlider` from 1 to 50 km (`WorkArea.MinRadiusKm`–`MaxRadiusKm`), dragged left and
+  right, with the distance big in purple beside the title ("10 km"), a line that says what it means ("You see requests
+  up to 10 km from your base", `Copy.WorkAreaRadiusHint`) and the ends labeled under the track. `WorkArea.RadiusChoices`
+  is gone. Dragged on the emulator (10 → 33 km).
+- **Why:** a distance is a range, and Airbnb's filters set ranges by dragging; any km the server takes can be picked.
+  Code: `Professional/WorkAreaPage.razor`, `Services/WorkArea.cs`.
+
+## 26. Search sheet: a page title for screen readers
+
+- **Before:** the full-screen search sheet (`/seeker/find`) had no h1, so `FocusOnNavigate` had nothing to focus and
+  `ui-lint.sh` failed on it.
+- **After:** a visually hidden h1, "Find a Skilled Worker" (`Copy.SearchTitle`). Nothing changes on screen.
+- **Why:** every page has one h1 (CLAUDE.md). Code: `Seeker/SearchSheetPage.razor`.
+
+## 27. The worker's preview is their own row, everywhere
+
+- **Before:** the interview's preview step and Publish → Ready still showed the pretend search (a search pill, a
+  gray skeleton row, the worker's row, another gray row) that entry 24 took off the Me page.
+- **After:** `ListingPreview` is always the worker's own row alone, in its dark outline; the `Compact` switch, the
+  search pill and the still skeleton rows are gone, and `ResultRowSkeleton` lost its `Animated` / `Divider` options
+  (only loading results use it now).
+- **Why:** gray rows read as missing content; the row itself is the preview. Code: `Shared/ListingPreview.razor(.cs)`,
+  `Search/ResultRowSkeleton.razor(.cs)`.
+
+## 28. Me's sub-pages: a Back arrow and the same title size
+
+- **Before:** Photos of your work, Badges and Where you work opened inside the tab shell with no visible way back
+  (only the phone's Back) and an h5 title, smaller than the Badges page's own child (Badge proof, h4) and the
+  Feedback page next to them on Me.
+- **After:** each starts with the rounded ink Back arrow to Me, its glyph lined up with the title under it (skeleton
+  gap helper `app-edge-start`), and an h4 title like every other page.
+- **Why:** Airbnb's sub-pages always show the way back at the top left, and sibling pages share one title size.
+  Code: `Professional/PhotosPage.razor`, `BadgesPage.razor`, `WorkAreaPage.razor`,
+  `MobileAppTheme/wwwroot/mobile-app-theme.css`.
+
+## 29. The worker's own badges say "your", not "their"
+
+- **Before:** an approved badge on the worker's own Badges page read "We checked a government ID against their
+  photo", the sentence written for customers on the profile.
+- **After:** the worker's page says "We checked your government ID against your photo." / "We checked your NBI or
+  police clearance." (Taglish "…mo"), `Copy.BadgeIdNoteMine` / `BadgeClearanceNoteMine` through `BadgeText.BadgeNote(…,
+  mine: true)`; the profile keeps "their".
+- **Why:** a page about you speaks to you. Code: `Services/Localization/BadgeText.cs`, `Professional/BadgesPage.razor.cs`.
