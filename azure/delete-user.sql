@@ -9,7 +9,7 @@
       - reviews they wrote AND reviews about them, household ratings both ways
       - blocks both ways, their phones for notifications, their badge requests, their feedback votes
       - their Users row
-    Kept without their uid: reports they made, "Others" notes, feedback suggestions they wrote.
+    Kept without their uid: reports they made, "Others" notes, feedback suggestions they wrote, usage events.
     Kept as is: reports ABOUT them (the operator's safety record) and the VerificationAudit log.
 
     NOT done by SQL (do these after a real run, using the lists this script prints):
@@ -59,7 +59,8 @@ SELECT Item, Rows FROM (VALUES
     (19, 'Reports they made (uid cleared)',          (SELECT COUNT(*) FROM dbo.Reports WHERE ReporterUid = @Uid)),
     (20, 'OtherJobNotes (uid cleared)',              (SELECT COUNT(*) FROM dbo.OtherJobNotes WHERE Uid = @Uid)),
     (21, 'FeedbackPosts they wrote (uid cleared)',   (SELECT COUNT(*) FROM dbo.FeedbackPosts WHERE AuthorUid = @Uid)),
-    (22, 'Reports about them (KEPT)',                (SELECT COUNT(*) FROM dbo.Reports WHERE TargetUid = @Uid))
+    (22, 'app_events (uid cleared)',                 (SELECT COUNT(*) FROM dbo.app_events WHERE user_id = @Uid)),
+    (23, 'Reports about them (KEPT)',                (SELECT COUNT(*) FROM dbo.Reports WHERE TargetUid = @Uid))
 ) AS t(Ord, Item, Rows)
 ORDER BY Ord;
 
@@ -96,6 +97,7 @@ BEGIN TRY
 
     DELETE FROM dbo.PushDevices WHERE Uid = @Uid;
     UPDATE dbo.OtherJobNotes SET Uid = NULL WHERE Uid = @Uid;
+    UPDATE dbo.app_events SET user_id = NULL WHERE user_id = @Uid;
 
     -- Feedback board: their votes go and the counts are redone; their suggestions stay, unnamed.
     DECLARE @Voted TABLE (PostId bigint PRIMARY KEY);

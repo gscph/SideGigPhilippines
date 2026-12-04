@@ -20,6 +20,7 @@ public partial class PublicProfilePage : ComponentBase
     [Inject] private AppText T { get; set; } = default!;
     [Inject] private NavigationManager Nav { get; set; } = default!;
     [Inject] private SignInGate Gate { get; set; } = default!;
+    [Inject] private INetworkStatus Network { get; set; } = default!;
 
     [Parameter] public string Id { get; set; } = string.Empty;
 
@@ -28,6 +29,14 @@ public partial class PublicProfilePage : ComponentBase
 
     private ProfessionalListing? _pro;
     private IReadOnlyList<Review> _reviews = [];
+
+    /// <summary>
+    /// The reviews didn't come (a failed read comes back empty): offline, or the listing says there are some. The page
+    /// then says so with Try again instead of "No reviews yet", and the stars come from the listing.
+    /// </summary>
+    private bool _reviewsFailed;
+
+    private ReviewSummary? StatReviews => _reviewsFailed ? _pro?.Reviews : ProfileFacts.Summary(_reviews);
     private bool _loading = true;
 
     /// <summary>The work photos open the page as a cover (Airbnb style); without any, the plain centered top.</summary>
@@ -42,23 +51,36 @@ public partial class PublicProfilePage : ComponentBase
     protected override async Task OnParametersSetAsync()
     {
         // Signed out (e.g. a notification's link after a sign-out): sign in first, as the tab layouts do.
-        if (await Gate.RedirectAsync("/") is { } signIn)
+        if (await PageEntry.RedirectAsync(Gate, Workspace.EnsureLoadedAsync) is { } away)
         {
-            Nav.NavigateTo(signIn, replace: true);
+            Nav.NavigateTo(away, replace: true);
             return;
         }
 
-        if (!await Workspace.EnsureLoadedAsync())
-        {
-            Nav.NavigateTo("/", replace: true);
-            return;
-        }
+        await LoadAsync();
+    }
 
+    /// <summary>
+    /// Reads the worker and their reviews. A failed read comes back as no worker, so offline the page says "No
+    /// internet" with Try again (the <see cref="EmptyState"/>), never "not found", and reloads once back online.
+    /// </summary>
+    private async Task LoadAsync()
+    {
         _loading = true;
         // Side by side: the listing usually comes from the search just made, the reviews from the server.
         var reviews = Workspace.GetReviewsAsync(Id);
         _pro = await Workspace.GetProAsync(Id);
         _reviews = _pro is null ? [] : await reviews;
+        _reviewsFailed = HasMissingReviews();
         _loading = false;
     }
+
+    private async Task LoadReviewsAsync()
+    {
+        _reviews = await Workspace.GetReviewsAsync(Id);
+        _reviewsFailed = HasMissingReviews();
+    }
+
+    private bool HasMissingReviews() =>
+        _pro is not null && _reviews.Count == 0 && (!Network.IsOnline || _pro.Reviews is { Count: > 0 });
 }

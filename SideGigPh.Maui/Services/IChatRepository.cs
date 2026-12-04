@@ -38,6 +38,6 @@ public interface IChatRepository
     /// </summary>
     IDisposable Watch(string chatId, string? lastMessageId, Action<Chat> changed);
 
-    /// <summary>Deletes every chat this person is in, with its messages (Start over / delete account).</summary>
+    /// <summary>Deletes every chat this person is in, with its messages (Delete account with no sign-in provider).</summary>
     Task DeleteForPersonAsync(string personId);
 }

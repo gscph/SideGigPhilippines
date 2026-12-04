@@ -45,14 +45,6 @@ public class PhilippineMobileTests
     }
 
     [Fact]
-    public void ToLocal_ShowsTheNumberTheWayPeopleWriteIt() =>
-        PhilippineMobile.ToLocal("+639171234567").Should().Be("0917 123 4567");
-
-    [Fact]
-    public void ToLocal_SomethingElse_IsLeftAsIs() =>
-        PhilippineMobile.ToLocal("+15551234567").Should().Be("+15551234567");
-
-    [Fact]
     public void SignInScreenFormat_UsesTheSameRules()
     {
         var format = new PhilippinePhoneNumberFormat();

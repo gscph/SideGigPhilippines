@@ -3,7 +3,7 @@ using System.Text.Json.Serialization;
 namespace SideGigPh.Maui.Models;
 
 /// <summary>
-/// Everything the onboarding interview has collected, saved on the device with no account.
+/// Everything the onboarding interview has collected, saved on the device for the signed-in account.
 /// Ids refer to entries in <c>ReferenceData</c>.
 /// </summary>
 public sealed class OnboardingState

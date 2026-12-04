@@ -1,7 +1,7 @@
 /* ==========================================================================
    SideGigPh — app CSS, loaded after the skeleton's
    _content/MobileAppTheme/mobile-app-theme.css (shell, full-screen, sticky-footer,
-   one-line, app-fab… live there). Colors, type and shape come from MudBlazor's theme
+   one-line… live there). Colors, type and shape come from MudBlazor's theme
    (Components/Layout/AppTheme.cs), emitted as --mud-palette-* variables. This file holds
    only SideGigPh-specific helpers MudBlazor can't do.
    Never hard-code hex here, except the pre-Blazor splash fallbacks below.

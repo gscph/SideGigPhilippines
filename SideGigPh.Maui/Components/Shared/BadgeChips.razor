@@ -1,6 +1,6 @@
 @if (Shown.Count > 0)
 {
-    <MudStack Row="true" Wrap="Wrap.Wrap" Spacing="1" AlignItems="AlignItems.Center" Class="@Class" role="list">
+    <MudStack Row="true" Wrap="Wrap.Wrap" Spacing="1" AlignItems="AlignItems.Center" role="list">
         @foreach (var badge in Shown)
         {
             <MudChip T="string" Color="Color.Tertiary" Variant="Variant.Outlined" Size="Size.Small"

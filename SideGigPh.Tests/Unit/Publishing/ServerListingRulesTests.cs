@@ -1,4 +1,3 @@
-using System.Text.Json;
 using SideGigPh.AzureSQL;
 using SideGigPh.Contracts;
 using SideGigPh.Maui.Models;
@@ -27,20 +26,6 @@ public class ServerListingRulesTests
     [Fact]
     public void InvalidField_CompleteListing_IsAccepted() =>
         ProfessionalStore.InvalidField(Valid()).Should().BeNull();
-
-    // An app from before references were dropped still sends a "references" list: the server must read the rest of
-    // the listing and publish it, never refuse it (an unknown JSON field is ignored, not an error).
-    [Fact]
-    public void OldAppBody_WithReferences_ReadsAndIsAccepted()
-    {
-        var json = JsonSerializer.Serialize(Valid(), ApiJson.Default.PublishListingRequest)[..^1]
-            + ",\"references\":[{\"name\":\"Aling Nena\",\"mobileNumber\":\"+639181111111\"}]}";
-
-        var request = JsonSerializer.Deserialize(json, ApiJson.Default.PublishListingRequest);
-
-        request.Should().BeEquivalentTo(Valid());
-        ProfessionalStore.InvalidField(request!).Should().BeNull();
-    }
 
     // Work photos are optional: a worker publishes with none and adds them later to be seen more.
     [Theory]

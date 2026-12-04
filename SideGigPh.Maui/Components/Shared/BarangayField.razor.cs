@@ -23,10 +23,6 @@ public partial class BarangayField : ComponentBase
 
     [Parameter] public EventCallback<string?> ValueChanged { get; set; }
 
-    [Parameter] public bool Disabled { get; set; }
-
-    [Parameter] public string? Class { get; set; }
-
     private IReadOnlyList<CatalogOption> Barangays => ReferenceData.BarangaysOf(TownId);
 
     private Task PickAsync(string id) => ValueChanged.InvokeAsync(id == Unsure ? null : id);

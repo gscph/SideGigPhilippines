@@ -10,7 +10,7 @@ public sealed class ManualClock : TimeProvider
 
     public override ITimer CreateTimer(TimerCallback callback, object? state, TimeSpan dueTime, TimeSpan period)
     {
-        var timer = new ManualTimer(callback, state, _now + dueTime);
+        var timer = new ManualTimer(callback, state, _now + dueTime, period);
         _timers.Add(timer);
         return timer;
     }
@@ -20,19 +20,28 @@ public sealed class ManualClock : TimeProvider
         _now += by;
         foreach (var timer in _timers.Where(t => !t.Disposed && t.Due <= _now).ToList())
         {
-            timer.Fire();
+            timer.Fire(_now);
         }
     }
 
-    private sealed class ManualTimer(TimerCallback callback, object? state, DateTimeOffset due) : ITimer
+    private sealed class ManualTimer(TimerCallback callback, object? state, DateTimeOffset due, TimeSpan period) : ITimer
     {
-        public DateTimeOffset Due { get; } = due;
+        public DateTimeOffset Due { get; private set; } = due;
 
         public bool Disposed { get; private set; }
 
-        public void Fire()
+        /// <summary>A one-shot timer (a delay) fires once; a periodic one (a PeriodicTimer) is due again a period later.</summary>
+        public void Fire(DateTimeOffset now)
         {
-            Disposed = true; // one-shot
+            if (period > TimeSpan.Zero && period != Timeout.InfiniteTimeSpan)
+            {
+                Due = now + period;
+            }
+            else
+            {
+                Disposed = true;
+            }
+
             callback(state);
         }
 

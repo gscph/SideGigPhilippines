@@ -1,7 +1,7 @@
 @if (Barangays.Count > 0)
 {
-    <MudSelect T="string" Value="@(Value ?? Unsure)" ValueChanged="PickAsync" Disabled="Disabled" Variant="Variant.Filled" Underline="false"
-               Label="@T.Get(Copy.BarangayLabel)" HelperText="@T.Get(Copy.BarangayWhy)" Class="@($"app-field {Class}")">
+    <MudSelect T="string" Value="@(Value ?? Unsure)" ValueChanged="PickAsync" Variant="Variant.Filled" Underline="false"
+               Label="@T.Get(Copy.BarangayLabel)" HelperText="@T.Get(Copy.BarangayWhy)" Class="app-field">
         <MudSelectItem T="string" Value="@Unsure">@T.Get(Copy.BarangayUnsure)</MudSelectItem>
         @foreach (var barangay in Barangays)
         {

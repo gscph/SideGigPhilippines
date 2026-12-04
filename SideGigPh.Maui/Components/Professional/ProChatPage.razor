@@ -24,7 +24,12 @@
     </Header>
 
     <ChildContent>
-        @if (_chat is null)
+        @if (_offline)
+        {
+            <MudText Typo="Typo.h4" HtmlTag="h1" Class="app-visually-hidden">@T.Get(Copy.ChatTitle)</MudText>
+            <EmptyState Icon="@Icons.Material.Outlined.ChatBubbleOutline" Text="@T.Get(Copy.ChatNotOpened)" OnRetry="OpenAsync" Failed="true" />
+        }
+        else if (_chat is null)
         {
             <ChatSkeleton />
         }
@@ -35,9 +40,9 @@
                 <MudText Typo="Typo.caption" Color="Color.Secondary" Align="Align.Center" Class="px-6">@T.Get(Copy.CustomerNumberShared)</MudText>
             }
 
-            @if (_job is not null)
+            @if (Job is not null)
             {
-                <PickedJobCard Job="_job" OtherName="@T.SeekerName(_chat)" OtherUid="@_chat.SeekerId" OnChanged="JobChanged"
+                <PickedJobCard Job="Job" OtherName="@T.SeekerName(_chat)" OtherUid="@_chat.SeekerId" OnChanged="JobChanged"
                                OnCancelled="JobCancelledAsync" />
             }
 
@@ -54,7 +59,7 @@
             @if (_loaded)
             {
                 <LoadMoreOnScroll Edge="LoadMoreEdge.Top" HasMore="_history.HasOlder" OnLoadMore="LoadOlderAsync" @key="ChatId" />
-                <ChatMessages Messages="_history.Messages" MyId="@Workspace.MyId" Place="_job?.MeetPoint"
+                <ChatMessages Messages="_history.Messages" MyId="@Workspace.MyId" Place="Job?.MeetPoint"
                               PlaceLabel="@T.Format(Copy.PinLabel, T.SeekerName(_chat))" />
             }
             else

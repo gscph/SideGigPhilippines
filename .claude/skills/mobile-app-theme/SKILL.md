@@ -28,7 +28,7 @@ unchanged?"**
 | A port for a phone capability + its on-device adapter | `MobileAppTheme/Services/` + `Services/Local/` | `IContactLauncher`, `IPhotoPicker`, `IPhotoStore`, `JsonFile<T>`, `IAppAccount` (port only) |
 | Sign-in contract + screens (provider-neutral) | `MobileAppTheme/Auth/`, `Components/Auth/` | `IIdentityProvider`, `AuthError`, `IAuthLanding`, `IPhoneNumberFormat`, `AuthPage`, `PhoneSignIn`, `GoogleSignInButton` |
 | A cloud vendor's adapter for a skeleton port | Its own sibling project `MobileAppTheme.<Vendor>/` | `MobileAppTheme.Firebase` (`AddFirebaseAuth`) |
-| CSS helper any app would use | `MobileAppTheme/wwwroot/mobile-app-theme.css` | `full-screen`, `sticky-footer`, `one-line`, `app-fab`, `app-sticky-action` |
+| CSS helper any app would use | `MobileAppTheme/wwwroot/mobile-app-theme.css` | `full-screen`, `sticky-footer`, `one-line`, `app-sticky-action` |
 | **Anything that names the product's domain** | **The app** | `ProCard`, `ReviewRow`, `ListingFacts`, `ProWorkspace`, `ReferenceData`, `Copy`, `ProRoutes`, search, `IOnboardingStore`, the app's `IAuthLanding` / `IPhoneNumberFormat`, app CSS (`category-rail`) |
 | Brand values (name, logo, colors) | **The app** (`Components/Layout/AppTheme.cs`) | `AppTheme.Style`, `AppTheme.Brand` |
 

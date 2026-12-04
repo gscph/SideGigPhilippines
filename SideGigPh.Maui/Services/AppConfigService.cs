@@ -4,7 +4,7 @@ using SideGigPh.Maui.Services.Diagnostics;
 namespace SideGigPh.Maui.Services;
 
 /// <summary>
-/// Loads the app's config (<see cref="AppConfig"/>: trades and jobs, towns, price tiers, experience, urgency, goals)
+/// Loads the app's config (<see cref="AppConfig"/>: trades and jobs with price guides, towns, experience, urgency)
 /// <b>once</b>, while the launch splash shows (<c>LaunchRouter</c>), and hands it to <see cref="ReferenceData"/>, which
 /// every page reads. Pages never fetch it. The skeleton's <see cref="RemoteConfig{T}"/> decides where it comes from:
 /// the phone's copy while it is under 12 hours old and saved by this build, else the server (saved for next time), else the old copy, else the

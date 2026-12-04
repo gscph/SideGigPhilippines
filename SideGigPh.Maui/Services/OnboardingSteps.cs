@@ -342,8 +342,7 @@ public static class OnboardingSteps
         }
     }
 
-    /// <summary>Picks the one home town; its area (never asked) follows.</summary>
-    /// <summary>Picks their home town. A barangay of another town is dropped (one of this town stays).</summary>
+    /// <summary>Picks their one home town (its area, never asked, follows). A barangay of another town is dropped (one of this town stays).</summary>
     public static void PickTown(this SeekerAnswers answers, string cityId)
     {
         answers.CityId = cityId;

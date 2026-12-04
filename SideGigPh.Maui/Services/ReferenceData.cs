@@ -21,7 +21,8 @@ public static class ReferenceData
 
     /// <summary>
     /// The "Others / Wala sa nabanggit" tile after the trades in both interviews: someone whose kind of work we don't
-    /// offer types it, and it is sent for analytics (<c>OtherJobNotes</c> with this as the trade). Never saved as a trade.
+    /// offer types it, and it is saved as their trade and job (<c>CategoryId = ServiceId = "other"</c>) and sent for
+    /// analytics (<c>OtherJobNotes</c> with this as the trade). Never a row in the server's config.
     /// </summary>
     public const string OtherTradeId = "other";
 
@@ -41,9 +42,6 @@ public static class ReferenceData
     /// (<see cref="AreaOf"/>), and listings and search still carry it so more areas can return without a schema change.
     /// </summary>
     public const string ServiceAreaId = "rizal";
-
-    /// <summary>Ends the id of every trade's "Others / Wala sa nabanggit" job (<c>aircon-other</c>), always its last job.</summary>
-    public const string OtherJobSuffix = "-other";
 
     private static readonly LocalizedText OtherJob = new("Others", "Wala sa nabanggit");
 
@@ -102,9 +100,6 @@ public static class ReferenceData
     /// <summary>Each job's price guide, by job id. Read through <see cref="Pricing"/>.</summary>
     public static IReadOnlyDictionary<string, PriceGuide> Prices => Current.Config.Prices;
 
-    /// <summary>Monthly earnings goals. <see cref="CatalogOption.Amount"/> is pesos per month.</summary>
-    public static IReadOnlyList<CatalogOption> IncomeGoals => Current.Config.IncomeGoals;
-
     /// <summary>
     /// Switches every page to <paramref name="config"/> (the server's, or the copy saved on the phone). Ignored unless
     /// <see cref="CanUse"/>. Called once, while the app opens.
@@ -130,7 +125,7 @@ public static class ReferenceData
         && config.Categories.All(category => category.Id != OtherTradeId
             && config.ServicesByCategory.TryGetValue(category.Id, out var services) && services.Count > 0
             && services.All(service => config.Prices.TryGetValue(service.Id, out var price) && IsSound(price)))
-        && config.Cities.Count > 0 && config.IncomeGoals.Count > 0
+        && config.Cities.Count > 0
         && Find(config.Experience, TopExperienceId) is not null
         && new[] { UrgencyToday, UrgencyThisWeek, UrgencyCanvassing }.All(id => Find(config.Urgencies, id) is not null)
         && config.Categories.Concat(config.ServicesByCategory.Values.SelectMany(services => services))
@@ -256,13 +251,6 @@ public static class ReferenceData
         new(UrgencyToday, new("Today, it's urgent", "Ngayon na, urgent"), AppImages.For(UrgencyToday)),
         new(UrgencyThisWeek, new("This week", "Ngayong linggo"), AppImages.For(UrgencyThisWeek)),
         new(UrgencyCanvassing, new("Just looking around", "Tumitingin-tingin lang"), AppImages.For(UrgencyCanvassing)),
-    ],
-    IncomeGoals:
-    [
-        new("5000", new("₱5,000", "₱5,000"), Amount: 5000),
-        new("10000", new("₱10,000", "₱10,000"), Amount: 10000),
-        new("20000", new("₱20,000", "₱20,000"), Amount: 20000),
-        new("30000-up", new("₱30,000 or more", "₱30,000 pataas"), Amount: 30000),
     ],
     Prices: new Dictionary<string, PriceGuide>
     {

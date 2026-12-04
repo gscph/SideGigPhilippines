@@ -1,8 +1,8 @@
 name: Build iOS to TestFlight
 run-name: "Tarbaho iOS to TestFlight from ${{ github.ref_name }}"
 
-# The iPhone build, signed for the App Store and uploaded to TestFlight (App Store Connect). Manual only: macOS
-# minutes cost 10x on a private repo, so it runs when someone wants a new TestFlight build, not on every push.
+# The iPhone build, signed for the App Store and uploaded to TestFlight (App Store Connect). Manual only, so a
+# new TestFlight build is a choice, not something every push does.
 # Same version as Android (.github/scripts/app-version.sh); this workflow's own run number is the iOS build number
 # (CFBundleVersion), which App Store Connect needs to go up for every upload.
 #

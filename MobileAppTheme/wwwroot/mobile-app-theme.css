@@ -71,9 +71,12 @@ h1:focus {
 
 /* ConnectionBanner: the "you're offline" strip above every screen. It pushes the page down and sticks at the top
    (a chat opens scrolled to its end, so a strip in the flow would be off screen), and the sticky top bar sits
-   right under it while it shows. */
+   right under it while it shows. Its background is solid gray with a hairline under it, like the top bar: MudAlert's
+   Normal severity is a see-through tint, so a page scrolling under the sticky strip showed through it. */
 .app-offline-banner {
     border-radius: 0 !important;
+    background-color: var(--mud-palette-background-gray) !important;
+    border-bottom: 1px solid var(--mud-palette-lines-default);
     position: sticky;
     top: env(safe-area-inset-top, 0px);
     z-index: calc(var(--mud-zindex-appbar) + 1);
@@ -569,15 +572,6 @@ body:has(.app-offline-banner) .app-chat-header {
     position: sticky;
     bottom: calc(var(--app-bottom-nav-height) + 0.75rem + env(safe-area-inset-bottom, 0px));
     z-index: 1;
-}
-
-/* A + button floats above the bottom tabs, bottom right. */
-.app-fab {
-    position: fixed;
-    right: 16px;
-    bottom: calc(var(--app-bottom-nav-height) + 1.25rem + env(safe-area-inset-bottom, 0px));
-    z-index: var(--mud-zindex-appbar);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12), 0 1px 3px rgba(0, 0, 0, 0.08) !important;
 }
 
 /* ==========================================================================

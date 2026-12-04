@@ -20,9 +20,6 @@ public partial class BudgetRangeFields : ComponentBase
 
     [Parameter] public EventCallback<int?> MaxChanged { get; set; }
 
-    /// <summary>An optional line under "From", e.g. the job's usual price (<see cref="Pricing.GuideNote"/>).</summary>
-    [Parameter] public string? Help { get; set; }
-
     /// <summary>
     /// Why Next is off, shown under "Up to" once a box has an amount (an open-ended guide tile fills only "From"), so a
     /// grey Next is never left unexplained; nothing while both boxes are empty.

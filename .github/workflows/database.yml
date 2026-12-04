@@ -38,7 +38,7 @@ env:
   SQL_DATABASE: ${{ vars.SQL_DATABASE || 'SideGigPh' }}
   SQL_RESOURCE_GROUP: ${{ vars.SQL_RESOURCE_GROUP || 'sidegigph' }}
   FIREWALL_RULE: github-db-${{ github.run_id }}-${{ github.run_attempt }}
-  RUN_CONFIG: ${{ github.event_name == 'workflow_dispatch' && inputs.run_config == true }}
+  RUN_CONFIG: ${{ inputs.run_config == true }}
 
 jobs:
   # What the live database is missing: a dry run of SideGigPh.Migrate. Reads only.

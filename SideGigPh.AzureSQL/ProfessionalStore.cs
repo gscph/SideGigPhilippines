@@ -33,15 +33,6 @@ public sealed class ProfessionalStore(SideGigPhDb db, PhotoLinks photoLinks, Lis
     public const int MaxSearchPage = 50;
 
     /// <summary>
-    /// One trade's listings with their stars, in one area when given, unranked. <c>GET professionals</c> for app
-    /// versions before paging; <see cref="SearchPageAsync"/> ranks.
-    /// </summary>
-    /// <param name="hidden">People hidden from the caller (blocks, <see cref="SafetyStore.HiddenForAsync"/>), left out after the shared cache.</param>
-    public async Task<IReadOnlyList<ListingDto>> SearchAsync(
-        string categoryId, string? areaId, IReadOnlySet<string> hidden, CancellationToken cancellationToken) =>
-        [.. (await CandidatesAsync(categoryId, areaId, cancellationToken)).Where(c => !hidden.Contains(c.Listing.Id)).Select(c => c.Listing)];
-
-    /// <summary>
     /// One page of a trade's workers ranked for this Seeker (<see cref="SearchRanker"/>), <paramref name="take"/> at
     /// most <see cref="MaxSearchPage"/>. The listings come from the 30 s <see cref="ListingCache"/>, so the next pages
     /// rank the same list again without reading the database.
@@ -141,6 +132,10 @@ public sealed class ProfessionalStore(SideGigPhDb db, PhotoLinks photoLinks, Lis
         await Listings().FirstOrDefaultAsync(p => p.Id == id, cancellationToken) is { } row
             ? (await WithReviewsAsync([row], cancellationToken))[0] is var listing && withNumber ? listing with { MobileNumber = row.MobileNumber } : listing
             : null;
+
+    /// <summary>The photo id on <paramref name="uid"/>'s listing now, or null without a listing.</summary>
+    public Task<string?> ProfilePhotoIdAsync(string uid, CancellationToken cancellationToken) =>
+        db.Professionals.AsNoTracking().Where(p => p.Id == uid).Select(p => p.ProfilePhotoId).FirstOrDefaultAsync(cancellationToken);
 
     /// <summary>
     /// Makes <paramref name="uid"/>'s listing live, or replaces it. The number is the account's verified number
@@ -325,8 +320,8 @@ public sealed class ProfessionalStore(SideGigPhDb db, PhotoLinks photoLinks, Lis
                 .ToDictionary(g => g.Key, g => (IReadOnlyList<BadgeDto>)[.. g.Select(v => new BadgeDto(v.Kind))]);
         var completed = ids.Count == 0
             ? new Dictionary<string, int>()
-            : await db.JobOffers.AsNoTracking()
-                .Where(o => ids.Contains(o.ProUid) && o.Status == JobOfferStatuses.Picked && o.HouseholdDoneAt != null && o.WorkerDoneAt != null)
+            : await db.JobOffers.AsNoTracking().Completed()
+                .Where(o => ids.Contains(o.ProUid))
                 .GroupBy(o => o.ProUid)
                 .Select(g => new { g.Key, Count = g.Count() })
                 .ToDictionaryAsync(g => g.Key, g => g.Count, cancellationToken);

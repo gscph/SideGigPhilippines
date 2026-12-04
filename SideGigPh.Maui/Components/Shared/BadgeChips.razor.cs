@@ -15,9 +15,7 @@ public partial class BadgeChips : ComponentBase
     [Parameter, EditorRequired] public ProfessionalListing Listing { get; set; } = default!;
 
     /// <summary>The most chips drawn; the rest become "+2 more".</summary>
-    [Parameter] public int Max { get; set; } = 3;
-
-    [Parameter] public string? Class { get; set; }
+    private const int Max = 3;
 
     private IReadOnlyList<Badge> Shown => Listing.BadgesToShow(Max).Shown;
 

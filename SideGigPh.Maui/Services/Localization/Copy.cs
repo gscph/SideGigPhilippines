@@ -156,6 +156,7 @@ public static class Copy
     public static readonly LocalizedText WorkPhotoOpen = new("Open photo {0} of {1}", "Buksan ang photo {0} sa {1}");
     public static readonly LocalizedText WorkPhotoCount = new("{0} of {1}", "{0} sa {1}");
     public static readonly LocalizedText ProProfileNoReviews = new("No reviews yet", "Wala pang review");
+    public static readonly LocalizedText ProReviewsEmpty = new("Customers rate a worker after the service. Their reviews show up here.", "Nire-rate ng customer ang worker pagkatapos ng service. Dito lalabas ang mga review.");
     /// <summary>Read aloud by a screen reader while a profile, a chat or search results load (skeletons, never a loading screen).</summary>
     public static readonly LocalizedText ProfileLoading = new("Loading the profile", "Nilo-load ang profile");
     public static readonly LocalizedText ReviewsLoading = new("Loading the reviews", "Nilo-load ang mga review");
@@ -163,11 +164,15 @@ public static class Copy
     public static readonly LocalizedText PhotosLoading = new("Loading the photos", "Nilo-load ang mga photo");
     public static readonly LocalizedText ChatLoading = new("Loading the chat", "Nilo-load ang chat");
     public static readonly LocalizedText ResultsLoading = new("Looking for skilled workers", "Naghahanap ng skilled worker");
+    public static readonly LocalizedText ProProfileTitle = new("Skilled worker's profile", "Profile ng skilled worker");
     public static readonly LocalizedText ProNotFoundTitle = new("Skilled worker not found", "Di mahanap ang skilled worker");
     public static readonly LocalizedText ProNotFound = new("This listing isn't available anymore.", "Wala na 'tong listing.");
     public static readonly LocalizedText ContactPro = new("Contact", "Contact");
 
     // --- Inbox and chat (both sides) -------------------------------------
+    public static readonly LocalizedText ChatTitle = new("Chat", "Chat");
+    public static readonly LocalizedText ChatNotOpened = new("This chat couldn't be opened.", "Hindi mabuksan ang chat na 'to.");
+    public static readonly LocalizedText ReviewsNotLoaded = new("The reviews couldn't load.", "Hindi ma-load ang mga review.");
     public static readonly LocalizedText InboxTitle = new("Inbox", "Inbox");
     public static readonly LocalizedText InboxEmptyTitle = new("No messages yet", "Wala pang message");
     public static readonly LocalizedText InboxEmpty = new("Find a skilled worker and tap Contact. Your chats show up here.", "Hanap ka ng skilled worker tapos i-tap ang Contact. Dito lalabas ang mga chat mo.");
@@ -220,8 +225,8 @@ public static class Copy
     public static readonly LocalizedText YourReviews = new("Your reviews", "Mga review mo");
     public static readonly LocalizedText ToRateCount = new("{0} to rate", "{0} pa ang ire-rate mo");
     public static readonly LocalizedText SeekerReviewsEmpty = new(
-        "No reviews yet. Contact a skilled worker, and after the work is done, rate them here.",
-        "Wala pang review. Mag-contact ng skilled worker, tapos i-rate sila dito after ng work.");
+        "Contact a skilled worker, and after the work is done, rate them here.",
+        "Mag-contact ng skilled worker, tapos i-rate sila dito after ng work.");
     public static readonly LocalizedText WriteReviewTitle = new("How was {0}?", "Kumusta si {0}?");
     public static readonly LocalizedText StarsLabel = new("Stars", "Stars");
     public static readonly LocalizedText ReviewCommentPlaceholder = new("What went well? (optional)", "Ano'ng nagustuhan mo? (optional)");
@@ -267,7 +272,6 @@ public static class Copy
     public static readonly LocalizedText RatePerJob = new("{0} average per service", "{0} average per service");
     public static readonly LocalizedText RateNotSet = new("No price yet", "Wala pang price");
     public static readonly LocalizedText ExperienceFact = new("Exp: {0}", "Exp: {0}");
-    public static readonly LocalizedText ServesFact = new("Location: {0}", "Location: {0}");
 
     // --- Professional interview -------------------------------------------
     public static readonly LocalizedText ProSkillsTitle = new("What work do you do?", "Ano'ng work mo?");
@@ -384,10 +388,6 @@ public static class Copy
     public static readonly LocalizedText PostReportFailed = new("The report didn't send. Check your internet and try again.", "Di na-send ang report. I-check ang internet tapos try ulit.");
     public static readonly LocalizedText ProPostsTitle = new("Customer Requests", "Mga Customer Request");
     public static readonly LocalizedText SectionNewRequests = new("Newest near you", "Bago lang malapit sa'yo");
-    public static readonly LocalizedText HomeRequestsWaiting = new("New near you", "May bago malapit sa'yo");
-    public static readonly LocalizedText HomeRequestsNone = new("See what customers need", "Tingnan ang kailangan ng customers");
-    public static readonly LocalizedText HomeInboxWaiting = new("Waiting for your reply", "May naghihintay ng reply");
-    public static readonly LocalizedText HomeInboxNone = new("Talk to your customers", "Kausapin ang mga customer mo");
     public static readonly LocalizedText ProPostsEmpty = new("Nothing near you right now. New posts show up here.", "Wala pang malapit sa'yo ngayon. Dito lalabas ang mga new post.");
     public static readonly LocalizedText OfferOtherPrice = new("Offer another price", "Ibang price");
     public static readonly LocalizedText OfferYourPrice = new("Your price", "Price mo");
@@ -758,6 +758,7 @@ public static class Copy
     public static readonly LocalizedText ReviewsCount = new("{0} reviews", "{0} reviews");
     public static readonly LocalizedText ReviewsCountOne = new("1 review", "1 review");
     public static readonly LocalizedText OverallRating = new("Overall rating", "Overall rating");
+    public static readonly LocalizedText ReviewsEmptyHow = new("After the work, ask your customer to rate you on Tarbaho.", "After ng work, sabihan ang customer na i-rate ka sa Tarbaho.");
     public static readonly LocalizedText ReviewsEmpty = new("No reviews yet. After the work, ask your customer to rate you on Tarbaho.", "Wala pang review. After ng work, sabihan ang customer na i-rate ka sa Tarbaho.");
 
     // --- Photos -----------------------------------------------------------
@@ -881,7 +882,8 @@ public static class Copy
     public static readonly LocalizedText FeedbackWhy = new(
         "Vote for what you want most. We work on the top ones first.",
         "I-vote ang pinakagusto mo. Uunahin namin ang may pinakamaraming boto.");
-    public static readonly LocalizedText FeedbackEmpty = new("No ideas yet. Be the first to suggest one.", "Wala pang idea. Ikaw na ang mauna.");
+    public static readonly LocalizedText FeedbackEmptyTitle = new("No ideas yet", "Wala pang idea");
+    public static readonly LocalizedText FeedbackEmpty = new("Be the first: tap Suggest a feature below.", "Ikaw na ang mauna: i-tap ang Mag-suggest ng feature sa baba.");
     public static readonly LocalizedText FeedbackSuggest = new("Suggest a feature", "Mag-suggest ng feature");
     public static readonly LocalizedText FeedbackVote = new("Vote for this", "I-vote ito");
     public static readonly LocalizedText FeedbackUnvote = new("Take back your vote", "Bawiin ang boto mo");

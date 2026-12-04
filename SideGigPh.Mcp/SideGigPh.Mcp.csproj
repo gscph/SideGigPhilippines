@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <!-- A local MCP server (Model Context Protocol, stdio) that answers questions about our usage events (dbo.app_events)
-       and the app's error reports (dbo.ErrorReports) with read-only EF Core queries on SideGigPhDb. Runs on the team's PC only, never
+       and the app's error reports (dbo.ErrorReports) and job posts (dbo.JobPosts) with read-only EF Core queries on SideGigPhDb. Runs on the team's PC only, never
        deployed; see README.md. -->
   <PropertyGroup>
     <OutputType>Exe</OutputType>
