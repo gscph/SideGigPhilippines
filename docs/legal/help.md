@@ -8,8 +8,8 @@ are in English first, then in Taglish further down.
 ### How do I find a skilled worker?
 
 On Home, tap **Start your search**, pick the service and your town, then see the results. Workers in your own town
-come first, then the towns nearby. Each one shows their average price, stars, years of experience and photos of
-their work.
+come first, then the towns nearby. Each one shows their average price, stars and years of experience; open one to see
+photos of their work and reviews.
 
 ### Can I post what I need instead?
 
@@ -45,7 +45,7 @@ copies the other.
 
 ### How do I list my services?
 
-Pick **Skilled Worker** on the first screen, then answer the questions: your trade, the services you do, your average
+After you sign in, pick **I am a Skilled Worker**, then answer the questions: your trade, the services you do, your average
 price, the towns you go to and your years of experience. Take a selfie, confirm your mobile number, read the
 promises, and tap **Ready**. Your profile is live.
 
@@ -57,7 +57,7 @@ the chat opens.
 
 ### How do I show up higher in search?
 
-Add photos of your work (Me → Photos) and ask for badges (Me → Badges): a government ID and an NBI or police
+Add photos of your work (Me → Photos of your work) and ask for badges (Me → Badges): a government ID and an NBI or police
 clearance. Good reviews help too.
 
 ## Your account
@@ -94,7 +94,8 @@ off on the Me page). You can also email us at jcadiao1102@gmail.com.
 ### Paano maghanap ng skilled worker?
 
 Sa Home, i-tap ang **Start search**, piliin ang serbisyo at ang bayan mo. Una sa listahan ang mga taga-bayan mo,
-tapos ang mga malapit na bayan. Kita mo ang average na presyo, stars, taon ng experience at mga picture ng gawa nila.
+tapos ang mga malapit na bayan. Kita mo ang average na presyo, stars at taon ng experience; buksan ang isa para makita
+ang mga picture ng gawa nila at reviews.
 
 ### Puwede bang mag-post na lang?
 
@@ -130,28 +131,30 @@ Pagkatapos ng serbisyo, nakatago ang review ng bawat isa hanggang pareho kayong 
 
 ### Paano mag-lista?
 
-Piliin ang **Skilled Worker** sa unang screen at sagutin ang mga tanong: trade, mga serbisyo, average na presyo, mga
+Pag naka-sign in ka na, piliin ang **Mag hanap ng Tarbaho** at sagutin ang mga tanong: trade, mga serbisyo, average na presyo, mga
 bayang pinupuntahan at taon ng experience. Mag-selfie, i-confirm ang mobile number, basahin ang mga pangako, at
 i-tap ang **Game!**. Live na ang profile mo.
 
 ### Paano makakuha ng request?
 
 Buksan ang **Requests** tab: nandiyan ang kailangan ng mga household na malapit sa'yo, ayon sa layo na kaya mong
-puntahan (Me → Where you work). Buksan ang isa at i-tap ang **Kunin** para sa budget nila, o ibigay ang sarili mong
+puntahan (Me → Saan ka nagse-service). Buksan ang isa at i-tap ang **Kunin** para sa budget nila, o ibigay ang sarili mong
 presyo. Pag pinili ka nila, bubukas ang chat.
 
 ### Paano mapataas sa search?
 
-Maglagay ng picture ng gawa mo (Me → Photos) at humingi ng badge (Me → Badges): government ID at NBI o police
+Maglagay ng picture ng gawa mo (Me → Photos ng gawa mo) at humingi ng badge (Me → Mga badge): government ID at NBI o police
 clearance. Nakakatulong din ang magagandang review.
 
 ## Ang account mo
 
 - **Language:** Me → Language, English o Taglish.
-- **Household at worker sa isang account:** sa Me page, i-tap ang **Maging Skilled Worker** o ang switch.
-- **Report o block:** i-tap ang flag sa profile, review o chat. Sumasagot kami sa loob ng 5 business days.
-- **Delete account:** Me → Delete account.
-- **May hindi gumagana?** I-check ang data o Wi-Fi, tapos subukan ulit. Puwede ka ring mag-email sa
+- **Household at worker sa isang account:** sa Me page, i-tap ang **Maging Skilled Worker** o ang switch. Walang mababago sa kabilang side mo.
+- **Report o block:** i-tap ang flag sa profile, review o chat. Gumagana agad ang block. Sumasagot kami sa report sa loob ng 5 business days.
+- **Delete account:** Me → I-delete ang account. Kung wala ang app, tingnan ang page na "Ang data mo at
+  pag-delete ng account" (Me → Privacy at terms).
+- **May hindi gumagana?** I-check ang data o Wi-Fi, tapos subukan ulit. Kusang nagpapadala ang app ng maikling
+  error report (puwede mo itong i-off sa Me page). Puwede ka ring mag-email sa
   jcadiao1102@gmail.com.
 
 ---
