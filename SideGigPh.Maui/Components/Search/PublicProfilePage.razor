@@ -11,7 +11,7 @@
                     </ProfileCover>
                     <MudStack Spacing="5" Class="profile-sheet">
                         <ProfileHero Listing="_pro" SeekerTownId="@Workspace.Request.CityId" OnCover="true" />
-                        <ProfileStatRow Listing="_pro" Reviews="@ProfileFacts.Summary(_reviews)" />
+                        <ProfileStatRow Listing="_pro" Reviews="@StatReviews" />
                     </MudStack>
                 </MudStack>
             }
@@ -38,7 +38,7 @@
                 {
                     <MudStack Spacing="5">
                         <ProfileHero Listing="_pro" SeekerTownId="@Workspace.Request.CityId" />
-                        <ProfileStatRow Listing="_pro" Reviews="@ProfileFacts.Summary(_reviews)" />
+                        <ProfileStatRow Listing="_pro" Reviews="@StatReviews" />
                     </MudStack>
                 }
                 <MudDivider />
@@ -47,7 +47,14 @@
                 <JobList Listing="_pro" />
 
                 <MudDivider />
-                <ReviewStrip Reviews="_reviews" AllHref="@SeekerRoutes.ProReviews(_pro.Id)" />
+                @if (_reviewsFailed)
+                {
+                    <EmptyState Icon="@Icons.Material.Outlined.RateReview" Text="@T.Get(Copy.ReviewsNotLoaded)" OnRetry="LoadReviewsAsync" />
+                }
+                else
+                {
+                    <ReviewStrip Reviews="_reviews" AllHref="@SeekerRoutes.ProReviews(_pro.Id)" />
+                }
             }
         </MudStack>
 

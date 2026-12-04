@@ -20,6 +20,7 @@ public partial class PublicProfilePage : ComponentBase
     [Inject] private AppText T { get; set; } = default!;
     [Inject] private NavigationManager Nav { get; set; } = default!;
     [Inject] private SignInGate Gate { get; set; } = default!;
+    [Inject] private INetworkStatus Network { get; set; } = default!;
 
     [Parameter] public string Id { get; set; } = string.Empty;
 
@@ -28,6 +29,14 @@ public partial class PublicProfilePage : ComponentBase
 
     private ProfessionalListing? _pro;
     private IReadOnlyList<Review> _reviews = [];
+
+    /// <summary>
+    /// The reviews didn't come (a failed read comes back empty): offline, or the listing says there are some. The page
+    /// then says so with Try again instead of "No reviews yet", and the stars come from the listing.
+    /// </summary>
+    private bool _reviewsFailed;
+
+    private ReviewSummary? StatReviews => _reviewsFailed ? _pro?.Reviews : ProfileFacts.Summary(_reviews);
     private bool _loading = true;
 
     /// <summary>The work photos open the page as a cover (Airbnb style); without any, the plain centered top.</summary>
@@ -68,6 +77,16 @@ public partial class PublicProfilePage : ComponentBase
         var reviews = Workspace.GetReviewsAsync(Id);
         _pro = await Workspace.GetProAsync(Id);
         _reviews = _pro is null ? [] : await reviews;
+        _reviewsFailed = HasMissingReviews();
         _loading = false;
     }
+
+    private async Task LoadReviewsAsync()
+    {
+        _reviews = await Workspace.GetReviewsAsync(Id);
+        _reviewsFailed = HasMissingReviews();
+    }
+
+    private bool HasMissingReviews() =>
+        _pro is not null && _reviews.Count == 0 && (!Network.IsOnline || _pro.Reviews is { Count: > 0 });
 }
