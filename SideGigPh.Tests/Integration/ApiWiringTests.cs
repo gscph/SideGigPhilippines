@@ -75,20 +75,16 @@ public class ApiWiringTests(ApiTestHost api)
         response.StatusCode.Should().Be(HttpStatusCode.OK);
     }
 
-    // The store listings, the sign-in screen and the Me page link to these; they must open for anyone.
+    // Links already out in the world (older app builds, store listings, shared links) reach the website's pages.
     [IntegrationFact]
-    public async Task LegalPages_AreWebPagesForAnyone()
+    public async Task OldLegalAddresses_RedirectToTheWebsite()
     {
-        foreach (var (page, mustSay) in new[] { ("privacy", "Privacy Policy"), ("terms", "Terms of Service"), ("data", "Delete your account"), ("help", "Help and common questions") })
+        foreach (var page in new[] { "privacy", "terms", "data", "help" })
         {
             using var response = await api.Client().GetAsync($"legal/{page}");
 
-            response.StatusCode.Should().Be(HttpStatusCode.OK, page);
-            response.Content.Headers.ContentType!.MediaType.Should().Be("text/html", page);
-            var html = await response.Content.ReadAsStringAsync();
-            html.Should().Contain(mustSay, page).And.Contain("Joseph F. Cadiao", page)
-                .And.NotContain("[", $"every placeholder on {page} is filled")
-                .And.NotContain(".md\"", $"links on {page} point at the pages' web addresses");
+            response.StatusCode.Should().Be(HttpStatusCode.MovedPermanently, page);
+            response.Headers.Location.Should().Be(new Uri($"https://www.tarbaho.com/{page}"), page);
         }
     }
 

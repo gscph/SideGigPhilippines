@@ -30,7 +30,7 @@ for project in MobileAppTheme MobileAppTheme.Firebase SideGigPh.Contracts SideGi
   mkdir -p "$copy/$project"
   (cd "$repo" && tar --exclude=bin --exclude=obj --exclude=.vs -cf - "$project") | tar -xf - -C "$copy"
 done
-# The API embeds the public legal pages (LegalFunctions).
+# The landing page (and the tests) embed the privacy, terms, data and help pages (docs/legal/).
 rm -rf "$copy/docs/legal" && mkdir -p "$copy/docs" && cp -r "$repo/docs/legal" "$copy/docs/"
 # The landing page links the store feature graphic (its Facebook preview) and two phone screenshots (its hero).
 mkdir -p "$copy/docs/store-assets/phone" && cp "$repo/docs/store-assets/feature-graphic.png" "$repo/docs/store-assets/developer-page-icon.png" "$copy/docs/store-assets/" && cp "$repo"/docs/store-assets/phone/*.png "$copy/docs/store-assets/phone/"

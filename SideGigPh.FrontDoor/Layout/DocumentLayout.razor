@@ -1,0 +1,14 @@
+@inherits LayoutComponentBase
+
+<MudThemeProvider Theme="@FrontDoorTheme.Theme" IsDarkMode="false" />
+<MudPopoverProvider />
+
+<MudStack Row AlignItems="AlignItems.Center" Class="fd-header">
+    <MudButton Href="/" Variant="Variant.Text" Color="Color.Inherit" Class="fd-plain-button" aria-label="Tarbaho">
+        <BrandMark OnDark="true" />
+    </MudButton>
+</MudStack>
+<MudStack Spacing="0" Class="fd-page">
+    @Body
+</MudStack>
+<SiteFooter />
