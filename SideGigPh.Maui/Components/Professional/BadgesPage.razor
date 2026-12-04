@@ -3,7 +3,9 @@
 
 <MudStack Spacing="3">
     <MudStack Spacing="1">
-        <MudText Typo="Typo.h5" HtmlTag="h1">@T.Get(Copy.BadgesTitle)</MudText>
+        <MudIconButton Icon="@Icons.Material.Rounded.ArrowBack" Color="Color.Dark" Href="@ProRoutes.Me" aria-label="@T.Get(CommonCopy.Back)"
+                       Class="align-self-start app-edge-start" />
+        <MudText Typo="Typo.h4" HtmlTag="h1">@T.Get(Copy.BadgesTitle)</MudText>
         <MudText Typo="Typo.body2" Color="Color.Secondary">@T.Get(Copy.BadgesWhy)</MudText>
     </MudStack>
 

@@ -214,3 +214,33 @@ listed here.
   `ui-lint.sh` failed on it.
 - **After:** a visually hidden h1, "Find a Skilled Worker" (`Copy.SearchTitle`). Nothing changes on screen.
 - **Why:** every page has one h1 (CLAUDE.md). Code: `Seeker/SearchSheetPage.razor`.
+
+## 27. The worker's preview is their own row, everywhere
+
+- **Before:** the interview's preview step and Publish → Ready still showed the pretend search (a search pill, a
+  gray skeleton row, the worker's row, another gray row) that entry 24 took off the Me page.
+- **After:** `ListingPreview` is always the worker's own row alone, in its dark outline; the `Compact` switch, the
+  search pill and the still skeleton rows are gone, and `ResultRowSkeleton` lost its `Animated` / `Divider` options
+  (only loading results use it now).
+- **Why:** gray rows read as missing content; the row itself is the preview. Code: `Shared/ListingPreview.razor(.cs)`,
+  `Search/ResultRowSkeleton.razor(.cs)`.
+
+## 28. Me's sub-pages: a Back arrow and the same title size
+
+- **Before:** Photos of your work, Badges and Where you work opened inside the tab shell with no visible way back
+  (only the phone's Back) and an h5 title, smaller than the Badges page's own child (Badge proof, h4) and the
+  Feedback page next to them on Me.
+- **After:** each starts with the rounded ink Back arrow to Me, its glyph lined up with the title under it (skeleton
+  gap helper `app-edge-start`), and an h4 title like every other page.
+- **Why:** Airbnb's sub-pages always show the way back at the top left, and sibling pages share one title size.
+  Code: `Professional/PhotosPage.razor`, `BadgesPage.razor`, `WorkAreaPage.razor`,
+  `MobileAppTheme/wwwroot/mobile-app-theme.css`.
+
+## 29. The worker's own badges say "your", not "their"
+
+- **Before:** an approved badge on the worker's own Badges page read "We checked a government ID against their
+  photo", the sentence written for customers on the profile.
+- **After:** the worker's page says "We checked your government ID against your photo." / "We checked your NBI or
+  police clearance." (Taglish "…mo"), `Copy.BadgeIdNoteMine` / `BadgeClearanceNoteMine` through `BadgeText.BadgeNote(…,
+  mine: true)`; the profile keeps "their".
+- **Why:** a page about you speaks to you. Code: `Services/Localization/BadgeText.cs`, `Professional/BadgesPage.razor.cs`.

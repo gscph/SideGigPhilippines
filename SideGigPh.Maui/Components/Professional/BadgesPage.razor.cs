@@ -48,7 +48,7 @@ public partial class BadgesPage : ComponentBase, IDisposable
         request.State switch
         {
             BadgeState.Approved when request.ValidUntil is { } until => T.Format(Copy.BadgeValidUntilNote, BadgeDate(until)),
-            BadgeState.Approved => T.BadgeNote(request.Badge),
+            BadgeState.Approved => T.BadgeNote(request.Badge, mine: true),
             BadgeState.Expired => T.Format(Copy.BadgeExpiredNote, BadgeDate(request.ValidUntil)),
             BadgeState.Rejected => string.IsNullOrWhiteSpace(request.RejectReason)
                 ? T.Get(Copy.BadgeRejectedNoReason)

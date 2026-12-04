@@ -1,10 +1,10 @@
 @* The shape of one ResultRow in gray: the small square photo, then the lines it holds. *@
-<MudStack Row="true" Spacing="3" AlignItems="AlignItems.Start" Class="@RowClass" aria-hidden="true">
-    <MudSkeleton SkeletonType="SkeletonType.Rectangle" Animation="@AnimationKind" Class="result-thumb flex-shrink-0" />
+<MudStack Row="true" Spacing="3" AlignItems="AlignItems.Start" Class="py-4 border-b border-solid mud-border-lines-default" aria-hidden="true">
+    <MudSkeleton SkeletonType="SkeletonType.Rectangle" Class="result-thumb flex-shrink-0" />
     <MudStack Spacing="1" Class="flex-1 app-min-w-0">
-        <MudSkeleton Width="75%" Height="24px" Animation="@AnimationKind" />
-        <MudSkeleton Width="40%" Animation="@AnimationKind" />
-        <MudSkeleton Width="55%" Animation="@AnimationKind" />
-        <MudSkeleton Width="30%" Height="24px" Animation="@AnimationKind" />
+        <MudSkeleton Width="75%" Height="24px" />
+        <MudSkeleton Width="40%" />
+        <MudSkeleton Width="55%" />
+        <MudSkeleton Width="30%" Height="24px" />
     </MudStack>
 </MudStack>

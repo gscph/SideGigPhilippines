@@ -686,6 +686,8 @@ public static class Copy
     public static readonly LocalizedText BadgeMore = new("+{0} more", "+{0} pa");
     public static readonly LocalizedText BadgeIdNote = new("We checked a government ID against their photo.", "Na-check namin ang government ID at ang photo niya.");
     public static readonly LocalizedText BadgeClearanceNote = new("We checked an NBI or police clearance.", "Na-check namin ang NBI o police clearance niya.");
+    public static readonly LocalizedText BadgeIdNoteMine = new("We checked your government ID against your photo.", "Na-check namin ang government ID mo at ang photo mo.");
+    public static readonly LocalizedText BadgeClearanceNoteMine = new("We checked your NBI or police clearance.", "Na-check namin ang NBI o police clearance mo.");
     public static readonly LocalizedText BadgesTitle = new("Badges", "Mga badge");
     public static readonly LocalizedText BadgesWhy = new(
         "Customers pick workers they can trust. Each badge shows on your listing and moves you up in search. It's free.",
