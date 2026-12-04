@@ -73,9 +73,9 @@ public class PagingTests(ApiTestHost api)
         worker.Pro.Chats.Select(c => c.SeekerId).Should().Equal(Enumerable.Reverse(customers), "nobody lost, repeated or out of order");
         worker.Pro.HasMoreChats.Should().BeFalse();
 
-        // An app from before Inbox paging still gets every chat.
-        var everything = await api.Client(api.Tokens.For(worker.Uid)).GetFromJsonAsync("chats?side=professional", ApiJson.Default.ListChatDto);
-        everything!.Should().HaveCount(customers.Count);
+        // Without take, the first page.
+        var firstPage = await api.Client(api.Tokens.For(worker.Uid)).GetFromJsonAsync("chats?side=professional", ApiJson.Default.ListChatDto);
+        firstPage!.Should().HaveCount(Paging.Inbox);
     }
 
     [IntegrationFact]

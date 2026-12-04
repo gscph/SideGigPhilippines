@@ -52,15 +52,9 @@ public partial class SeekerLayout : LayoutComponentBase, IDisposable
 
         // Signed out (e.g. "Sign in with this number", then Back): sign in first, as at launch. Without this the pages
         // loaded with nobody signed in, and the add-number link then opened the sign-in page instead.
-        if (await Gate.RedirectAsync("/") is { } signIn)
+        if (await PageEntry.RedirectAsync(Gate, Workspace.EnsureLoadedAsync) is { } away)
         {
-            Nav.NavigateTo(signIn, replace: true);
-            return;
-        }
-
-        if (!await Workspace.EnsureLoadedAsync())
-        {
-            Nav.NavigateTo("/", replace: true);
+            Nav.NavigateTo(away, replace: true);
             return;
         }
 

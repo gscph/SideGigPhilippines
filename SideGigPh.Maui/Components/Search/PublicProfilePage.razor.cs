@@ -42,15 +42,9 @@ public partial class PublicProfilePage : ComponentBase
     protected override async Task OnParametersSetAsync()
     {
         // Signed out (e.g. a notification's link after a sign-out): sign in first, as the tab layouts do.
-        if (await Gate.RedirectAsync("/") is { } signIn)
+        if (await PageEntry.RedirectAsync(Gate, Workspace.EnsureLoadedAsync) is { } away)
         {
-            Nav.NavigateTo(signIn, replace: true);
-            return;
-        }
-
-        if (!await Workspace.EnsureLoadedAsync())
-        {
-            Nav.NavigateTo("/", replace: true);
+            Nav.NavigateTo(away, replace: true);
             return;
         }
 

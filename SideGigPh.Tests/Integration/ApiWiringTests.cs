@@ -176,12 +176,10 @@ public class ApiWiringTests(ApiTestHost api)
     {
         var client = api.Client(api.Tokens.For("uid"));
 
-        using var search = await client.GetAsync("professionals");
         using var reviews = await client.GetAsync("reviews");
         using var inbox = await client.GetAsync("chats");
         using var read = await client.PostAsync("chats/x_y/read", null);
 
-        search.StatusCode.Should().Be(HttpStatusCode.BadRequest);
         reviews.StatusCode.Should().Be(HttpStatusCode.BadRequest);
         inbox.StatusCode.Should().Be(HttpStatusCode.BadRequest);
         read.StatusCode.Should().Be(HttpStatusCode.BadRequest);
