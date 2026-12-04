@@ -171,7 +171,7 @@ agencies as described in our Privacy Policy.
 
 ## 9. Reviews
 
-Customers may review a Skilled Worker 24 hours after starting a chat with them, or right away once both marked a picked job done; after such a job the Skilled Worker may also rate the Customer. Those reviews stay hidden until both have reviewed or 14 days pass, and once shown they can no longer be changed. Reviews must be honest, about a real
+Customers may review a Skilled Worker 24 hours after starting a chat with them, or right away once both marked a picked job done; after such a job the Skilled Worker may also rate the Customer. Those reviews stay hidden until both have reviewed or 14 days pass, and once shown they can't be changed until you finish another service together. Reviews must be honest, about a real
 experience, and follow §7. Reviews are the opinions of the users who wrote them, not ours. We do not edit reviews,
 and we remove one only if it breaks these Terms or the law, or a court or competent agency orders it. A Skilled
 Worker can report a review they believe is false.
