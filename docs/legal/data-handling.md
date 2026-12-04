@@ -16,20 +16,20 @@ and data**, with or without the App.
 | Email (Google sign-in lang) | Kami lang | Hanggang i-delete mo ang account |
 | Profile photo / selfie | Lahat ng user (Skilled Worker); ang kausap mo (Customer) | Hanggang palitan o i-delete mo |
 | Work photos | Lahat ng user | Hanggang tanggalin mo o i-delete ang account |
-| Trabaho, bayan, presyo, experience (Listing) | Lahat ng user, habang naka-publish | Hanggang i-unpublish o i-delete mo |
+| Trabaho, bayan, presyo, experience (Listing) | Lahat ng user, habang naka-publish | Hanggang i-delete mo ang account |
 | References (pangalan at number), kung nagbigay ka bago Nov 18, 2026. Hindi na namin hinihingi o ginagamit ang mga ito | **Kami lang. Hindi kailanman ipinapakita kaninuman** | Hanggang i-delete mo ang account, o burahin namin lahat |
 | Chat messages | Kayong dalawa lang. Titingnan lang namin kapag may nag-report, may utos ng korte, o para pigilan ang scam | Hanggang i-delete ng isa sa inyo ang account |
 | Reviews | Lahat ng user | Hanggang i-delete ang account ng sumulat o ng ni-review |
-| Post ng kailangan mong ipagawa (trabaho, kwento, budget, bayan, photos) | Mga Skilled Worker ng trade na 'yon na malapit: **bayan at ilang km lang**, hindi ang pangalan, number o eksaktong lugar mo | Hanggang i-delete mo ang post o ang account |
+| Post ng kailangan mong ipagawa (trabaho, kwento, budget, bayan, photos) | Mga Skilled Worker ng trade na 'yon na malapit: **bayan (at barangay kung pinili mo) at ilang km lang**, hindi ang pangalan, number o eksaktong lugar mo | Hanggang i-delete mo ang account. Ang post na tinanggal mo ay hindi na makikita ng workers |
 | Offer sa post (presyo at note) | Ang customer na nag-post lang | Hanggang i-delete mo ang account |
 | Badge proof (photo ng ID o NBI / police clearance), kung nag-request ka ng badge | **Ang nagche-check sa Tarbaho lang.** Hindi kailanman nakikita ng customer; badge lang ang nakikita nila | **Binubura pagka-check** (karaniwan sa loob ng 2 araw). Ang natitira lang: anong badge, at ang "valid until" ng clearance |
 | Bayan mo | Ginagamit sa search | Hanggang palitan mo |
-| Eksaktong location, **kapag pinindot mo lang** ang "Gamitin ang location ko" | **Walang ibang nakakakita:** bayan at ilang km lang | Hanggang i-delete mo ang listing, post o account |
+| Eksaktong location, **kapag pinindot mo lang** ang "Gamitin ang location ko" | **Walang ibang nakakakita:** bayan at ilang km lang | Hanggang i-delete mo ang account |
 | Lugar mo para sa worker na pinili mo, **kapag pinindot mo lang** ang "I-send ang location ko" | Ang worker na pinili mo lang | **Binubura** kapag tapos o na-cancel ang trabaho |
 | "Others" na tinype mo | Kami lang, pang-statistics | Natatanggal ang pangalan mo kapag nag-delete ka ng account |
 | Feature na sinuggest mo at mga boto mo | Lahat ng naka-sign in, pero walang pangalan mo | Naiiwan ang suggestion na walang pangalan mo; nabubura ang mga boto mo |
 | Error reports | Kami lang. **Walang pangalan, number o account** | 90 araw |
-| Usage counts (mga search mo, hanggang saan ka sa sign-up, mga post at pick) | Kami lang, pang-statistics. Walang pangalan, number o mensahe | 12 buwan; natatanggal ang account mo kapag nag-delete ka |
+| Usage counts (mga search mo, hanggang saan ka sa sign-up, mga post at pick) | Kami lang, pang-statistics. Walang pangalan, number o mensahe | 12 buwan; natatanggal ang account ID mo sa mga ito kapag nag-delete ka ng account |
 
 **Hindi namin kinukuha:** location sa background, contacts, call log, SMS, GCash o bank details, advertising ID.
 **Hindi namin binebenta** ang data mo, at walang ads sa app.
@@ -47,7 +47,6 @@ and data**, with or without the App.
 | Gusto mo (You want to) | Pumunta sa (Go to) |
 |---|---|
 | Palitan ang photo o work photos | **Me** |
-| Burahin ang listing at mga sagot mo, pero hindi ang account | Me → **Start over** |
 | Patayin ang notifications | Phone settings → Apps → Tarbaho → Notifications |
 | Huwag magpadala ng error reports | Me → **Send error reports** (off) |
 | Mag-report o mag-block ng user | Sa profile, review o chat → 🚩 **Report or block** |
@@ -73,6 +72,8 @@ send an SMS code to that number to make sure the request is really from you. We 
 - your profile, listing, profile photo and work photos, and any references you gave before November 18, 2026;
 - every chat you are in, with its messages (for both people in the chat);
 - reviews you wrote, and reviews about you;
+- your posts and their photos, your offers, and any location you shared;
+- your badge requests and their proof photos;
 - the people you blocked, and who blocked you;
 - your notification tokens.
 
@@ -83,6 +84,7 @@ send an SMS code to that number to make sure the request is really from you. We 
 | "Others" text you typed | Statistics on which jobs to add, **unlinked from you** | Kept |
 | Features you suggested | Shown on the board **without your name**, unlinked from you | Kept (your votes are deleted) |
 | Error reports | Fixing crashes; never linked to your account | Up to 90 days after they were sent |
+| Usage counts | Statistics, **unlinked from you** | Up to 12 months after they were recorded |
 | Reports other users made **about** you | Handling the report | Until it is resolved |
 | Reports you made | Handling the report, **without your name** | Until it is resolved |
 | Database backups | Disaster recovery | Up to 35 days, then overwritten |

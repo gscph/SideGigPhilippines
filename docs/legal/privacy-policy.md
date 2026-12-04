@@ -62,7 +62,7 @@ collect data from minors. If you believe a minor has an account, tell us at jcad
 | **Badge proofs** (optional): a photo of a **government ID** or of an **NBI or police clearance** | Skilled Workers who ask for a badge, and only after ticking the consent box on that screen | To show a badge on your listing ("ID Verified", "NBI / Police Clearance"). These are **sensitive personal information**: see §3.5 |
 | **Job request details**: job, town, how urgent, budget | Customers | To find matching Skilled Workers and to start a chat |
 | **Posts of what you need done** (optional): the kind of work, your description of the problem, your budget, your town and up to 3 photos | Customers who post | To show your post to Skilled Workers of that trade near you. Do not put your address, phone number or anyone's face in the description or photos |
-| **Precise location** (optional, only when you tap **Use my location**): a Skilled Worker's base point, or the place of a Customer's post. Without it we use the middle of your town | Skilled Workers, Customers who post | To match posts with Skilled Workers who travel that far. **Never shown to anyone**: others see only your town and a distance in whole kilometres. Read once, when you tap; never in the background. Deleted with your listing, your post or your account |
+| **Precise location** (optional, only when you tap **Use my location**): a Skilled Worker's base point, or the place of a Customer's post. Without it we use the middle of your town | Skilled Workers, Customers who post | To match posts with Skilled Workers who travel that far. **Never shown to anyone**: others see only your town and a distance in whole kilometres. Read once, when you tap; never in the background. Deleted with your account |
 | **Exact place for the Skilled Worker you picked** (optional, only when you tap **Send my location** on the picked job in the chat) | Customers who picked an offer | So that Skilled Worker can find your place with Waze or Google Maps. **Only that Skilled Worker sees it**, on a small map in your chat with them. Read once, when you tap; never in the background. **Deleted** when you both mark the job done, when either of you cancels it, or with your account |
 | **The Skilled Worker's own location for "Show how far I am"** | Skilled Workers who were sent a customer's place | To show how far and which way the customer's place is. **Used on the phone only, never sent to us or anyone.** Read only when the worker taps, or by itself while the chat is open if the worker already allowed location |
 | **Offers on a post** (optional): your price and a short note, and which offer the customer picked | Skilled Workers who answer a post, and the customer who picks | To show your offer to the customer who posted, and to open a chat with the worker they pick |
@@ -199,7 +199,7 @@ town, reviews, how fast a Skilled Worker replies, how complete the listing is); 
 | **Reviews** | Every signed-in user; the reviewer's name is shortened |
 | **Feature suggestions** (the text and how many votes it has) | Every signed-in user, **without your name**. Who wrote it and who voted: only us |
 | **Your offer on a post** (your price and note) | **Only the customer who posted it**, next to your public listing and a rounded distance from their post (whole kilometres) |
-| **Posts of what you need done** (the work, your description, budget, town and photos) | **Skilled Workers of that trade who are signed in and travel to your area**, with your **town and a rounded distance** (whole kilometres). Never your name, number, address or exact location |
+| **Posts of what you need done** (the work, your description, budget, town and photos) | **Skilled Workers of that trade who are signed in and travel to your area**, with your **town (and barangay, if you picked one) and a rounded distance** (whole kilometres). Never your name, number, address or exact location |
 | **Your exact place**, if you tap **Send my location** after picking an offer | **Only the Skilled Worker you picked**, until the job is done or cancelled; then it is deleted |
 | **Badges** on a listing ("ID Verified", "NBI / Police Clearance") | **Every signed-in user**, as part of the listing |
 | **Badge proofs** (the photo of your ID or clearance, and what was read from an ID) | **Only our authorised checkers**, each look logged. Deleted once checked (§3.5) |
@@ -230,7 +230,7 @@ to establish, exercise or defend legal claims.
 
 | Data | Kept until |
 |---|---|
-| Account, profile, listing, photos, chats | You delete it or your account. A listing you unpublish leaves search right away |
+| Account, profile, listing, photos, chats | You delete it or your account |
 | References given before November 18, 2026 (§3.4) | You delete your account, or we delete all of them, whichever comes first |
 | Reviews you **wrote** | You delete your account |
 | Reviews **about** a Skilled Worker | Kept while the Skilled Worker's account exists, even if they unpublish or restart their listing, so reviews can't be wiped. Deleted when the account is deleted |
