@@ -1,0 +1,185 @@
+# UI polish log
+
+One focused UI/UX improvement per iteration of the polish loop (branch `ui/polish-loop`), aiming at the
+Airbnb-level look in CLAUDE.md. Each entry: the screen, what changed, why. Later iterations pick something not
+listed here.
+
+## 1. Seeker home: the search pill reads like Airbnb's
+
+- **Before:** one outlined pill, a search icon and "Start your search", centered.
+- **After:** a two-line pill: "Start your search" in ink over a gray "Any service · Angono · Any time" (the town
+  the search would use), left-aligned with the icon, the same shape as the results' summary pill
+  (`SearchSummaryPill`), so home and results read as one search.
+- **Why:** Airbnb's pill tells you what the search covers before you tap; ours said nothing about the town, the
+  one thing the launch town pre-picks. Code: `Seeker/SearchPill`, `SearchSheetText.HomeNote`,
+  `Copy.SheetAnyService`; test in `SearchSheetTests`.
+
+## 2. Me page: a real page title, and Save only when there is something to save
+
+- **Before:** the Me tab's title was a small `h6` while Inbox and the other tabs use the big bold `h4`; the
+  Seeker's name box had a full-width filled Save button that sat greyed out almost all the time, taking the
+  screen's one filled-button slot for nothing.
+- **After:** both Me pages open with the same big `h4` title as every other tab (`MePage`, skeleton). Save appears
+  only once the name was changed, and after saving it turns into a small green "Saved" check (`role="status"`).
+- **Why:** Airbnb's Profile tab opens on a big bold title like its other tabs; a disabled primary button reads as
+  "something is wrong here". Code: `MobileAppTheme/Components/Shared/MePage.razor`, `Seeker/SeekerMePage.razor`.
+
+## 3. Home sections: a heading and "Show all", like Airbnb
+
+- **Before:** each home section (Messages, To rate, the worker's home sections) had its title as a link with a `›`
+  and, beside it, a second chevron that folded the section away (Slack style): two arrows that look alike but do
+  different things, and a linked title that screen readers did not hear as a heading.
+- **After:** a bold `h2` heading on the left and, when the section has its own page, an underlined "Show all" /
+  "Tingnan lahat" on the right (`CommonCopy.ShowAll`, the same link style as "Show all N reviews" on a profile). No
+  folding: home sections are short, and nobody looks for a hide button on a home screen.
+- **Why:** Airbnb's home rows are a heading plus "Show all"; one control, one meaning. Code:
+  `MobileAppTheme/Components/Shared/HomeSection` (skeleton, so both sides' homes get it).
+
+## 4. Inbox: an unread chat stands out at a glance
+
+- **Before:** an unread chat had a red dot and its last message a little heavier, but its name and time looked the
+  same as a read one (the code's own note promised a bold name), so a full Inbox read as one gray list.
+- **After:** an unread row's name, time and last message are bold and in ink; read rows stay regular with gray time
+  and message (`ChatRow`, both sides' Inboxes and the home "Messages" section). The last message keeps one size
+  (`body2`) either way, so rows don't jump in height. New skeleton helper `.app-strong` in "MudBlazor gaps".
+- **Why:** Airbnb's and every mail app's Inbox show unread by weight, not only by a dot, which is easy to miss for
+  people who scan quickly. Code: `Components/Chats/ChatRow`, `mobile-app-theme.css`.
+
+## 5. No results: a clear title and a next step
+
+- **Before:** a search with nobody found showed one gray line, "No Kuyas here yet… soon!", which promised nothing
+  real and said nothing about what to do; the post card under it had no lead-in.
+- **After:** a bold "No Kuyas here yet" / "Wala pang Kuya dito" (honorific kept) over a gray "Try another service,
+  or post what you need done below." (`Copy.ResultsEmptyHint`), then the post card. The skeleton `EmptyState`
+  gained an optional `Title` for empty screens that need a next step (offline it still says only "No internet").
+  Checked on the emulator (Aircon Technician in Angono).
+- **Why:** an empty screen is an invitation to act; Airbnb's no-results screen is a bold "No exact matches" plus
+  what to change. Code: `MobileAppTheme/Components/Shared/EmptyState`, `Search/SearchPage.razor`,
+  `Copy.ResultsEmpty` / `ResultsEmptyHint`, `HonorificsTests`.
+
+## 6. My posts: each post shows its own job's picture
+
+- **Before:** every post on the household's Post tab opened with the same megaphone, so a list of posts read as
+  copies of one card, while the worker saw the same posts with each job's own picture.
+- **After:** a post with no photo shows its service's picture (a plug for Electrical, sparkles for Aircon
+  cleaning; the plus for "Others"), the same on both sides. `PostThumb` takes the `ServiceId` and has no megaphone
+  default any more, so no new screen can forget it. Checked on the emulator.
+- **Why:** Airbnb lists lead with the thing's own picture; a picture per job lets people who read little tell posts
+  apart at a glance. Code: `Components/Shared/PostThumb`, its five callers in `JobPosts/`, docs/architecture.md.
+
+## 7. Chat box: the round gray pill it was meant to be
+
+- **Before:** the chat's message box showed a gray outline with 12px corners around a rounder gray fill, next to a
+  fully round Send: two shapes that don't match. The CSS asked for no outline and 24px corners, but MudBlazor 9's
+  own rule (`.mud-input.mud-input-outlined .mud-input-outlined-border`, three classes) outweighed ours (two
+  classes), so it never applied. The search box's `app-pill-input` / `app-search-pill` borders had the same bug.
+- **After:** those selectors repeat `.mud-input.mud-input-outlined`, so they win: the chat box is one soft gray
+  rounded pill with no outline, matching Send (checked on the emulator); the focus outline is the hairline it was
+  meant to be. A comment in the CSS says why the selectors look long.
+- **Why:** Messenger's and Airbnb's message boxes are one calm pill; a box inside a box looks broken. Code:
+  `MobileAppTheme/wwwroot/mobile-app-theme.css`.
+- **Found, not fixed yet:** on the emulator, with the keyboard open the pinned chat box sits behind the keyboard
+  (the page does not shrink), so you can't see what you type. Not caused by this change; next iteration's job.
+
+## 8. The keyboard never covers the chat box (Android)
+
+- **Before:** on Android 15+ (seen on the API 36 emulator) the keyboard opened over the app without shrinking it:
+  the chat's pinned box, and any sticky Next button, sat behind the keyboard, so people typed blind. Android
+  draws apps edge to edge from 15 and stops resizing them for the keyboard, and MAUI's
+  `SafeAreaRegions.SoftInput` on `MainPage` did not shrink the `BlazorWebView` either (the WebView kept its full
+  height, 136–2337 px, with the keyboard up).
+- **After:** `Platforms/Android/KeyboardSpace` reads the keyboard's height from the window insets on each layout
+  pass and gives the WebView that much bottom margin (less the navigation bar the safe area already leaves out),
+  then 0 when the keyboard closes. With the keyboard up the WebView is 136–1518 px and the chat box sits right on
+  top of the keyboard; closed, it is back to 2337. `MainPage` keeps only the `Container` safe area.
+- **Why:** a box you can't see while typing is the worst chat bug there is; every top app keeps the composer on the
+  keyboard. Code: `Platforms/Android/KeyboardSpace.cs`, `MainPage.xaml.cs`, CLAUDE.md theming line. Not yet seen on
+  a real phone (the A15 was unplugged); iOS unchanged (its WebView does this itself).
+
+## 9. Worker profile: full screen, like an Airbnb listing
+
+- **Before:** the profile sat inside the tab shell: the app bar (logo, version, avatar) on top, then a second row
+  with Back and Report; at the bottom, the price + Contact bar stacked on the tab bar. Two headers and two footers
+  took about a third of the screen, and the work-photo cover started under the app bar instead of at the top.
+- **After:** `/pro/{id}` is full screen outside the tab shell, like the chat and a worker's request page: one row
+  with Back and Report (or the cover with them on the photo), and only the price + Contact bar pinned to the bottom
+  (`ProfileFooter`, `sticky-footer`). The page now does the tab layout's sign-in check and workspace load itself.
+  Checked on the emulator: opening from a chat and Back to it.
+- **Why:** Airbnb's listing page hides the tabs so the photos and the one action (Reserve) own the screen; ours is
+  Contact. Code: `Search/PublicProfilePage`, `Search/ProfileFooter`, CLAUDE.md, docs/architecture.md.
+
+## 10. Recent searches: each row shows its job's picture
+
+- **Before:** every recent search on Seeker home opened with the same gray clock icon, so three rows read as one
+  repeated line, right under trade tiles and a post card that each have their own picture.
+- **After:** each row leads with its job's own picture (the trade's when the search had no job, the plus for
+  "Others") in the same soft gray rounded tile as the post card above it (`category-icon`), then the job and the
+  town; "Post" stays on the right. Checked on the emulator (Aircon cleaning, Pest Control, Aircon Technician).
+- **Why:** Airbnb's recent searches lead with a picture of the place, not a generic history icon; a picture per job
+  lets people who read little find their last search at a glance. Code: `Seeker/RecentSearchRow`.
+- **Merged first:** origin/main's skeleton loading (#146); the full-screen profile (iteration 9) now shows
+  `ProfileSkeleton` while it loads.
+
+## 11. Me tab: one plain title on both sides, "Profile"
+
+- **Before:** the household's Me tab was titled "Your Account" (Title Case, and the same English in Taglish), while
+  the worker's Me tab was titled with a whole sentence, "This is how customers will see you": two tabs in the same
+  place with two kinds of title, neither in the sentence case every other screen uses.
+- **After:** both open with "Profile" / "Profile mo" (`Copy.AccountTitle`). On the worker side the sentence stays as
+  a gray caption right above the card it describes (`ProMePage`). Checked on the Galaxy A15 (household side).
+- **Why:** Airbnb's tab title is the tab's name, one short word; the explanation belongs next to the thing it
+  explains. Code: `Copy.AccountTitle`, `Professional/ProMePage.razor`.
+
+## 12. Empty Inbox: a clear title, and one button at a time
+
+- **Before:** an empty household Inbox showed one gray line ("No messages yet. Find a skilled worker and tap
+  Contact."), then a filled "Find a Skilled Worker" button that sat outside the empty state. Offline, the line turned
+  into "No internet" + an outlined Try again, and the filled Find button stayed under it: two buttons pulling
+  different ways, the louder one useless without a connection.
+- **After:** both Inboxes open on a bold "No messages yet" / "Wala pang message" over a gray next step
+  (`Copy.InboxEmptyTitle`, `InboxEmpty`, `ProInboxEmpty`). The skeleton `EmptyState` gained a `ChildContent` slot
+  for the next-step button, shown only while online; the household Inbox puts its Find button there. Offline the
+  screen shows only Try again. Checked offline on the Galaxy A15 (its Wi-Fi blocks the API).
+- **Why:** an empty screen should say what's empty and offer one clear next step, like Airbnb's empty Messages tab;
+  offering a search that can't load is a dead end. Code: `MobileAppTheme/Components/Shared/EmptyState`,
+  `Inbox/InboxPage`, `Professional/ProInboxPage`, `Copy.cs`, MobileAppTheme README.
+
+## 13. Post tab: the big button where it helps, a quiet one once posts are there
+
+- **Before:** a full-width filled "Post what you need" sat under the title on every visit: above an empty list's
+  gray line, above "No internet", and above posts whose own cards carry the screen's main action ("See N offers"),
+  so the tab often had two filled buttons.
+- **After:** with no posts, the empty state says "Nothing posted yet" / "Wala ka pang post" over what to do and
+  carries the filled button itself (`EmptyState` child, from iteration 12), hidden offline where only Try again
+  helps. With posts, the same button is outlined in ink above the list. Checked offline on the Galaxy A15.
+- **Why:** Airbnb's empty Trips tab is a title, one line and one button; once there is content, the content leads.
+  One filled button per screen (CLAUDE.md). Code: `JobPosts/MyPostsPage.razor`, `Copy.PostsEmptyTitle` /
+  `PostsEmpty`.
+
+## 14. Worker home: "Show all" only when there is something to show
+
+- **Before:** each of the worker home's sections (Newest near you, Recent messages, Latest reviews) had an underlined
+  "Show all" even when it held nothing but its empty line, so a new worker's home read as three links to three more
+  empty screens.
+- **After:** a section links "Show all" only once it has rows (`ProfessionalHome` passes `Href` only then; the
+  skeleton `HomeSection` doc says to leave it null while empty). The tabs still reach every full page. Checked on the
+  Galaxy A15 (a new worker's home: headings and their empty lines, no links).
+- **Why:** Airbnb shows "Show all" only over a row of items; a link to an empty page is a dead end that teaches
+  people to ignore links. Code: `Professional/ProfessionalHome.razor`, `MobileAppTheme/Components/Shared/HomeSection`.
+- **Seen, not changed:** offline, these empty lines still say "Nothing near you right now" instead of "No internet"
+  (they are plain text, not `EmptyState`). A later iteration.
+
+## 15. Worker home offline: no more "nothing here" that isn't true
+
+- **Before:** offline, the worker home's empty sections still said "Nothing near you right now", "They show up here
+  when a customer messages you" and "No reviews yet": a failed read comes back empty, so a worker with customers
+  waiting was told they had none (seen in iteration 14).
+- **After:** the skeleton `EmptyState` has a `Compact` mode, one gray line with no picture for a section inside a
+  page. Offline it says "Couldn't load. It comes back when you're online." / "Hindi na-load. Babalik 'to pag online
+  ka na." (`CommonCopy.SectionOffline`) with no button, and reloads the section by itself when the connection is
+  back (`OnRetry`: the feed, chats and reviews). The worker home's three empty lines use it. A first try with the full
+  "No internet…" line plus an underlined Try again under each section was honest but read as three alarms under a
+  strip that already says offline, so it was cut to one quiet line. Checked offline on the Galaxy A15.
+- **Why:** an empty state must never lie; Airbnb's offline home says it can't load, not that you have no trips. Code:
+  `MobileAppTheme/Components/Shared/EmptyState`, `CommonCopy.SectionOffline`, `Professional/ProfessionalHome.razor`,
+  MobileAppTheme README.

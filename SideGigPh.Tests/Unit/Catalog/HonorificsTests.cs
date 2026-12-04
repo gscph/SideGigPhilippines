@@ -34,9 +34,9 @@ public class HonorificsTests
         var text = new AppText();
         text.FormatHonorific(Copy.SearchPlaceholder, Honorifics.Manong).Should().Be("Find a Manong…");
 
-        text.FormatHonorific(Copy.ResultsEmpty, Honorifics.Ate, englishPlural: true).Should().Be("No Ates here yet… soon!");
+        text.FormatHonorific(Copy.ResultsEmpty, Honorifics.Ate, englishPlural: true).Should().Be("No Ates here yet");
 
         text.Use(AppLanguage.Taglish);
-        text.FormatHonorific(Copy.ResultsEmpty, Honorifics.Kuya, englishPlural: true).Should().Be("Wala pang Kuya dito… soon!");
+        text.FormatHonorific(Copy.ResultsEmpty, Honorifics.Kuya, englishPlural: true).Should().Be("Wala pang Kuya dito");
     }
 }

@@ -1,19 +1,10 @@
 <MudStack HtmlTag="section" Spacing="2" Class="pt-2">
-    <MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween">
+    <MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween" Spacing="2">
+        <MudText Typo="Typo.h6" HtmlTag="h2" Class="app-min-w-0">@Title</MudText>
         @if (Href is not null)
         {
-            <MudLink Href="@Href" Underline="Underline.None" Color="Color.Dark" EndIcon="@Icons.Material.Filled.ChevronRight"
-                     Typo="Typo.h6">@Title</MudLink>
+            <MudButton Variant="Variant.Text" Href="@Href" Class="app-link-button flex-shrink-0">@T.Get(CommonCopy.ShowAll)</MudButton>
         }
-        else
-        {
-            <MudText Typo="Typo.h6" HtmlTag="h2">@Title</MudText>
-        }
-        <MudIconButton Icon="@(_expanded ? Icons.Material.Filled.ExpandLess : Icons.Material.Filled.ExpandMore)"
-                       Size="Size.Small" aria-label="@T.Get(CommonCopy.ShowSection)" aria-expanded="@_expanded.ToString().ToLowerInvariant()"
-                       OnClick="Toggle" />
     </MudStack>
-    <MudCollapse Expanded="_expanded">
-        @ChildContent
-    </MudCollapse>
+    @ChildContent
 </MudStack>

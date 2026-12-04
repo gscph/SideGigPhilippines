@@ -6,12 +6,12 @@
 
     @if (Workspace.Threads.Count == 0)
     {
-        <MudStack AlignItems="AlignItems.Center" Spacing="3" Class="py-8">
-            <EmptyState Icon="@Icons.Material.Outlined.ChatBubbleOutline" Text="@T.Get(Copy.InboxEmpty)" OnRetry="Workspace.RefreshActivityAsync" />
+        <EmptyState Icon="@Icons.Material.Outlined.ChatBubbleOutline" Title="@T.Get(Copy.InboxEmptyTitle)" Text="@T.Get(Copy.InboxEmpty)"
+                    OnRetry="Workspace.RefreshActivityAsync">
             <MudButton Variant="Variant.Filled" Color="Color.Primary" Size="Size.Large" StartIcon="@Icons.Material.Rounded.Search" Href="@SeekerRoutes.Search">
                 @T.Get(Copy.SearchTitle)
             </MudButton>
-        </MudStack>
+        </EmptyState>
     }
 
     <MudStack Spacing="0">

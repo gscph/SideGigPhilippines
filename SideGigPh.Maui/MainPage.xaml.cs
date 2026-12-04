@@ -10,9 +10,9 @@ namespace SideGigPh.Maui
             InitializeComponent();
             blazorWebView.UrlLoading += OpenWebPagesInApp;
 #if ANDROID
-            // The page also makes room for the keyboard, so the WebView shrinks above it and a focused text box scrolls
-            // into view instead of hiding behind it (the "Others" box, chat, forms). iOS's WebView does that itself.
-            SafeAreaEdges = new SafeAreaEdges(SafeAreaRegions.Container | SafeAreaRegions.SoftInput);
+            // The WebView shrinks above the keyboard, so a focused text box scrolls into view and the chat's pinned box
+            // stays on top of it instead of hiding behind it (the "Others" box, chat, forms). iOS's WebView does that itself.
+            Platforms.Android.KeyboardSpace.Attach(blazorWebView);
 #endif
         }
 

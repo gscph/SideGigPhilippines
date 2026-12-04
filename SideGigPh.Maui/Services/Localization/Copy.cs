@@ -105,6 +105,7 @@ public static class Copy
     public static readonly LocalizedText SheetAddService = new("Add service", "Pumili ng service");
     public static readonly LocalizedText SheetWhichService = new("Which service?", "Anong service?");
     public static readonly LocalizedText SheetAnyTime = new("Any time", "Kahit kailan");
+    public static readonly LocalizedText SheetAnyService = new("Any service", "Kahit anong service");
     public static readonly LocalizedText SheetAnyBudget = new("Any budget", "Kahit anong budget");
     public static readonly LocalizedText SheetClearAll = new("Clear all", "I-clear lahat");
     public static readonly LocalizedText SheetSearch = new("Search", "Search");
@@ -126,7 +127,8 @@ public static class Copy
     public static readonly LocalizedText ResultDone = new("{0} done", "{0} tapos na");
     public static readonly LocalizedText ResultPerService = new("avg per service", "average per service");
     /// <summary>{0} = the trade's honorific, plural in English (<see cref="Honorifics"/>).</summary>
-    public static readonly LocalizedText ResultsEmpty = new("No {0} here yet… soon!", "Wala pang {0} dito… soon!");
+    public static readonly LocalizedText ResultsEmpty = new("No {0} here yet", "Wala pang {0} dito");
+    public static readonly LocalizedText ResultsEmptyHint = new("Try another service, or post what you need done below.", "Subukan ang ibang service, o i-post ang kailangan mo sa baba.");
     public static readonly LocalizedText FitsBudget = new("Fits your budget", "Pasok sa budget mo");
     public static readonly LocalizedText AboveBudget = new("Above your budget", "Lampas sa budget mo");
 
@@ -167,7 +169,8 @@ public static class Copy
 
     // --- Inbox and chat (both sides) -------------------------------------
     public static readonly LocalizedText InboxTitle = new("Inbox", "Inbox");
-    public static readonly LocalizedText InboxEmpty = new("No messages yet. Find a skilled worker and tap Contact.", "Wala pang message. Hanap ka ng skilled worker tapos i-tap ang Contact.");
+    public static readonly LocalizedText InboxEmptyTitle = new("No messages yet", "Wala pang message");
+    public static readonly LocalizedText InboxEmpty = new("Find a skilled worker and tap Contact. Your chats show up here.", "Hanap ka ng skilled worker tapos i-tap ang Contact. Dito lalabas ang mga chat mo.");
     public static readonly LocalizedText InboxYouWrote = new("You: {0}", "Ikaw: {0}");
     public static readonly LocalizedText YouCalled = new("You called", "Tumawag ka");
     public static readonly LocalizedText CalledYou = new("Called you", "Tumawag sa'yo");
@@ -234,7 +237,7 @@ public static class Copy
     public static readonly LocalizedText PushChannelReplies = new("Replies from skilled workers", "Sagot ng skilled worker");
     public static readonly LocalizedText PushChannelRequests = new("Requests near you", "Mga request malapit sa'yo");
     public static readonly LocalizedText PushChannelOffers = new("Offers on your posts", "Mga offer sa post mo");
-    public static readonly LocalizedText AccountTitle = new("Your Account", "Your Account");
+    public static readonly LocalizedText AccountTitle = new("Profile", "Profile mo");
     // Switching side on the Me page (SwitchSideRow).
     public static readonly LocalizedText SwitchToSeeker = new("Switch to customer", "Lipat sa customer");
     public static readonly LocalizedText SwitchToSeekerHint = new("Find someone to do a service for you", "Maghanap ng gagawa para sa'yo");
@@ -305,7 +308,8 @@ public static class Copy
     // Service words only (CLAUDE.md, Legal): "what you need done", never job / hire.
     public static readonly LocalizedText PostsTitle = new("What you need done", "Mga ipapagawa mo");
     public static readonly LocalizedText PostsWhy = new("Post it once. Workers of that trade near you will see it.", "Isang post lang. Makikita 'to ng mga worker na malapit sa'yo.");
-    public static readonly LocalizedText PostsEmpty = new("Nothing posted yet. Say what you need done and your budget.", "Wala ka pang post. Sabihin mo kung ano'ng ipapagawa mo at magkano ang budget.");
+    public static readonly LocalizedText PostsEmptyTitle = new("Nothing posted yet", "Wala ka pang post");
+    public static readonly LocalizedText PostsEmpty = new("Say what you need done and your budget. Workers near you send their price.", "Sabihin mo kung ano'ng ipapagawa mo at magkano ang budget. Magpapadala ng presyo ang mga worker na malapit sa'yo.");
     public static readonly LocalizedText PostsNew = new("Post what you need", "Mag-post ng ipapagawa");
     public static readonly LocalizedText HomePostTitle = new("Post what you need done", "I-post ang ipapagawa mo");
     public static readonly LocalizedText HomePostWhy = new("Workers near you send their price", "Mga worker na malapit ang magse-send ng price");
@@ -742,7 +746,7 @@ public static class Copy
 
     // --- Pro inbox --------------------------------------------------------
     public static readonly LocalizedText ProInboxWhy = new("Customers who need something done. Answer them here.", "Mga customer na may ipapagawa sa'yo. Dito mo sila sagutin.");
-    public static readonly LocalizedText ProInboxEmpty = new("No messages yet. They show up here when a customer messages you.", "Wala pang message. Lalabas dito kapag may customer na nag-message sa'yo.");
+    public static readonly LocalizedText ProInboxEmpty = new("They show up here when a customer messages you.", "Lalabas dito kapag may customer na nag-message sa'yo.");
     public static readonly LocalizedText ChatBudget = new("Budget: {0}", "Budget: {0}");
 
     // --- Reviews ----------------------------------------------------------

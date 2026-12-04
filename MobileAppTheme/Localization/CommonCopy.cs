@@ -11,7 +11,7 @@ public static class CommonCopy
     public static readonly LocalizedText Next = new("Next", "Next");
     public static readonly LocalizedText Back = new("Back", "Back");
     public static readonly LocalizedText NavProfile = new("Profile", "Profile");
-    public static readonly LocalizedText ShowSection = new("Show or hide", "Ipakita o itago");
+    public static readonly LocalizedText ShowAll = new("Show all", "Tingnan lahat");
     public static readonly LocalizedText Cancel = new("Cancel", "Huwag na lang");
     public static readonly LocalizedText Close = new("Close", "Isara");
     public static readonly LocalizedText Progress = new("Progress", "Progress");
@@ -50,6 +50,7 @@ public static class CommonCopy
         "No internet. Check your data or Wi-Fi, then try again.",
         "Walang internet. I-check ang data o Wi-Fi mo, tapos subukan ulit.");
     public static readonly LocalizedText TryAgain = new("Try again", "Subukan ulit");
+    public static readonly LocalizedText SectionOffline = new("Couldn't load. It comes back when you're online.", "Hindi na-load. Babalik 'to pag online ka na.");
     public static readonly LocalizedText LoadMoreFailed = new("Couldn't load more. Check your signal.", "Hindi na-load ang iba. I-check ang signal mo.");
     public static readonly LocalizedText Offline = new("You're offline. Some things won't load.", "Offline ka. May mga hindi maglo-load.");
 

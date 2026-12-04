@@ -7,7 +7,7 @@ namespace SideGigPh.Maui.Components.Chats;
 /// <summary>
 /// One chat in an Inbox (either side): the other person's photo and name, an optional detail
 /// line (their trade, or the job), and the last message ("You: Hi po…", "Called you"). Unread
-/// chats get a red dot and bold name.
+/// chats get a red dot, and their name, time and last message turn bold and ink, like Airbnb's Inbox.
 /// </summary>
 public partial class ChatRow : ComponentBase
 {
@@ -28,6 +28,8 @@ public partial class ChatRow : ComponentBase
     [Parameter, EditorRequired] public string MyId { get; set; } = string.Empty;
 
     [Parameter] public bool Unread { get; set; }
+
+    private string Strong => Unread ? "app-strong" : string.Empty;
 
     private string Preview
     {

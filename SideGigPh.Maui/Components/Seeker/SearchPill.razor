@@ -1,4 +1,9 @@
-<MudButton Variant="Variant.Outlined" Color="Color.Dark" FullWidth="true" Size="Size.Large" Href="@Href"
-           StartIcon="@Icons.Material.Rounded.Search" Class="rounded-pill app-raised py-3">
-    @T.Get(Copy.SearchStart)
+<MudButton Variant="Variant.Outlined" Color="Color.Dark" FullWidth="true" Href="@Href" Class="rounded-pill app-raised py-2 px-5">
+    <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="3" Class="mud-width-full app-min-w-0">
+        <MudIcon Icon="@Icons.Material.Rounded.Search" Color="Color.Dark" aria-hidden="true" />
+        <MudStack Spacing="0" AlignItems="AlignItems.Start" Class="flex-1 app-min-w-0">
+            <MudText Typo="Typo.subtitle1" Class="one-line">@T.Get(Copy.SearchStart)</MudText>
+            <MudText Typo="Typo.body2" Color="Color.Secondary" Class="one-line">@Note</MudText>
+        </MudStack>
+    </MudStack>
 </MudButton>

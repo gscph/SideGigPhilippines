@@ -2,7 +2,9 @@
     <MudButton Variant="Variant.Text" Color="Color.Dark" Class="flex-1 app-min-w-0 justify-start pa-0 app-row-button"
                OnClick="() => OnSearch.InvokeAsync(Search)">
         <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="3" Class="mud-width-full app-min-w-0">
-            <MudIcon Icon="@Icons.Material.Rounded.History" Color="Color.Dark" aria-hidden="true" />
+            <MudStack AlignItems="AlignItems.Center" Justify="Justify.Center" Class="category-icon mud-background-gray rounded-lg flex-shrink-0">
+                <MudImage Src="@Picture" Alt="" Width="32" Height="32" aria-hidden="true" />
+            </MudStack>
             <MudStack Spacing="0" AlignItems="AlignItems.Start" Class="flex-1 app-min-w-0">
                 <MudText Typo="Typo.subtitle1" Class="one-line">@Job</MudText>
                 @if (Town.Length > 0)

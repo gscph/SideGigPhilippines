@@ -5,10 +5,10 @@
         </MudBadge>
         <MudStack Spacing="0" Class="flex-1 overflow-hidden">
             <MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween" Spacing="2">
-                <MudText Typo="Typo.subtitle1" Class="one-line">@Name</MudText>
-                <MudText Typo="Typo.caption" Color="Color.Secondary" Class="flex-shrink-0">@T.Ago(LastMessage.At)</MudText>
+                <MudText Typo="Typo.subtitle1" Class="@($"one-line {Strong}")">@Name</MudText>
+                <MudText Typo="Typo.caption" Color="@(Unread ? Color.Dark : Color.Secondary)" Class="@($"flex-shrink-0 {Strong}")">@T.Ago(LastMessage.At)</MudText>
             </MudStack>
-            <MudText Typo="@(Unread ? Typo.subtitle2 : Typo.body2)" Color="@(Unread ? Color.Dark : Color.Secondary)" Class="one-line">@Preview</MudText>
+            <MudText Typo="Typo.body2" Color="@(Unread ? Color.Dark : Color.Secondary)" Class="@($"one-line {Strong}")">@Preview</MudText>
             @if (!string.IsNullOrEmpty(Detail))
             {
                 <MudText Typo="Typo.body2" Color="Color.Secondary" Class="one-line">@Detail</MudText>

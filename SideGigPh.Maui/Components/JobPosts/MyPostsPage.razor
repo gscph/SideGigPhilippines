@@ -7,10 +7,14 @@
         <MudText Typo="Typo.body2" Color="Color.Secondary">@T.Get(Copy.PostsWhy)</MudText>
     </MudStack>
 
-    <MudButton Variant="Variant.Filled" Color="Color.Primary" Size="Size.Large" FullWidth="true"
-               StartIcon="@Icons.Material.Rounded.Add" Href="@JobPostRoutes.New">
-        @T.Get(Copy.PostsNew)
-    </MudButton>
+    @if (Board.Mine.Count > 0)
+    {
+        @* With posts on screen their own cards carry the main action ("See N offers"), so a new one is the quiet button. *@
+        <MudButton Variant="Variant.Outlined" Color="Color.Dark" Size="Size.Large" FullWidth="true" Class="app-button-ink"
+                   StartIcon="@Icons.Material.Rounded.Add" Href="@JobPostRoutes.New">
+            @T.Get(Copy.PostsNew)
+        </MudButton>
+    }
 
     @if (_failed)
     {
@@ -26,7 +30,12 @@
     }
     else if (Board.Mine.Count == 0)
     {
-        <EmptyState Icon="@Icons.Material.Outlined.Campaign" Text="@T.Get(Copy.PostsEmpty)" OnRetry="Board.LoadMineAsync" />
+        <EmptyState Icon="@Icons.Material.Outlined.Campaign" Title="@T.Get(Copy.PostsEmptyTitle)" Text="@T.Get(Copy.PostsEmpty)"
+                    OnRetry="Board.LoadMineAsync">
+            <MudButton Variant="Variant.Filled" Color="Color.Primary" Size="Size.Large" StartIcon="@Icons.Material.Rounded.Add" Href="@JobPostRoutes.New">
+                @T.Get(Copy.PostsNew)
+            </MudButton>
+        </EmptyState>
     }
     else
     {
