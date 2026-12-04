@@ -6,7 +6,8 @@
 
     @if (Workspace.ToRate.Count == 0 && Workspace.MyReviews.Count == 0)
     {
-        <EmptyState Icon="@Icons.Material.Outlined.StarOutline" Text="@T.Get(Copy.SeekerReviewsEmpty)" />
+        <EmptyState Icon="@Icons.Material.Outlined.StarOutline" Title="@T.Get(Copy.ProProfileNoReviews)" Text="@T.Get(Copy.SeekerReviewsEmpty)"
+                    OnRetry="Workspace.RefreshActivityAsync" />
     }
 
     @if (Workspace.ToRate.Count > 0)

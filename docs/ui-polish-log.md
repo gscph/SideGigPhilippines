@@ -255,3 +255,16 @@ listed here.
 - **After:** both use `Icons.Material.Rounded.ArrowBack` in `Color.Dark`. A grep for `ArrowBack` finds no other
   style left in the app or the skeleton. Build-checked; not seen on the A15 (unplugged this run).
 - **Why:** Airbnb's Back is the same glyph and color on every screen; a different arrow reads as a different app.
+
+## 22. Your own reviews pages: a title, a next step, and honest offline
+
+- **Before:** the worker's Reviews tab page and the household's Me → Reviews page showed one long gray line ("No
+  reviews yet. After the work, ask your customer…") with no title, and said it offline too, even to a worker with
+  reviews (a failed read is an empty list).
+- **After:** both use `EmptyState` with the bold "No reviews yet" over what to do next ("After the work, ask your
+  customer to rate you on Tarbaho." / `Copy.ReviewsEmptyHow`; the household's `SeekerReviewsEmpty` lost its "No
+  reviews yet." prefix), and `OnRetry` = the workspace's `RefreshActivityAsync`: offline "No internet" + Try again,
+  reloading once back online. Worker home's one-line section keeps `ReviewsEmpty`. Build-checked; not seen on the
+  A15 (unplugged this run).
+- **Why:** the same empty-state shape as the Inbox and Post tab (iterations 12–13), and never "nothing here" when
+  it's really "couldn't load" (15–20). Code: `Professional/ReviewsPage.razor`, `Seeker/SeekerReviewsPage.razor`.

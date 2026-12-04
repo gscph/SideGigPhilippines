@@ -224,8 +224,8 @@ public static class Copy
     public static readonly LocalizedText YourReviews = new("Your reviews", "Mga review mo");
     public static readonly LocalizedText ToRateCount = new("{0} to rate", "{0} pa ang ire-rate mo");
     public static readonly LocalizedText SeekerReviewsEmpty = new(
-        "No reviews yet. Contact a skilled worker, and after the work is done, rate them here.",
-        "Wala pang review. Mag-contact ng skilled worker, tapos i-rate sila dito after ng work.");
+        "Contact a skilled worker, and after the work is done, rate them here.",
+        "Mag-contact ng skilled worker, tapos i-rate sila dito after ng work.");
     public static readonly LocalizedText WriteReviewTitle = new("How was {0}?", "Kumusta si {0}?");
     public static readonly LocalizedText StarsLabel = new("Stars", "Stars");
     public static readonly LocalizedText ReviewCommentPlaceholder = new("What went well? (optional)", "Ano'ng nagustuhan mo? (optional)");
@@ -758,6 +758,7 @@ public static class Copy
     public static readonly LocalizedText ReviewsCount = new("{0} reviews", "{0} reviews");
     public static readonly LocalizedText ReviewsCountOne = new("1 review", "1 review");
     public static readonly LocalizedText OverallRating = new("Overall rating", "Overall rating");
+    public static readonly LocalizedText ReviewsEmptyHow = new("After the work, ask your customer to rate you on Tarbaho.", "After ng work, sabihan ang customer na i-rate ka sa Tarbaho.");
     public static readonly LocalizedText ReviewsEmpty = new("No reviews yet. After the work, ask your customer to rate you on Tarbaho.", "Wala pang review. After ng work, sabihan ang customer na i-rate ka sa Tarbaho.");
 
     // --- Photos -----------------------------------------------------------
