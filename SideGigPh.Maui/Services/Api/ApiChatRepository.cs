@@ -10,12 +10,13 @@ namespace SideGigPh.Maui.Services.Api;
 /// message in one transaction, and only lets the two people in a chat read or write it. Live updates while a chat is
 /// open are a light poll of the chat (<see cref="WatchInterval"/>), paused while the app is hidden (<see cref="AppVisibility"/>).
 /// </summary>
-public sealed class ApiChatRepository(ApiClient api, AppVisibility visibility, ILogger<ApiChatRepository> logger) : IChatRepository
+public sealed class ApiChatRepository(ApiClient api, AppVisibility visibility, ILogger<ApiChatRepository> logger, TimeProvider? clock = null) : IChatRepository
 {
     /// <summary>How often an open chat checks for a new message.</summary>
     public static readonly TimeSpan WatchInterval = TimeSpan.FromSeconds(5);
 
     private readonly AppVisibility _visibility = visibility;
+    private readonly TimeProvider _clock = clock ?? TimeProvider.System;
 
     public Task<IReadOnlyList<Chat>> GetInboxAsync(string personId, ChatSide side, string? beforeChatId = null) => api.ReadAsync<IReadOnlyList<Chat>>(async () =>
         (await api.GetAsync($"chats?side={side.ToWire()}&take={Paging.Inbox}"
@@ -82,7 +83,7 @@ public sealed class ApiChatRepository(ApiClient api, AppVisibility visibility, I
             try
             {
                 // The page has just read the messages, so only a later one counts.
-                using var timer = new PeriodicTimer(WatchInterval);
+                using var timer = new PeriodicTimer(WatchInterval, chats._clock);
                 while (await timer.WaitForNextTickAsync(stop))
                 {
                     // Hidden (screen off, another app): skip; the first tick after the app comes back checks.

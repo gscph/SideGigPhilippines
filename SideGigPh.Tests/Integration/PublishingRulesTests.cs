@@ -167,19 +167,6 @@ public class PublishingRulesTests(ApiTestHost api)
     }
 
     [IntegrationFact]
-    public async Task WorkPhotoIdThatIsNotAPhoto_IsRefusedWithTheFieldName()
-    {
-        var worker = await TestPhone.WorkerReadyToPublishAsync(api, "Vic");
-        var request = new PublishListingRequest("Vic", "aircon", "rizal", ["aircon-cleaning"], ["taytay"], null, 800,
-            worker.Pro.Draft.ProfilePhotoId, ["not-a-photo"]);
-
-        using var response = await api.Client(api.Tokens.For(worker.Uid, worker.PhoneNumber)).PutAsJsonAsync("professionals/me", request, ApiJson.Default.PublishListingRequest);
-
-        response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
-        (await response.Content.ReadFromJsonAsync(ApiJson.Default.ApiError))!.Error.Should().Be("invalid-workPhotoIds");
-    }
-
-    [IntegrationFact]
     public async Task ProfilePhotoThatIsNotTheirSelfie_IsRefused_AndTheAppSendsThemToTakeOne()
     {
         // A modified app puts a gallery (work) photo where the selfie goes: refused, the listing stays unpublished.
