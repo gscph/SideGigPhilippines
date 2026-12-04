@@ -163,6 +163,7 @@ public static class Copy
     public static readonly LocalizedText PhotosLoading = new("Loading the photos", "Nilo-load ang mga photo");
     public static readonly LocalizedText ChatLoading = new("Loading the chat", "Nilo-load ang chat");
     public static readonly LocalizedText ResultsLoading = new("Looking for skilled workers", "Naghahanap ng skilled worker");
+    public static readonly LocalizedText ProProfileTitle = new("Skilled worker's profile", "Profile ng skilled worker");
     public static readonly LocalizedText ProNotFoundTitle = new("Skilled worker not found", "Di mahanap ang skilled worker");
     public static readonly LocalizedText ProNotFound = new("This listing isn't available anymore.", "Wala na 'tong listing.");
     public static readonly LocalizedText ContactPro = new("Contact", "Contact");

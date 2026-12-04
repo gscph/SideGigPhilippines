@@ -183,3 +183,17 @@ listed here.
 - **Why:** an empty state must never lie; Airbnb's offline home says it can't load, not that you have no trips. Code:
   `MobileAppTheme/Components/Shared/EmptyState`, `CommonCopy.SectionOffline`, `Professional/ProfessionalHome.razor`,
   MobileAppTheme README.
+
+## 16. Worker profile offline: "No internet" and Try again, not "not found"
+
+- **Before:** a profile that failed to load (no connection, a server that didn't answer) said "Skilled worker not
+  found / This listing isn't available anymore": a failed read comes back as no worker, so a Seeker offline was told
+  the worker was gone, with no way to try again but Back (seen in the #147 QA).
+- **After:** the not-found text is the skeleton `EmptyState` (person-off picture, bold title, gray line) with
+  `OnRetry`: offline it says "No internet" with Try again and reloads the profile by itself once the connection is
+  back; online it still says the listing is gone. The page keeps one h1 for `FocusOnNavigate`, now visually hidden
+  ("Skilled worker's profile" / "Profile ng skilled worker", `Copy.ProProfileTitle`). Build-checked; not walked on
+  the Galaxy A15 (its Wi-Fi blocks the API, so search lists no worker to open).
+- **Why:** an empty state must never lie (iteration 15); Airbnb's listing page offline says it can't load and offers
+  a retry. Code: `Search/PublicProfilePage.razor(.cs)` (`LoadAsync`).
+- **Seen, not changed:** an open chat that fails offline still says "not found". A later iteration.

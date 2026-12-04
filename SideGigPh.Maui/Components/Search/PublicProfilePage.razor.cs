@@ -54,6 +54,15 @@ public partial class PublicProfilePage : ComponentBase
             return;
         }
 
+        await LoadAsync();
+    }
+
+    /// <summary>
+    /// Reads the worker and their reviews. A failed read comes back as no worker, so offline the page says "No
+    /// internet" with Try again (the <see cref="EmptyState"/>), never "not found", and reloads once back online.
+    /// </summary>
+    private async Task LoadAsync()
+    {
         _loading = true;
         // Side by side: the listing usually comes from the search just made, the reviews from the server.
         var reviews = Workspace.GetReviewsAsync(Id);

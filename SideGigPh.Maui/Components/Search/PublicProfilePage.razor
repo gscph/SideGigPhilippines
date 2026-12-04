@@ -28,8 +28,9 @@
             }
             else if (_pro is null)
             {
-                <MudText Typo="Typo.h5" HtmlTag="h1">@T.Get(Copy.ProNotFoundTitle)</MudText>
-                <MudText Typo="Typo.body1" Color="Color.Secondary">@T.Get(Copy.ProNotFound)</MudText>
+                <MudText Typo="Typo.h4" HtmlTag="h1" Class="app-visually-hidden">@T.Get(Copy.ProProfileTitle)</MudText>
+                <EmptyState Icon="@Icons.Material.Outlined.PersonOff" Title="@T.Get(Copy.ProNotFoundTitle)"
+                            Text="@T.Get(Copy.ProNotFound)" OnRetry="LoadAsync" />
             }
             else
             {
