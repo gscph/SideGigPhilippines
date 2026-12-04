@@ -122,8 +122,16 @@ public sealed class ProWorkspace(
     public Task RefreshIfStaleAsync() =>
         DateTimeOffset.UtcNow - _refreshedAt < ActivityFreshFor ? Task.CompletedTask : RefreshActivityAsync();
 
-    /// <summary>Re-reads chats and reviews side by side: they change without the pro doing anything.</summary>
-    public async Task RefreshActivityAsync()
+    /// <summary>
+    /// Re-reads chats and reviews side by side: they change without the pro doing anything. A call while one is on its
+    /// way joins it (two empty home sections both reload when the connection comes back), so the server is read once.
+    /// </summary>
+    public Task RefreshActivityAsync() =>
+        _activityRead is { IsCompleted: false } running ? running : _activityRead = ReadActivityAsync();
+
+    private Task? _activityRead;
+
+    private async Task ReadActivityAsync()
     {
         var sync = Draft.ListingOutOfDate ? SyncListingAsync() : Task.FromResult<PublishResult?>(null);
         var inbox = chats.GetInboxAsync(MyId, ChatSide.Professional);
