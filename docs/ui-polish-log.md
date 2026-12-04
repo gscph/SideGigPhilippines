@@ -378,3 +378,18 @@ listed here.
   - Ask → Offer: every ask carries the person's own benefit.
   - The Spark Effect: a one-tap answer must be clear at a glance, in both languages alike.
 - **Code:** `Services/Localization/Copy.cs`.
+
+## 32. Sign-up: check boxes on "pick all that apply", and the budget starts on the middle range
+
+Found in a sign-up from a fresh account on the emulator, before any change.
+
+- **Before:**
+  - On the services and towns steps, a picked tile only got a thin purple border, the same look as a one-pick question. Nothing showed that several could be picked.
+  - The household's budget step opened with the cheapest range already picked ("₱755 – ₱1,000, Budget-friendly"), and its numbers filled the boxes. Nobody chose it, yet it went on to the results as a filter, so most workers would show "Above your budget".
+- **After:**
+  - A "pick all that apply" tile has a check box before its label: an empty gray box, and a purple tick once picked. `ChoiceTiles.Multiple` already promised this but never drew it.
+  - The budget step starts on the middle range, from the usual price up to the high one ("₱1,000 – ₱1,500, Average"). That matches the "about ₱1,000" line above it, and most workers' prices fit.
+- **Why:**
+  - Hick's Law and the Spark Effect: the person sees at once they may tick several, with no extra words.
+  - Defaults pre-filled, but an honest one: the middle choice, not the cheapest, so the first results don't look like everyone costs too much.
+- **Code:** skeleton `ChoiceTile` (`Multiple`, check box icon) and `ChoiceTiles` (passes `Multiple`); `Pricing.CustomStart` (+ its test).

@@ -2,6 +2,10 @@
            Class="@CssClass" aria-pressed="@(Selected ? "true" : "false")"
            OnClick="() => OnPick.InvokeAsync(Item.Id)">
     <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="4" Class="mud-width-full">
+        @if (Multiple)
+        {
+            <MudIcon Icon="@CheckIcon" Color="@(Selected ? Color.Primary : Color.Secondary)" Class="flex-shrink-0" aria-hidden="true" />
+        }
         <MudStack Spacing="0" Class="flex-1">
             <MudText Typo="Typo.subtitle1" Color="Color.Dark">@Item.Label</MudText>
             @if (!string.IsNullOrEmpty(Item.Hint))
