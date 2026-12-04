@@ -1,6 +1,6 @@
 ---
 name: build-check
-description: Compile-check SideGigPh (the Android app SideGigPh.Maui and the API SideGigPh.Api) in a throwaway copy after code changes, safe while Visual Studio has the repo open. Use after changing C#, .razor, .csproj or MudBlazor markup, before saying the work is done. Never build, run or deploy in the repo folder from the CLI.
+description: Compile-check SideGigPh (the Android app SideGigPh.Maui, the API SideGigPh.Api and the landing page SideGigPh.FrontDoor) in a throwaway copy after code changes, safe while Visual Studio has the repo open. Use after changing C#, .razor, .csproj or MudBlazor markup, before saying the work is done. Never build, run or deploy in the repo folder from the CLI.
 ---
 
 # build-check
@@ -12,6 +12,7 @@ The user builds and deploys from Visual Studio. A CLI build in the repo folder f
 bash .claude/skills/build-check/scripts/build-check.sh          # app (Android) + API
 bash .claude/skills/build-check/scripts/build-check.sh --app    # only the Android app
 bash .claude/skills/build-check/scripts/build-check.sh --api    # only the API
+bash .claude/skills/build-check/scripts/build-check.sh --site   # only the landing page (SideGigPh.FrontDoor)
 ```
 
 - The copy is `$BUILD_COPY` (default `$TEMP/sidegigph-build`); bin/obj stay there, so later runs are incremental.

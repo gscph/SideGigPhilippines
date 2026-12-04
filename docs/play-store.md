@@ -64,20 +64,23 @@ adding an Android library, install a `beta` APK on a phone and try sign-in, noti
 
 **Server**
 - Function App setting `ShowErrorDetails` = `false` (no stack traces to phones).
-- Sample workers out of the live database: `002-seed`'s `seed-…` rows (`003-rollback-seed.sql`) and
-  `006-seed-search-ranking.sql` with `@RemoveOnly = 1`.
+- A clean start: testers' accounts, sample workers (`seed-…`), chats, posts, reviews and reports out of the live
+  database with `azure/wipe-user-data.sql`, photos with `azure/cloudshell-wipe-photos.sh`, then the testers in
+  Firebase Authentication (`azure/README.md` → Clean start before launch).
+- The website deployed with the privacy, terms, data and help pages, and those addresses typed into the Play Console,
+  App Store Connect and the Google sign-in consent screen (`docs/legal/README.md`).
 - `AdminUids` holds only the real operators. Azure SQL backups on; cost alerts in Azure; an SMS budget in
   Firebase / Google Cloud.
 - Error reports are read in SQL only (`dbo.ErrorReports`); there is no public reader.
 
 **Play Console → App content**
-- **Privacy policy**: `https://api.tarbaho.com/api/legal/privacy`.
+- **Privacy policy**: `https://www.tarbaho.com/privacy`.
 - **Data safety**: phone number, name, email (Google), photos, approximate and precise location (only while
   the app is open), messages (chat), government ID / NBI or police clearance photos (badges; deleted after the decision),
   crash and diagnostic data (error reports, can be turned off). References (third people's names and numbers) are
   no longer collected since 18 Nov 2026: untick them in the Data safety form with the next release. Encrypted in
   transit; people can ask for deletion. It must match [`legal/privacy-policy.md`](legal/privacy-policy.md).
-- **Account deletion link**: `…/api/legal/data` (in-app: Me → Delete account).
+- **Account deletion link**: `https://www.tarbaho.com/data` (in-app: Me → Delete account).
 - **App access**: the Firebase test number above.
 - **Content rating**: users talk to each other (chat) and share photos; report and block exist.
 - **Target audience**: 18 and over. **Ads**: none.

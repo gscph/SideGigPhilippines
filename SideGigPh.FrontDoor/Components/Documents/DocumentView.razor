@@ -1,0 +1,10 @@
+@inherits LandingComponent
+
+<PageTitle>Tarbaho · @Document.Title</PageTitle>
+<HeadContent>
+    <link rel="canonical" href="@Document.Url" />
+</HeadContent>
+
+<MudContainer MaxWidth="MaxWidth.Medium" Class="fd-document">
+    @((MarkupString)DocumentHtml.For(Document))
+</MudContainer>

@@ -67,7 +67,7 @@ Checked against build `0.1.0` (the beta APK of CI run 29 and the prod AAB of run
 
 ## Privacy policy
 
-`https://api.tarbaho.com/api/legal/privacy`
+`https://www.tarbaho.com/privacy`
 
 ## Data safety
 
@@ -77,7 +77,7 @@ Checked against build `0.1.0` (the beta APK of CI run 29 and the prod AAB of run
 |---|---|
 | Does the app collect or share any of the required user data types? | **Yes** |
 | Is all of the user data collected by your app encrypted in transit? | **Yes** (HTTPS only) |
-| Which ways do you provide for users to request that their data be deleted? | **In the app** (Me → Delete account) **and a web link**: `https://api.tarbaho.com/api/legal/data` |
+| Which ways do you provide for users to request that their data be deleted? | **In the app** (Me → Delete account) **and a web link**: `https://www.tarbaho.com/data` |
 | Shared with third parties? | **No** for every type. Firebase and Azure are service providers acting for us, and two users seeing each other's number after a pick is a user's own choice; Play does not count either as sharing |
 
 **Data collected** (none is sold; none is used for advertising or marketing; none is processed only ephemerally):
@@ -90,11 +90,11 @@ Checked against build `0.1.0` (the beta APK of CI run 29 and the prod AAB of run
 | Personal info → **Email address** | Yes | Optional (Google sign-in only) | Account management |
 | Personal info → **User IDs** | Yes | Required (the sign-in account id; also on our own usage counts, §3.3 of the policy) | App functionality, Analytics, Account management, Fraud prevention, security, and compliance |
 | Personal info → **Phone number** | Yes | Optional (workers need one to publish; customers may skip) | Account management, Fraud prevention, security, and compliance, App functionality |
-| Personal info → **Other info** | Yes | Optional (badge proofs: ID number, name and expiry read from a government ID; income goal) | Fraud prevention, security, and compliance, App functionality |
+| Personal info → **Other info** | Yes | Optional (badge proofs: ID number, name and expiry read from a government ID) | Fraud prevention, security, and compliance, App functionality |
 | Messages → **Other in-app messages** | Yes | Optional (chat) | App functionality, Fraud prevention, security, and compliance (staff read a chat only when it is reported) |
 | Photos and videos → **Photos** | Yes | Optional (profile and work photos, post photos, badge proofs) | App functionality, Fraud prevention, security, and compliance |
-| App activity → **App interactions** | Yes | Required (a worker's last-active time, for "active recently"; our own counts of sign-ups, posts, picks, finished jobs, published listings, reports and blocks) | App functionality, Analytics |
-| App activity → **In-app search history** | Yes | Required (each search's trade, town, typed words with numbers and emails taken out, and result count, uploaded later; kept 12 months) | Analytics |
+| App activity → **App interactions** | Yes | Required (a worker's last-active time, for "active recently"; our own counts of sign-ups, posts, picks, finished jobs, published listings, reports and blocks; which sign-up step was reached and when the post form was opened) | App functionality, Analytics |
+| App activity → **In-app search history** | Yes | Required (each search's trade, job, town, typed words with numbers and emails taken out, and result count, uploaded later; kept 12 months) | Analytics |
 | App activity → **Other user-generated content** | Yes | Optional (reviews, posts, offers, feature suggestions, "Others" text, reports) | App functionality |
 | App info and performance → **Crash logs** | Yes | Optional (Me → Send error reports) | Analytics |
 | App info and performance → **Diagnostics** | Yes | Optional (same switch) | Analytics |

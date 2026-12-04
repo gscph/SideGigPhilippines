@@ -17,7 +17,7 @@ The architecture rule (ports & adapters, no vendor lock-in) is in `CLAUDE.md`. T
 | Store | `SideGigPh.AzureSQL/<Thing>Store.cs` | The data rules: validation, who may write what, anti-fraud. Takes the caller's uid, never trusts an id in the body. Answers with `SideGigPh.Contracts` records or an outcome enum. Multi-row writes go through `db.InTransactionAsync` (retry-safe). A unique-key race is caught with `SqlErrors.Violates(ex, Constraints.X)`. Register it in `AddSideGigPhSql`. |
 | Contract | `SideGigPh.Contracts/ApiContracts.cs` + `ApiJson.cs` | `sealed record`s with camelCase JSON. Enums go over the wire as strings (`Wire.*`), errors as `ApiErrors.*`. **Every new type, and every `List<T>` of it, needs a `[JsonSerializable]` line in `ApiJson`**, because the phone needs source-generated JSON to be trim-safe. |
 | Function | `SideGigPh.Api/<Thing>Functions.cs` | `AuthorizationLevel.Anonymous`. The first line is `auth.GetUidAsync` / `GetCallerAsync` (it also gives the token's verified `PhoneNumber`), and `401` without it. Read bodies with `ApiResults.ReadAsync<T>`. Map outcomes to status codes and `ApiError`. A caller's own data goes under `…/me` or `…/mine` routes. |
-| App adapter | `SideGigPh.Maui/Services/Api/Api<Thing>Repository.cs` + `ApiMapping.cs` | Uses `ApiClient`. Reads go through `api.ReadAsync(…, fallback, what)`: a failure is logged and shows as empty. Writes throw after logging (`api.EnsureWritten`), and the pages show "didn't send / didn't publish". Map contracts ↔ `Models/` only in `ApiMapping`. Register it in `AddSideGigPhApi`. |
+| App adapter | `SideGigPh.Maui/Services/Api/Api<Thing>Repository.cs` + `ApiMapping.cs` | Uses `ApiClient`. Reads go through `api.ReadAsync(…, fallback, what)`: a failure is logged and shows as empty. Writes throw after logging (`api.EnsureWrittenAsync`), and the pages show "didn't send / didn't publish". Map contracts ↔ `Models/` only in `ApiMapping`. Register it in `AddSideGigPhApi`. |
 | Port + model | `SideGigPh.Maui/Services/I<Thing>Repository.cs`, `Models/` | Async, intent-named methods with documented ordering ("newest first"). Return what a screen needs in one call, so the API answers with one query. Models never see contract or EF types. |
 | Business logic | `Services/` (`ProWorkspace`, `SeekerWorkspace`, `Services/Search/`) | **Ports only.** Pages call these, not repositories. Raise `Changed` after a save. |
 
@@ -33,7 +33,7 @@ Device adapters (files, photo picker, dialer) are another kind of adapter. A gen
 6. Add the port method, model, adapter method and mapping. Register a new adapter in `AddSideGigPhApi`.
 7. Add the state and actions to the workspace.
 8. Update `docs/architecture.md` (Key Ports), `CLAUDE.md` (its Architecture map line, and the schema notes if a table changed) and `docs/data-model.md`.
-9. Run the new SQL against the database (portal Query editor) **before** deploying the API that needs it.
+9. Add the script to `SchemaScripts.Required`; after the merge the owner runs *Deploy API*, which runs `database.yml` first (see `db-migration`). Say in the PR which scripts it will run.
 
 ## Ids
 
@@ -41,7 +41,7 @@ A signed-in person's id is their Firebase uid: `ProWorkspace.MyId` (also the lis
 
 ## Anti-fraud rules are enforced in the database and the store
 
-- **One number, one listing:** `UQ_Professionals_MobileNumber`. The listing's number is the token's `phone_number`, so publishing needs a verified phone (`403 phone-required`). A clash gives `409 phone-taken` → `PublishResult.PhoneTaken`.
+- **One number, one listing:** `UQ_Professionals_MobileNumber`. The listing's number is the token's `phone_number`, so publishing needs a verified phone (`403 phone-required`). The account whose token carries the verified number holds it: on publish another account still showing it loses it (listing down, profile number cleared). `409 phone-taken` → `PublishResult.PhoneTaken` remains only for a concurrent unique-key race.
 - **Photo ids:** every upload gets a new random id (no duplicate-photo check). `PK_ProfessionalWorkPhotos` (global) and `UX_Professionals_ProfilePhoto` still stop two listings sharing one id, which only a copied id can do (`409 photo-in-use`).
 
 ## Gotchas

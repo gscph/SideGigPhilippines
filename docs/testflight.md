@@ -5,8 +5,7 @@ manual only), signed for the App Store and uploaded to TestFlight. Nobody needs 
 
 - **Version:** the same `major.minor.patch` as Android (`.github/scripts/app-version.sh`). The iOS build number
   (`CFBundleVersion`) is this workflow's own run number, so it goes up with every run as App Store Connect requires.
-- **Cost:** the repo is private, so macOS minutes count 10x against the free Actions minutes (about 200 macOS minutes
-  a month on the free plan). One build takes about 20-30 minutes. Untick *upload* to build an `.ipa` without sending it.
+- **Cost:** the repo is public, so standard macOS runner minutes are free. One build takes about 20-30 minutes. Untick *upload* to build an `.ipa` without sending it.
 - **Pinned .NET:** GitHub's Mac images lag Apple (no Xcode 27 yet), and the newest .NET iOS workload needs Xcode 27,
   so the workflow pins the .NET 10.0.4xx SDK (the image's default `dotnet` is .NET 11) and workload set `10.0.401`
   (iOS 26.5, MAUI 10.0.20, built with Xcode 26.6) in a `global.json` written for the run only (`DOTNET_SDK`, `WORKLOAD_VERSION` in

@@ -9,7 +9,7 @@ Firebase is SideGigPh's **sign-in provider** (phone SMS code + Google), behind t
 ## First time (Firebase console)
 
 1. Put the project on the **Blaze** plan (SMS sign-in needs it).
-2. **Authentication → Sign-in method:** turn on **Phone** and **Google**.
+2. **Authentication → Sign-in method:** turn on **Phone**, **Google** and **Apple** (iOS).
 3. **Project settings → Your apps → Android** (package `com.tarbaho.app`, App ID `1:742654871295:android:dabafefa22ac5c58b26eca`): add the shared dev key's SHA-1 and SHA-256 (see [`docs/android-signing.md`](../docs/android-signing.md)), then download `google-services.json` into `SideGigPh.Maui/Platforms/Android/` (git-ignored). iOS: `GoogleService-Info.plist` into `Platforms/iOS/`.
 4. Paste `cloudshell-auth.sh` into Cloud Shell.
 5. The API needs the project id: the Function App setting `FirebaseProjectId` (`sidegigphilippines`).
@@ -27,7 +27,7 @@ Read the real error: `adb logcat | grep -E "FirebaseAuth|SideGigPh"`. Authentica
 
 ## Notifications (Cloud Messaging)
 
-The API sends a notification when someone gets a chat message ([`docs/data-model.md`](../docs/data-model.md) §6.1). It needs:
+The API sends a notification when someone gets a chat message, a new job post near a worker, or an offer on a household's post ([`docs/data-model.md`](../docs/data-model.md) §6.1). It needs:
 
 1. **The API's key to send:** Firebase console → Project settings → **Service accounts** → **Generate new private key** (a JSON file). Put the **whole JSON** in the Function App setting **`FirebaseServiceAccount`** (Azure portal → Function App → Environment variables), then delete the file. It's a secret: never in the phone app or git. Without it messages still send and the API logs "Push not sent".
 2. **Android:** nothing more. Cloud Messaging is on by default and uses the same `google-services.json`.

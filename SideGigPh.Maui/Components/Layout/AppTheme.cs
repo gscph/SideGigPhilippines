@@ -1,4 +1,4 @@
-using MudBlazor;
+﻿using MudBlazor;
 using SideGigPh.Maui.Services.Diagnostics;
 
 namespace SideGigPh.Maui.Components.Layout;
@@ -47,24 +47,27 @@ public static class AppTheme
     /// and Platforms/Android/Resources/drawable/ic_notification.xml.</summary>
     private const string Logo = "<path d=\"M4.08 3.6H13.2L11.76 7.92H2.64Z\" /><path fill-opacity=\"0.78\" d=\"M13.2 3.6H21.36L19.92 7.92H11.76Z\" /><path fill-opacity=\"0.62\" d=\"M10.32 7.92H15.12L11.76 20.4H6.96Z\" /><path d=\"M10.32 7.92H15.12L13.68 10.8Z\" />";
 
-    /// <summary>
-    /// The public legal pages (privacy policy, terms, data and account deletion), served by the API's one public HTML
-    /// route (<c>GET legal/{page}</c>, from <c>docs/legal/</c>). The same addresses go in Play Console and App Store Connect.
-    /// </summary>
-    public static readonly LegalLinks Legal = new(
-        PrivacyUrl: MauiProgram.ApiUrl + "legal/privacy",
-        TermsUrl: MauiProgram.ApiUrl + "legal/terms",
-        DataUrl: MauiProgram.ApiUrl + "legal/data");
+    /// <summary>The website (landing page, SideGigPh.FrontDoor), canonical host: it also serves the text pages below.</summary>
+    private const string Website = "https://www.tarbaho.com/";
 
     /// <summary>
-    /// The Me page's "About Tarbaho" rows: the help page (<c>GET legal/help</c>, <c>docs/legal/help.md</c>), and what the
+    /// The public legal pages (privacy policy, terms, data and account deletion) on the website (<c>docs/legal/</c>, the
+    /// site's <c>DocumentView</c>). The same addresses go in Play Console, App Store Connect and Firebase.
+    /// </summary>
+    public static readonly LegalLinks Legal = new(
+        PrivacyUrl: Website + "privacy",
+        TermsUrl: Website + "terms",
+        DataUrl: Website + "data");
+
+    /// <summary>
+    /// The Me page's "About Tarbaho" rows: the help page (<c>docs/legal/help.md</c> on the website), and what the
     /// share sheet sends (a line and the landing page, which links the stores). Rating opens the Play Store (Android).
     /// </summary>
     public static readonly AboutLinks About = new(
-        HelpUrl: MauiProgram.ApiUrl + "legal/help",
+        HelpUrl: Website + "help",
         ShareText: new LocalizedText(
-            "Find a skilled Kuya or Ate near you in Angono, Antipolo and Taytay, with the price shown first. Try Tarbaho: https://www.tarbaho.com",
-            "Maghanap ng skilled na Kuya o Ate malapit sa'yo sa Angono, Antipolo at Taytay, kita agad ang presyo. Subukan ang Tarbaho: https://www.tarbaho.com"));
+            "Find a skilled Kuya or Ate near you in Angono, Antipolo and Taytay, with the price shown first. Try Tarbaho: " + Website,
+            "Maghanap ng skilled na Kuya o Ate malapit sa'yo sa Angono, Antipolo at Taytay, kita agad ang presyo. Subukan ang Tarbaho: " + Website));
 
     public static AppBrand Brand { get; } = new(
         "Tarbaho",

@@ -86,7 +86,7 @@ public class MeetLocationTests
         MapLinks.IsFrame(new Uri(MapLinks.Frame(new GeoPoint(14.529123, 121.15)))).Should().BeTrue();
         MapLinks.IsFrame(new Uri(MapLinks.Web(new GeoPoint(14.529123, 121.15)))).Should().BeFalse();
         MapLinks.IsFrame(new Uri("https://www.openstreetmap.org/")).Should().BeFalse();
-        MapLinks.IsFrame(new Uri("https://api.tarbaho.com/api/legal/privacy")).Should().BeFalse();
+        MapLinks.IsFrame(new Uri("https://www.tarbaho.com/privacy")).Should().BeFalse();
     }
 
     [Fact]

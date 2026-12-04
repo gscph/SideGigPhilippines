@@ -561,6 +561,68 @@ h1:focus {
     bottom: 20px !important;
 }
 
+/* ---------- Text pages (privacy, terms, your data, help: Pages/DocumentPage) ---------- */
+/* The body is HTML made from docs/legal/*.md, so MudBlazor's own classes can't reach it: these style its plain tags. */
+.fd-document {
+    padding-top: 32px !important;
+    padding-bottom: 64px !important;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+
+.fd-document h1 {
+    font-size: 2rem;
+    line-height: 1.25;
+    margin: 0 0 16px;
+}
+
+.fd-document h2 {
+    font-size: 1.35rem;
+    margin: 2rem 0 0.5rem;
+}
+
+.fd-document h3 {
+    font-size: 1.1rem;
+    margin: 1.5rem 0 0.5rem;
+}
+
+.fd-document a {
+    color: var(--mud-palette-primary);
+}
+
+.fd-document table {
+    border-collapse: collapse;
+    display: block;
+    overflow-x: auto;
+    width: 100%;
+    font-size: 0.95rem;
+}
+
+.fd-document th,
+.fd-document td {
+    border: 1px solid var(--mud-palette-lines-default);
+    padding: 8px;
+    text-align: left;
+    vertical-align: top;
+}
+
+.fd-document th {
+    background: var(--mud-palette-background-gray);
+}
+
+.fd-document blockquote {
+    margin: 1rem 0;
+    padding: 8px 16px;
+    border-left: 4px solid var(--mud-palette-primary);
+    background: var(--mud-palette-background-gray);
+}
+
+.fd-document hr {
+    border: 0;
+    border-top: 1px solid var(--mud-palette-lines-default);
+    margin: 2rem 0;
+}
+
 /* ---------- Blazor's own error strip ---------- */
 .fd-error {
     display: none;

@@ -22,11 +22,11 @@ Only when the change touches UI. Check with `gh pr diff <n> --name-only` (or `gi
 - The same job uses the same component everywhere: `InterviewStep`, `SheetPage`, `MenuRow`, `EmptyState`, `ChoiceTiles`, `ProCard`, `ResultRow`, `DetailRow`… A new one-off that copies an existing pattern is a finding.
 - Same spacing, corner radius (8px buttons, 12px fields and tiles), type sizes (`Typo.h4` page titles, `app-question` for questions), field style (`Variant.Filled` + `app-field`), button styles (`app-button-ink`, `app-link-button`).
 - Same words for the same thing (Copy.cs pairs reused, `CommonCopy` for Back / Next / Cancel), both English and Taglish present.
-- Empty, loading, offline and error states look like the rest of the app (`EmptyState` with `OnRetry`, the busy splash, "No internet" + Try again).
+- Empty, loading, offline and error states look like the rest of the app (`EmptyState` with `OnRetry`, MudSkeleton placeholders shaped like the content, `BusyText` in a tapped button, "No internet" + Try again).
 
 ## 2. Aligned with the Tarbaho brand
 
-- Colors only through MudBlazor `Color` and `var(--mud-palette-…)`, never hex. The 60/30/10 rule: white surfaces, ink `#222222`, purple `#5B2A86` accent. The fixed exceptions are used only for their job: gold stars, green money and done checks, blue for a fully set-up worker profile only, amber for the badge nudge only. No other blue.
+- Colors only through MudBlazor `Color` and `var(--mud-palette-…)`, never hex. The 60/30/10 rule: white surfaces, ink `#222222`, purple `#5B2A86` accent. The fixed exceptions are used only for their job: gold stars, green money and done checks, blue (`Color.Tertiary`) only for verified: approved badges and the Verified icon on the profile level and full parts, amber for the badge nudge only. No other blue.
 - **One filled button per card or screen**; every other action outlined ink or a link.
 - Flat (shadows only on `app-raised`), DM Sans, the Folded T logo unchanged.
 - Pictures are the app's own SVGs in the house look (48 box, 2.5 ink outlines, `#E9DFF3` tint, one purple detail) through `AppImages`, never emoji.

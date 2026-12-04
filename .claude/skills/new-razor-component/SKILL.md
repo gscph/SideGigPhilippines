@@ -9,7 +9,7 @@ Work through these in order. Each step points to the repo's existing pattern.
 
 ## 1. Decide where it goes
 
-- **Feature component** (used by one feature): `SideGigPh.Maui/Components/<Feature>/` — `Onboarding`, `Professional`, `Seeker`, `Search`, `Inbox`, `Auth`. Namespace = `SideGigPh.Maui.Components.<Feature>`. A new feature folder needs its `@using` in `Components/_Imports.razor`.
+- **Feature component** (used by one feature): `SideGigPh.Maui/Components/<Feature>/` — `Onboarding`, `Professional`, `Seeker`, `Search`, `Inbox`, `Chats`, `JobPosts`, `Feedback`, `Safety`, `Admin` (the sign-in screens are in the skeleton). Namespace = `SideGigPh.Maui.Components.<Feature>`. A new feature folder needs its `@using` in `Components/_Imports.razor`.
 - **Skeleton component** (any product would use it unchanged, no SideGigPh words): `MobileAppTheme/Components/Shared/` (namespace `MobileAppTheme.Components.Shared`, imported everywhere). **Load the `mobile-app-theme` skill first**: it has the rules (no app references, `CommonCopy` not `Copy`, domain data via parameters) and `skeleton-check.sh`. When unsure, start in the app and promote later.
 - **App-generic component** (used by two or more SideGigPh features, tied to its domain): `SideGigPh.Maui/Components/Shared/` (namespace `SideGigPh.Maui.Components.Shared`). The current lists are in `CLAUDE.md` (Coding Standards → Skeleton vs app vs feature components). **Reuse before creating**: the pro preview and search results both use `ProCard`; both homes use the skeleton's `HomeSection`; the card and the public profile both use `ListingFacts` + `ServiceChips`.
 - **App frame or layout**: the skeleton's `MobileAppTheme/Components/Layout/` (`MainLayout`, `AppShell`, `AppTopBar`, `AppBottomNav`, `AppTab`). SideGigPh's brand (`AppTheme.cs`) and its side layouts (`ProLayout`, `SeekerLayout`) stay in the app.
@@ -63,7 +63,7 @@ Conventions:
 ## 3. Pages, routes and the app shell
 
 - `@page "/route"` at the top of the `.razor`. Exactly one `MudText … HtmlTag="h1"` per page (`FocusOnNavigate` focuses it).
-- **Interview / onboarding pages**: `InterviewStep` inside `MudContainer MaxWidth.Small`, one URL per step (`/start/pro/{Step:int?}`), save before navigating forward (see `add-interview-step`). No auth gates in the flow; the owner is still designing that.
+- **Interview / onboarding pages**: `InterviewStep` inside `MudContainer MaxWidth.Small`, one URL per step (`/start/pro/{Step:int?}`), save before navigating forward (see `add-interview-step`). Sign-in comes before the interview (`SignInGate`); don't add auth steps beyond `ProStep.Number`.
 - **Signed-in pages** sit inside the shared `AppShell` (brand bar + avatar, content, bottom tabs) via `@layout ProLayout` or `@layout SeekerLayout`. Don't add your own `MudContainer`; the shell provides it.
   - Add the route to `ProRoutes` / `SeekerRoutes` and link through it (`Href="@SeekerRoutes.Thread(id)"`), never a literal path.
   - A new **tab** is an `AppTab` in that layout's `Tabs` (icon, label from `Copy`, optional `Badge`, `MatchPrefix: true` if it has sub-pages like `/inbox/{id}`). Keep 3–4 tabs; put a sub-page under its tab's route (`/me/reviews`, `/seeker/search`) with `MatchPrefix: true` so the tab stays lit.
@@ -74,11 +74,11 @@ Conventions:
 
 ## 4. Markup: MudBlazor only
 
-Follow the `mudblazor-ui` skill: `MudStack` for layout, `MudText` for text, theme `Color`s only (`Primary` brand blue, `Secondary` helper slate, `Dark` ink, `Success` "fits budget" green), no raw HTML, no `.razor.css`, gaps in `app.css`, verify unfamiliar parameters with its `mud-api.sh`. Mobile-first: big tap targets (`Size.Large`, `FullWidth="true"`) for answers and primary actions.
+Follow the `mudblazor-ui` skill: `MudStack` for layout, `MudText` for text, theme `Color`s only (`Primary` brand purple, `Secondary` muted gray helper text, `Dark` ink, `Success` money green, `Tertiary` verified blue only), no raw HTML, no `.razor.css`, gaps in `app.css`, verify unfamiliar parameters with its `mud-api.sh`. Mobile-first: big tap targets (`Size.Large`, `FullWidth="true"`) for answers and primary actions.
 
 ## 5. Every user-facing string is bilingual
 
-Add `LocalizedText` pairs to `Services/Localization/Copy.cs` under the matching `// --- Section ---` comment; render with `@T.Get(Copy.X)` / `@T.Format(Copy.X, arg)`. Generic words the skeleton already has (Back, Next, Cancel, Start over, Language, relative times) come from `CommonCopy`; don't duplicate them in `Copy`. Skeleton components use `CommonCopy` only. Answer lists belong in `ReferenceData.cs`. Follow the `taglish-copy` skill (plain words, numbers and ₱ doing the work, everyday Taglish) and run its `copy-check.sh`.
+Add `LocalizedText` pairs to `Services/Localization/Copy.cs` under the matching `// --- Section ---` comment; render with `@T.Get(Copy.X)` / `@T.Format(Copy.X, arg)`. Generic words the skeleton already has (Back, Next, Cancel, Close, Language, relative times) come from `CommonCopy`; don't duplicate them in `Copy`. Skeleton components use `CommonCopy` only. Answer lists belong in `ReferenceData.cs`. Follow CLAUDE.md's Bilingual copy rules (plain words, numbers and ₱ doing the work, everyday Taglish).
 
 ## 6. Razor and C# gotchas seen in this repo
 
@@ -97,7 +97,6 @@ Add `LocalizedText` pairs to `Services/Localization/Copy.cs` under the matching 
 - Run the checks:
   ```bash
   bash .claude/skills/new-razor-component/scripts/ui-lint.sh          # raw HTML, hex, literal text, h1 per page
-  bash .claude/skills/taglish-copy/scripts/copy-check.sh              # Copy keys missing / unused
   bash .claude/skills/mobile-app-theme/scripts/skeleton-check.sh      # when you touched MobileAppTheme/ or CommonCopy
   ```
 - Compile with the `build-check` skill (a throwaway copy). **Never build or deploy in the repo folder from the CLI**: the user deploys from Visual Studio, and concurrent builds cause locks and "emulator not ready".

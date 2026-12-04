@@ -84,11 +84,5 @@ rm -rf SideGigPh.Maui/obj/Debug/net10.0-android SideGigPh.Maui/bin/Debug/net10.0
 ```
 If files remain, something still has them open — close VS / stop the app.
 
-## Verifying a build via CLI (only when VS is closed)
-Don't mask the exit code through a pipe (`| tail` swallows `dotnet`'s failure). Capture it and
-grep the summary:
-```bash
-dotnet build SideGigPh.Maui/SideGigPh.Maui.csproj -f net10.0-android -c Debug > build.log 2>&1
-echo "EXIT=$?"; grep -E "error |Build succeeded|Build FAILED| Error\(s\)" build.log
-```
-Run long builds in the background and read the log when notified.
+## Verifying a build from the CLI
+Use the `build-check` skill (`bash .claude/skills/build-check/scripts/build-check.sh --app`): it builds in a throwaway copy and reports the exit code. Never `dotnet build` in the repo folder.

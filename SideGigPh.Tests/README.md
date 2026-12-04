@@ -50,7 +50,7 @@ SideGigPh.Tests/
 │   ├── Chats/            messages, calls and the unread badge on both sides; money maths
 │   ├── Reviews/          only contacted workers can be reviewed, 1–5 stars, a new review replaces the old
 │   ├── Photos/           picking and uploading photos (every failure shows a notice), server photo processing
-│   ├── Account/          language, saved profile, Start over deletes everything, where sign-in lands
+│   ├── Account/          language, saved profile, switching sides, Delete account, where sign-in lands
 │   ├── PhoneNumbers/     every way Filipinos type a mobile number becomes +639…, and the server accepts it
 │   ├── Adapters/         the app's HTTP layer: sends the token, reads every server answer, works offline,
 │   │                     caches; the server's crash answers
@@ -60,7 +60,7 @@ SideGigPh.Tests/
 ├── Integration/          the real API functions + a real SQL Server database + the app's real adapters, wired together
 │   ├── WorkerToCustomerTests   publish → search → message → reply → review, end to end
 │   ├── PublishingRulesTests    anti-fraud rules enforced by the server and database
-│   ├── PhotosAndAccountTests   uploads (hash, owner, duplicates), profile, Start over
+│   ├── PhotosAndAccountTests   uploads (re-encoded, owner, the same photo twice is two photos, selfies checked not re-encoded), profile, account data removal, reinstall restore
 │   ├── ApiWiringTests          every route exists, sign-in required, privacy of chats, clear error codes
 │   ├── ServerRefusalTests      bad or repeated requests, races, photo container setup
 │   └── Support/                the in-memory API host, test database, test sign-in tokens, a phone per test person

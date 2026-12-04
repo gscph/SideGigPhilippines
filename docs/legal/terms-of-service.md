@@ -1,6 +1,6 @@
 # Tarbaho Terms of Service
 
-**Effective date:** November 14, 2026 · **Last updated:** November 25, 2026
+**Effective date:** November 14, 2026 · **Last updated:** December 4, 2026
 
 ---
 
@@ -9,8 +9,9 @@
 - **Directory lang kami, parang Yellow Pages.** Tinutulungan ka naming mahanap ang Skilled Worker o ang customer.
   **Hindi kami employer, agency, o contractor** ng kahit sino. Hindi kami kasali sa usapan, bayaran, o trabaho ninyo.
 - **Kayo ang nag-uusap at nagkakasundo** sa presyo, oras at gagawin. Kayo ang responsable sa trabaho at sa bayad.
-- **Hindi namin ginagarantiya** ang galing, ugali, lisensya o kaligtasan ng kahit sinong user. Ang "verified" ay
-  **phone number lang** ang ibig sabihin.
+- **Hindi namin ginagarantiya** ang galing, ugali, lisensya o kaligtasan ng kahit sinong user. Ang "phone number
+  verified" ay number lang ang ibig sabihin. Ang badge (ID, NBI o police clearance) ay tiningnan lang ng tao sa
+  Tarbaho ang dokumento: hindi namin ginagarantiya ang worker.
 - **Libre ang app.** Wala kaming komisyon.
 - **Patas na presyo.** Ang Skilled Worker ay hindi nag-o-overcharge, at ang offer niya ay presyong tutuparin niya:
   bawal ang fake na murang offer na tataasan pala.
@@ -170,7 +171,7 @@ agencies as described in our Privacy Policy.
 
 ## 9. Reviews
 
-Customers may review a Skilled Worker 24 hours after starting a chat with them. Reviews must be honest, about a real
+Customers may review a Skilled Worker 24 hours after starting a chat with them, or right away once both marked a picked job done; after such a job the Skilled Worker may also rate the Customer. Those reviews stay hidden until both have reviewed or 14 days pass, and once shown they can no longer be changed. Reviews must be honest, about a real
 experience, and follow §7. Reviews are the opinions of the users who wrote them, not ours. We do not edit reviews,
 and we remove one only if it breaks these Terms or the law, or a court or competent agency orders it. A Skilled
 Worker can report a review they believe is false.
@@ -261,7 +262,7 @@ and 19 survive.
 
 ## 18. Changes
 
-We may update these Terms. We will post the new version in the App and at https://api.tarbaho.com/api/legal/terms and change the "Last updated"
+We may update these Terms. We will post the new version in the App and at https://www.tarbaho.com/terms and change the "Last updated"
 date. For material changes, we will notify you in the App at least **15 days** before they take effect. If you keep
 using the App after that date, you accept the new Terms; if you don't agree, delete your account.
 

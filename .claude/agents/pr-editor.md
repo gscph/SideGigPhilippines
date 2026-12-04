@@ -18,7 +18,7 @@ Read the PR (`gh pr view <n> --json title,body,files,commits,comments`), its dif
 
 ## The description
 
-A plain title (no `feat:` / `fix(scope):` prefix), then:
+A plain title (no `fix(scope):` prefix; keep a `feat:` / `feat!:` prefix unless the PR has the matching `minor` / `major` label, since the version is read from either), then:
 
 ```
 ## In one sentence

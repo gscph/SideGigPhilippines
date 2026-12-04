@@ -16,6 +16,12 @@ The storage account is also the Function App's own storage (its deployment packa
 | `cloudshell-setup.sh` | Paste into **Azure Cloud Shell** (https://shell.azure.com, Bash). Creates the resource group, the storage account and its `photos` container and the Function App, and puts the storage connection string into the Function App's settings. Safe to run again. It doesn't create the database (see Azure SQL below). |
 | `cloudshell-github-deploy.sh` | Paste the same way, once: lets the GitHub workflow deploy `SideGigPh.Api` as a managed identity (no publish profile). See Deploy from GitHub below. |
 | `cloudshell-verify.sh` | A read-only check, pasted the same way, after publishing `SideGigPh.Api`: storage, public photo URLs, settings present, and that the API answers. Prints PASS / FAIL with what to do. |
+| `cloudshell-document-intelligence.sh` | Creates Azure AI Document Intelligence (free tier) for the AI-assisted ID check and puts `DocumentIntelligenceEndpoint` / `DocumentIntelligenceKey` into the Function App's settings. Safe to run again. |
+| `cloudshell-landing-cors.sh` | Lets the landing page (tarbaho.com) call the live API (CORS for its addresses). |
+| `cloudshell-operator-cors.sh` | Lets a **local** run of the operator site call the live API (never `*`; the deployed site needs no CORS). |
+| `delete-user.sql` | Wipes one person's data by Firebase uid, the same rows the app's Delete account removes (Query editor or SSMS). |
+| `wipe-user-data.sql` | Empties every user-data table for a clean start before launch, keeping the trades, jobs, towns and schema (`WipeUserDataTests`). |
+| `cloudshell-wipe-photos.sh` | Deletes every stored photo, after `wipe-user-data.sql`; asks you to type WIPE first. |
 
 ## The address: api.tarbaho.com
 
@@ -26,7 +32,8 @@ The domain `tarbaho.com` is registered at Cloudflare, which also holds its DNS. 
 - Function App → **Custom domains**: `api.tarbaho.com` with a free **App Service Managed Certificate** (renews itself).
 - Firebase → Authentication → Settings → **Authorized domains**: `api.tarbaho.com` (the operator page's sign-in).
 
-The phone app (`ApiUrl` in `MauiProgram`), the operator page and the legal pages' links all use `api.tarbaho.com`.
+The phone app (`ApiUrl` in `MauiProgram`) and the operator page use `api.tarbaho.com`. The privacy, terms, data and
+help pages are on the website (`www.tarbaho.com/privacy`…); the API's old `legal/…` addresses only redirect there.
 To move the API to another Function App, point the `api` record at it; the app needs no new build.
 
 ## Where the connection strings go
@@ -43,7 +50,7 @@ To see or change them: Azure portal → Function App `SideGigPhApi` → Settings
 - **Never put them in the phone app** (not in `MauiProgram`, `appsettings`, `google-services.json` or any file in `SideGigPh.Maui`). An APK can be unzipped in a minute, and those keys give full control of every photo and every row.
 - **For running `SideGigPh.Api` on your PC:** copy `SideGigPh.Api/local.settings.example.json` to `local.settings.json` (git-ignored; the host only reads that exact name). As copied:
   - `PhotoStorage` is `UseDevelopmentStorage=true`. Photos go to Azurite, the storage emulator Visual Studio starts, and the API creates the `photos` container there itself.
-  - `SqlDatabase` points at SQL Server LocalDB, database `SideGigPh`. Create that database, then run the two scripts below against it.
+  - `SqlDatabase` points at SQL Server LocalDB, database `SideGigPh`. Create that database, then run `001-schema.sql`, the `NNN-schema-*.sql` scripts and `004-config.sql` below against it.
 
   To use the real ones from your PC instead, paste their connection strings into `local.settings.json`, never into the `.example` file.
 - The app only knows the API address (`https://api.tarbaho.com/api/`), which is not a secret. It sends the user's Firebase sign-in token; the API checks the token and holds the keys.
@@ -61,8 +68,8 @@ The schema and sample data are T-SQL scripts in [`SideGigPh.AzureSQL/Sql/`](../S
 
 1. **Create the database** (once): Azure portal → **SQL databases** → Create, in **Southeast Asia** next to the Function App. The serverless General Purpose tier (auto-pause), or the free offer, is plenty for testing. On its server, go to **Networking**: allow Azure services to access the server, and add your own IP so you can use the Query editor.
 2. **Run `001-schema.sql`, then every `NNN-schema-*.sql` in number order** (`005-schema-ranking-signals.sql`, …): database → **Query editor** → sign in → paste the whole file → Run. Each is safe to run again: every step checks first and skips what exists. `SELECT * FROM dbo.SchemaChanges` lists the changes a database already has.
-   Then **run `004-config.sql`** the same way (required): it fills the trades and jobs and the other answer lists (towns, price tiers…) the app shows (`GET config`). Re-run it after you edit it: it updates labels and order, adds new rows, and retires (`IsActive = 0`) any trade or job it no longer lists. Keep `ReferenceData.BuiltInConfig` in the app in step (the integration tests check). Each API instance keeps the config 12 h and phones keep theirs 12 h, so restart the Function App to apply an edit sooner; phones then pick it up within 12 h (unchanged configs cost them no download, by ETag).
-3. **Run `002-seed.sql`** the same way. It adds sample Skilled Workers and reviews, with no chats and no photos, and is safe to run again. Before go-live, run only its `DELETE` block to take the samples out.
+   Then **run `004-config.sql`** the same way (required): it fills the trades and jobs and the other answer lists (towns, barangays, experience, urgencies…) the app shows (`GET config`). Re-run it after you edit it: it updates labels and order, adds new rows, and retires (`IsActive = 0`) any trade or job it no longer lists. A label change is SQL-only; the integration test only checks every id in `ReferenceData.BuiltInConfig` still exists here. Each API instance keeps the config 12 h and phones keep theirs 12 h, so restart the Function App to apply an edit sooner; phones then pick it up within 12 h (unchanged configs cost them no download, by ETag).
+3. **Run `002-seed.sql`** the same way. It adds sample Skilled Workers and reviews, with no chats and no photos, and is safe to run again. Before go-live, run `003-rollback-seed.sql` to take the samples out (or `wipe-user-data.sql` for a clean start).
 4. **Give the API the connection string:** database → **Connection strings** → ADO.NET (SQL authentication). Put the password in. Then go to Function App → Environment variables, add `SqlDatabase` with that value, and Apply. The Function App restarts.
 
    **Better: no password anywhere.**
@@ -159,3 +166,25 @@ Early Access form calls the API, which keeps each sign-up in Azure SQL (`dbo.Ear
 4. Run *Deploy API* (it runs `030-schema-early-access.sql` first), then send yourself a test sign-up and read it:
    `SELECT * FROM dbo.EarlyAccessSignups ORDER BY CreatedAt DESC` (portal Query editor). Someone who asks to be taken
    off the list: `DELETE dbo.EarlyAccessSignups WHERE Email = '…'`.
+
+## Clean start before launch
+
+To launch with an empty app (no testers, sample workers, chats, posts, reviews, reports or error reports), but with
+the trades, jobs, price guides, towns, barangays and answer lists as they are:
+
+1. **Database:** Azure portal → the SQL database → **Query editor** → paste [`wipe-user-data.sql`](wipe-user-data.sql)
+   and run it as it is: a **dry run** that lists every table, its rows and whether it would be emptied or kept. Then
+   set `@Confirm = N'DELETE ALL USER DATA'` and run it again. One transaction: all or nothing. It keeps `Categories`,
+   `Services`, `ConfigOptions`, `Barangays`, `SchemaChanges` and the landing page's `EarlyAccessSignups` (the launch
+   invite list; `@KeepEarlyAccess = 0` empties it too) and empties every other table, including any added later
+   unless it is added to the script's `@Keep` list. Numbered rows start again at 1. Tested by `WipeUserDataTests`.
+2. **Photos:** paste [`cloudshell-wipe-photos.sh`](cloudshell-wipe-photos.sh) into Cloud Shell: it counts the files in
+   `photos` and `verification` and deletes them after you type `WIPE` (the containers stay).
+3. **Sign-in accounts:** Firebase console → Authentication → **Users**: delete the testers (keep the QA test number,
+   docs/play-store.md).
+4. **Phones (required, QA phones too):** every phone that had the app must **reinstall it or clear its data**. A phone
+   keeps its own answers: a worker's phone would still say "live" while the listing is gone from search (Requests
+   shows "publish first", with no Publish button), and saved post ids would point at new people's posts once the
+   numbering starts again at 1. After a reinstall the person signs in and starts the interview again.
+5. Within 30 s the API's search cache is empty too; nothing needs a redeploy.
+
