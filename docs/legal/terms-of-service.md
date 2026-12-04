@@ -9,8 +9,9 @@
 - **Directory lang kami, parang Yellow Pages.** Tinutulungan ka naming mahanap ang Skilled Worker o ang customer.
   **Hindi kami employer, agency, o contractor** ng kahit sino. Hindi kami kasali sa usapan, bayaran, o trabaho ninyo.
 - **Kayo ang nag-uusap at nagkakasundo** sa presyo, oras at gagawin. Kayo ang responsable sa trabaho at sa bayad.
-- **Hindi namin ginagarantiya** ang galing, ugali, lisensya o kaligtasan ng kahit sinong user. Ang "verified" ay
-  **phone number lang** ang ibig sabihin.
+- **Hindi namin ginagarantiya** ang galing, ugali, lisensya o kaligtasan ng kahit sinong user. Ang "phone number
+  verified" ay number lang ang ibig sabihin. Ang badge (ID, NBI o police clearance) ay tiningnan lang ng tao sa
+  Tarbaho ang dokumento: hindi namin ginagarantiya ang worker.
 - **Libre ang app.** Wala kaming komisyon.
 - **Patas na presyo.** Ang Skilled Worker ay hindi nag-o-overcharge, at ang offer niya ay presyong tutuparin niya:
   bawal ang fake na murang offer na tataasan pala.
