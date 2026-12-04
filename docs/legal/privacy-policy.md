@@ -6,7 +6,7 @@
 
 ## Sa madaling salita (In short)
 
-- **Ano ang kinukuha namin:** pangalan mo, mobile number, email (kung Google ang gamit mo), mga sagot mo sa app,
+- **Ano ang kinukuha namin:** pangalan mo, mobile number, email (kung Google o Apple ang gamit mo), mga sagot mo sa app,
   mga photo na ina-upload mo, ang mga chat at review mo. Ang eksaktong location mo, **kapag pinindot mo lang** ang
   "Gamitin ang location ko" (hindi ito nakikita ng iba: bayan at ilang km lang), o kapag customer ka at pinindot mo
   ang "I-send ang location ko" para sa worker na pinili mo (siya lang ang makakakita, at buburahin pag tapos o
@@ -54,14 +54,14 @@ collect data from minors. If you believe a minor has an account, tell us at jcad
 |---|---|---|
 | **Mobile number** (verified by SMS code) | Skilled Workers (needed to publish), and Customers who choose to sign in with their number | Sign-in; anti-fraud rule "one number, one account". Kept private until a Customer picks a Skilled Worker's offer on a post; then the two of them get **Call** and **Text** buttons. The App itself never shows the number, but your phone's own calling or SMS app does once you tap them |
 | **Full name** | Everyone | Shown on your listing, chats and reviews (reviews show a short form, e.g. "Maricel D.") |
-| **Email address and Google profile name** | Only if you sign in with Google | Sign-in |
+| **Email address and name from Google or Apple** (Apple may give a private relay address) | Only if you sign in with Google, or with Apple on iPhone | Sign-in |
 | **Language** (English / Taglish) and **role** (Customer / Skilled Worker) | Everyone | To show the App in your language and the right screens |
 | **Profile photo / selfie** | Skilled Workers (required: a selfie taken with the front camera in the App, never one chosen from the gallery), Customers (optional) | Shown on your listing or chats so the other person knows who they are dealing with |
 | **Listing details**: trade, jobs, towns you serve, years of experience, prices | Skilled Workers | Your public listing and search results |
 | **Work photos** (optional, up to 6) | Skilled Workers who add them | Shown on your listing; a listing with work photos shows higher in search results |
 | **Badge proofs** (optional): a photo of a **government ID** or of an **NBI or police clearance** | Skilled Workers who ask for a badge, and only after ticking the consent box on that screen | To show a badge on your listing ("ID Verified", "NBI / Police Clearance"). These are **sensitive personal information**: see §3.5 |
 | **Job request details**: job, town, how urgent, budget | Customers | To find matching Skilled Workers and to start a chat |
-| **Posts of what you need done** (optional): the kind of work, your description of the problem, your budget, your town and up to 3 photos | Customers who post | To show your post to Skilled Workers of that trade near you. Do not put your address, phone number or anyone's face in the description or photos |
+| **Posts of what you need done** (optional): the kind of work, a short title, your description of the problem, your budget (up to, and optionally from), the day you need it (optional), your town and barangay (optional) and up to 3 photos | Customers who post | To show your post to Skilled Workers of that trade near you. Do not put your address, phone number or anyone's face in the description or photos |
 | **Precise location** (optional, only when you tap **Use my location**): a Skilled Worker's base point, or the place of a Customer's post. Without it we use the middle of your town | Skilled Workers, Customers who post | To match posts with Skilled Workers who travel that far. **Never shown to anyone**: others see only your town and a distance in whole kilometres. Read once, when you tap; never in the background. Deleted with your account |
 | **Exact place for the Skilled Worker you picked** (optional, only when you tap **Send my location** on the picked job in the chat) | Customers who picked an offer | So that Skilled Worker can find your place with Waze or Google Maps. **Only that Skilled Worker sees it**, on a small map in your chat with them. Read once, when you tap; never in the background. **Deleted** when you both mark the job done, when either of you cancels it, or with your account |
 | **The Skilled Worker's own location for "Show how far I am"** | Skilled Workers who were sent a customer's place | To show how far and which way the customer's place is. **Used on the phone only, never sent to us or anyone.** Read only when the worker taps, or by itself while the chat is open if the worker already allowed location |
@@ -70,9 +70,8 @@ collect data from minors. If you believe a minor has an account, tell us at jcad
 | **Reviews** (star rating, comment, the job) | Customers | Shown on the Skilled Worker's listing. Marked "Verified service" when the Customer picked that Skilled Worker's offer on a post and both marked the work done. After such a service, the review is shown only once the Skilled Worker has rated the Customer too, or 14 days after the service, so neither side sees the other's rating first; until then only its writer sees it |
 | **Ratings of Customers** (star rating, optional comment) | Skilled Workers, only after a job both of you marked done | Other Skilled Workers see the Customer's average stars on the Customer's posts (never the comment or who wrote it). A rating counts only once the Customer has reviewed the Skilled Worker too, or 14 days after the service; the Customer sees the stars they got once both have rated |
 | **Done marks** on a picked post | Customers and Skilled Workers | To show completed jobs on the Skilled Worker's listing and to mark reviews as verified |
-| **"Others" text**: the job or trade you typed when it was not on our list | Anyone who types it | To learn which jobs and trades to add. Never shown to other users |
+| **"Others" text**: the job or trade you typed when it was not on our list | Anyone who types it | To learn which jobs and trades to add, and to match you with the right people. **A Skilled Worker's text shows on their public listing** in place of "Others". A Customer's text is used to find matching workers and fills in the first draft of their post, which they can change; it is never shown on its own |
 | **Feature suggestions and votes**: what you write on the "Suggest a feature" board, and which suggestions you vote for | Anyone who uses the board | To learn what to build next. Other users see the suggestion and its number of votes, **never your name or who voted** |
-| **Income goal** (e.g. ₱10,000 a month) | Skilled Workers, optional | To personalise tips in the App. Private |
 | **Reports** about another user (reason, optional note) and the people you **block** | Anyone | To handle complaints and safety issues (we answer reports within 5 business days), and to hide blocked people from each other |
 | **Messages to support** | Anyone | To answer your requests |
 
@@ -179,7 +178,7 @@ Under Sections 12 and 13 of the DPA, we process your data because:
 2. **Our legitimate interests**, balanced against your rights: preventing fraud and fake accounts (one number per
    account), keeping the App safe, ranking search results, fixing errors, improving the
    list of jobs and trades, and counting how the App is used (§3.3).
-3. **Your consent**: optional data (Customer profile photo, income goal), push notifications and error reports.
+3. **Your consent**: optional data (Customer profile photo), push notifications and error reports.
    You can withdraw consent at any time in the App or by emailing us; this does not affect
    what was done before.
 4. **Legal obligations**: answering lawful orders of courts, the NPC, the DTI and law enforcement.
@@ -192,18 +191,18 @@ town, reviews, how fast a Skilled Worker replies, how complete the listing is); 
 
 | What | Who can see it |
 |---|---|
-| A Skilled Worker's **published listing**: name, photo, work photos, trade, jobs, towns, experience, prices, reviews, star rating, badges, "phone number verified" | **Every signed-in user** of the App |
-| A Skilled Worker's or Customer's **mobile number** | **Nobody**, until a Customer picks a Skilled Worker's offer on one of their posts. Then only those two can call or text each other: the App shows a **Call** and a **Text** button, never the number, but the phone's own calling or SMS app shows it when they tap (a Customer who signed in with Google may have none). Before that, you talk only in the App's chat. A block hides it again |
+| A Skilled Worker's **published listing**: name, photo, work photos, trade, jobs, towns, the work they typed under "Others", experience, prices, services done, reviews, star rating, badges, "phone number verified" | **Every signed-in user** of the App |
+| A Skilled Worker's or Customer's **mobile number** | **Nobody**, until a Customer picks a Skilled Worker's offer on one of their posts. Then only those two can call or text each other: the App shows a **Call** and a **Text** button, never the number, but the phone's own calling or SMS app shows it when they tap (a Customer who signed in with Google or Apple may have none). Before that, you talk only in the App's chat. A block hides it again |
 | **Photos** you upload | Stored at a web address that is hard to guess. Anyone who has that address can open the photo, even outside the App |
 | **Chat messages** | The two people in the chat. Our authorised staff may read a chat **only** when one of you reports it, to answer a legal order, or to stop fraud or abuse |
 | **Reviews** | Every signed-in user; the reviewer's name is shortened |
-| **Feature suggestions** (the text and how many votes it has) | Every signed-in user, **without your name**. Who wrote it and who voted: only us |
+| **Feature suggestions** (the text and how many votes it has) | **Anyone**: in the App and on our public ideas page on the web, **without your name**. Who wrote it and who voted: only us |
 | **Your offer on a post** (your price and note) | **Only the customer who posted it**, next to your public listing and a rounded distance from their post (whole kilometres) |
 | **Posts of what you need done** (the work, your description, budget, town and photos) | **Skilled Workers of that trade who are signed in and travel to your area**, with your **town (and barangay, if you picked one) and a rounded distance** (whole kilometres). Never your name, number, address or exact location |
 | **Your exact place**, if you tap **Send my location** after picking an offer | **Only the Skilled Worker you picked**, until the job is done or cancelled; then it is deleted |
 | **Badges** on a listing ("ID Verified", "NBI / Police Clearance") | **Every signed-in user**, as part of the listing |
 | **Badge proofs** (the photo of your ID or clearance, and what was read from an ID) | **Only our authorised checkers**, each look logged. Deleted once checked (§3.5) |
-| Income goal, "Others" text, error reports, email, and references given before November 18, 2026 (§3.4) | **Only us** |
+| A Customer's "Others" text, error reports, email, and references given before November 18, 2026 (§3.4) | **Only us** |
 
 ### Service providers (processors)
 
@@ -212,7 +211,8 @@ terms:
 
 | Provider | What they do | Data | Where |
 |---|---|---|---|
-| **Google Firebase** (Google LLC) | Sign-in (SMS codes, Google sign-in), push notifications | Mobile number, email, name, push token, device info | United States and other Google locations |
+| **Google Firebase** (Google LLC) | Sign-in (SMS codes, Google sign-in, Sign in with Apple), push notifications | Mobile number, email, name, push token, device info | United States and other Google locations |
+| **Apple** (Apple Inc.) | Sign in with Apple (iPhone only) | Your name and email (or Apple's relay address), if you choose it | Their own locations |
 | **Microsoft Azure** (Microsoft Corp.) | Our database, photo storage and server; reading the name, number and expiry from a government ID photo you send for a badge (Azure AI Document Intelligence) | Everything in §3 except Firebase sign-in data, including the Early Access list (§3.6) | Southeast Asia region (Singapore) |
 | **Apple** and **Google** | Deliver push notifications to your phone | Push token, notification text (sender's name and first line of the message; for a post, its budget and first line; for an offer, the Skilled Worker's name and price) | Their own locations |
 
@@ -233,7 +233,7 @@ to establish, exercise or defend legal claims.
 | Account, profile, listing, photos, chats | You delete it or your account |
 | References given before November 18, 2026 (§3.4) | You delete your account, or we delete all of them, whichever comes first |
 | Reviews you **wrote** | You delete your account |
-| Reviews **about** a Skilled Worker | Kept while the Skilled Worker's account exists, even if they unpublish or restart their listing, so reviews can't be wiped. Deleted when the account is deleted |
+| Reviews **about** a Skilled Worker | Kept while the Skilled Worker's account exists, so reviews can't be wiped. Deleted when either account is deleted |
 | Badge proofs (the photo, and what was read from an ID) | **Deleted when the check is done** (normally within 2 days), or when you delete your account if that is sooner |
 | Badges (the result of a check) and the log of who opened or decided a proof | Badges: until you delete your account. The log keeps no document, only who did what and when |
 | "Others" text | Kept, but **unlinked from you** when you delete your account |
@@ -245,7 +245,7 @@ to establish, exercise or defend legal claims.
 | Early Access sign-ups (tarbaho.com) | Until you ask us to take you off the list, or the App is open to everyone in your town, whichever comes first |
 | Reports about a user | Until resolved. If the reporter deletes their account, their name is removed from the report |
 | Blocks | Until either person deletes their account |
-| Push tokens | Until you delete your account, sign out, or the token stops working |
+| Push tokens | Until you delete your account, another account signs in on that phone, or the token stops working |
 | Database backups | Up to **35 days** after deletion, then overwritten |
 | Data we must keep for a legal claim, investigation or legal order | Only as long as needed for that purpose |
 
@@ -286,7 +286,7 @@ ask you to confirm the number with an SMS code. We answer within **5 business da
 ## 9. Deleting your account
 
 - **In the App:** Me → **Delete account** → confirm. This deletes your sign-in account, profile, listing, photos,
-  any references you gave before November 18, 2026, chats (for both people in each chat), reviews you wrote and reviews about you, and your push tokens.
+  any references you gave before November 18, 2026, chats (for both people in each chat), reviews and ratings you wrote and those about you, your posts and their photos, your offers and any location you shared, your badge requests and their proof photos, your blocks (both ways), your votes on suggestions, and your push tokens.
 - **Without the App:** follow the steps at **https://www.tarbaho.com/data** or email jcadiao1102@gmail.com with your mobile number.
   We delete the account within **5 business days**.
 
@@ -297,10 +297,10 @@ kept without anything linking them to you.
 
 | Permission | When | Why | If you say no |
 |---|---|---|---|
-| **Camera** | Skilled Worker setup and the Me page, when you take your selfie | Take your profile photo with the front camera. While the camera is open, the app checks on your phone that a face is inside the oval before the button works; nothing from that check is saved or sent | You can't take the selfie, so you can't publish a listing until you allow it |
-| **Photos / storage** (older Android only) | When you add photos | Choose work photos | You can't add photos from the gallery |
+| **Camera** | When you take your selfie (Skilled Worker setup, Me), and when you photograph an ID or clearance for a badge | Take your profile photo with the front camera (while it is open, the app checks on your phone that a face is inside the oval before the button works; nothing from that check is saved or sent), and a photo of the document with the back camera | You can't take the selfie, so you can't publish a listing; you can't ask for a badge |
+| **Photos / storage** (older Android only) | When you add photos | Choose work photos, photos for a post, or a Customer's profile photo | You can't add photos from the gallery |
 | **Location** (approximate and precise) | Only when you tap **Use my location**, **Send my location** or **Show how far I am**, while the App is open; never in the background | Set a Skilled Worker's base point or the place of a post; send your exact place to the Skilled Worker you picked; show a Skilled Worker how far that place is | We use the middle of your town instead; the Skilled Worker asks for directions in the chat |
-| **Notifications** | After you publish a listing or send your first message, never at first launch | Tell you about new messages | You won't be alerted; messages still arrive in the Inbox |
+| **Notifications** | After you publish a listing, send your first message, or post what you need; never at first launch | Tell you about new messages, new requests near a Skilled Worker, and new offers on your post | You won't be alerted; messages, requests and offers still show in the App |
 
 ## 11. Changes to this Policy
 

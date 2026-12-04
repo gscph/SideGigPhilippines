@@ -46,7 +46,7 @@ support and legal. **Promise:** reports, data requests and deletion-by-email are
 | 5 | **Sign in with Apple** next to Google (Apple 4.8), iOS only | `AppleSignInButton`, `FirebaseIdentityProvider.SignInWithAppleAsync`, `Platforms/iOS/Entitlements.plist` |
 | 6 | ~~Reference consent~~ | **Gone with references** (dropped November 18, 2026): the app no longer asks for third people's details. Rows stored before then are read by nothing and purged by Delete account (Privacy Policy §3.4) |
 | 7 | **Act on reports** within 5 business days | `dbo.Reports` (query below) |
-| 8 | **Public policy pages** | The API route above |
+| 8 | **Public policy pages** | The website pages above (`SideGigPh.FrontDoor` `/privacy|terms|data|help`); the API's `GET legal/{page}` only redirects (`LegalFunctions`) |
 
 ### Reading and closing reports
 
@@ -64,20 +64,19 @@ UPDATE dbo.Reports SET Status = 'dismissed', ResolvedAt = SYSDATETIMEOFFSET() WH
 
 ## Still to do (you)
 
-1. **Run `SideGigPh.AzureSQL/Sql/011-schema-safety.sql` on the live database** (portal → Query editor) **before**
-   pushing this API: the new API reads `Reports` and `Blocks` on every search.
-2. **`FirebaseServiceAccount` on the Function App** (already used for notifications): without it the server can't
+1. **`FirebaseServiceAccount` on the Function App** (already used for notifications): without it the server can't
    delete Firebase accounts and the phone does it, which Firebase may refuse for an old sign-in.
-3. **Sign in with Apple setup:** Apple Developer → the App ID → enable *Sign in with Apple*, regenerate the
+2. **Sign in with Apple setup:** Apple Developer → the App ID → enable *Sign in with Apple*, regenerate the
    provisioning profile; Firebase console → Authentication → Sign-in method → enable **Apple**. Build iOS on a Mac
    (it can't be compile-checked on Windows).
-4. **Store forms** (answers below), the support email on both listings, a **review test account** (Firebase →
+3. **Store forms** (answers below), the support email on both listings, a **review test account** (Firebase →
    Authentication → Phone → a test number with a fixed code), age rating **18+**.
-5. **A Philippine lawyer's review** of the three pages, especially whether a DOLE license question arises (Labor
+4. **A Philippine lawyer's review** of the four pages, especially whether a DOLE license question arises (Labor
    Code Art. 13(b)) and whether the Internet Transactions Act (RA 11967) needs DTI registration.
-6. If you register a business name with DTI, add it to the operator line in all three pages.
-7. Apple 1.2 also lists "a method for filtering objectionable material": a word filter on chats and reviews would
-   close that fully; reporting and blocking are what reviewers usually check.
+5. If you register a business name with DTI, add it to the operator line in all four pages.
+6. Apple 1.2 also lists "a method for filtering objectionable material": the blocked-words filter covers posts, offers,
+   reviews, ratings and feedback (`SideGigPh.Contracts/Moderation/BlockedWords`); only chats are unfiltered, and
+   reporting and blocking cover them.
 
 ## Store forms
 

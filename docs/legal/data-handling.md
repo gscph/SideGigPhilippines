@@ -13,7 +13,7 @@ and data**, with or without the App.
 |---|---|---|
 | Mobile number | **Private.** Kami lang. Kapag pinili ng customer ang offer ng worker sa post niya, may **Call** at **Text** na sa chat nilang dalawa: hindi ipinapakita ng app ang number, pero makikita ito sa sariling tawag o text app ng phone | Hanggang i-delete mo ang account |
 | Pangalan (Name) | Ang mga kausap mo; lahat ng user kung Skilled Worker ka; maikling pangalan sa review ("Maricel D.") | Hanggang i-delete mo ang account |
-| Email (Google sign-in lang) | Kami lang | Hanggang i-delete mo ang account |
+| Email (Google o Apple sign-in lang) | Kami lang | Hanggang i-delete mo ang account |
 | Profile photo / selfie | Lahat ng user (Skilled Worker); ang kausap mo (Customer) | Hanggang palitan o i-delete mo |
 | Work photos | Lahat ng user | Hanggang tanggalin mo o i-delete ang account |
 | Trabaho, bayan, presyo, experience (Listing) | Lahat ng user, habang naka-publish | Hanggang i-delete mo ang account |
@@ -26,8 +26,8 @@ and data**, with or without the App.
 | Bayan mo | Ginagamit sa search | Hanggang palitan mo |
 | Eksaktong location, **kapag pinindot mo lang** ang "Gamitin ang location ko" | **Walang ibang nakakakita:** bayan at ilang km lang | Hanggang i-delete mo ang account |
 | Lugar mo para sa worker na pinili mo, **kapag pinindot mo lang** ang "I-send ang location ko" | Ang worker na pinili mo lang | **Binubura** kapag tapos o na-cancel ang trabaho |
-| "Others" na tinype mo | Kami lang, pang-statistics | Natatanggal ang pangalan mo kapag nag-delete ka ng account |
-| Feature na sinuggest mo at mga boto mo | Lahat ng naka-sign in, pero walang pangalan mo | Naiiwan ang suggestion na walang pangalan mo; nabubura ang mga boto mo |
+| "Others" na tinype mo | Kung Skilled Worker ka: makikita ng lahat sa listing mo. Kung customer ka: kami lang, pang-match at pang-statistics | Natatanggal ang pangalan mo kapag nag-delete ka ng account |
+| Feature na sinuggest mo at mga boto mo | Lahat ng tao (sa app at sa ideas page sa web), pero walang pangalan mo | Naiiwan ang suggestion na walang pangalan mo; nabubura ang mga boto mo |
 | Error reports | Kami lang. **Walang pangalan, number o account** | 90 araw |
 | Usage counts (mga search mo, hanggang saan ka sa sign-up, mga post at pick) | Kami lang, pang-statistics. Walang pangalan, number o mensahe | 12 buwan; natatanggal ang account ID mo sa mga ito kapag nag-delete ka ng account |
 
@@ -36,9 +36,9 @@ and data**, with or without the App.
 
 ## 2. Where your data is stored
 
-- **Microsoft Azure, Southeast Asia (Singapore):** database, photos, server.
-- **Google Firebase (USA and other Google locations):** sign-in (SMS codes, Google sign-in) and new-message
-  notifications.
+- **Microsoft Azure, Southeast Asia (Singapore):** database, photos, server, and reading a government ID you send for a badge (Azure AI Document Intelligence).
+- **Google Firebase (USA and other Google locations):** sign-in (SMS codes, Google sign-in, Sign in with Apple) and
+  notifications (messages, requests, offers).
 - Everything is sent over encrypted connections (HTTPS). Photos have hidden location data (EXIF/GPS) removed when
   uploaded.
 
