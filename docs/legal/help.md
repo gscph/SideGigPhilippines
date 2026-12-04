@@ -78,7 +78,7 @@ days.
 
 ### How do I delete my account?
 
-Me → **Delete account**. Without the app, see the page "Your data" (Me → Privacy and terms).
+Me → **Delete account**. Without the app, see the page "Your data and deleting your account" (Me → Privacy and terms).
 
 ### Something isn't working
 
