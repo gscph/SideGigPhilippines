@@ -7,12 +7,12 @@
 # What it does:
 #   1. creates a resource group in Southeast Asia (Singapore, closest to the Philippines)
 #   2. creates a storage account and a "photos" container that anyone can read by exact URL
-#      (photo ids are unguessable SHA-256 hashes; nobody can list the container)
+#      (photo ids are new random ids; nobody can list the container)
 #   3. creates the Function App that SideGigPh.Api is published to (Flex Consumption plan)
 #   4. puts the storage CONNECTION STRING into the Function App's settings (PhotoStorage),
 #      so you never copy it by hand and it never goes into the phone app
 #
-# After it: publish SideGigPh.Api from Visual Studio (right-click > Publish > Azure > this app),
+# After it: deploy SideGigPh.Api with GitHub Actions > Deploy API (azure/README.md > Deploy from GitHub),
 # then paste azure/cloudshell-verify.sh.
 #
 # Names marked "globally unique" must be free across all of Azure. If one is taken, change it
@@ -85,16 +85,6 @@ if [ -n "$APP_GROUP" ]; then
   echo "Runtime: $(az functionapp show -g "$APP_GROUP" -n "$FUNCTION_APP" \
     --query "join(' ', [kind, to_string(siteConfig.linuxFxVersion), to_string(functionAppConfig.runtime)])" -o tsv)"
   echo "SideGigPh.Api needs .NET $DOTNET_VERSION isolated on Linux; if the line above says otherwise, publishing will fail."
-  # Publishing replaces EVERY function in the app with SideGigPh.Api's. Show what's there now.
-  others=$(az functionapp function list -g "$APP_GROUP" -n "$FUNCTION_APP" --query "[].name" -o tsv 2>/dev/null \
-    | sed 's|.*/||' | grep -vx -e UploadPhoto -e DeletePhoto)
-  if [ -n "$others" ]; then
-    echo
-    echo "!! WARNING: $FUNCTION_APP already runs other functions:"
-    sed 's/^/     /' <<<"$others"
-    echo "!! Publishing SideGigPh.Api to it DELETES them. Use a separate Function App instead"
-    echo "!! (set FUNCTION_APP at the top to a new name and paste again), unless you mean to replace them."
-  fi
 else
   APP_GROUP="$RESOURCE_GROUP"
   az functionapp create -g "$APP_GROUP" -n "$FUNCTION_APP" --storage-account "$STORAGE_ID" \
@@ -115,6 +105,6 @@ step "Done"
 echo "API address for the app:  https://$HOST/api/"
 echo "Photos are served from:   https://$STORAGE_ACCOUNT.blob.core.windows.net/$CONTAINER/<id>.jpg"
 echo
-echo "Next: Visual Studio > right-click SideGigPh.Api > Publish > Azure > Azure Function App > $FUNCTION_APP."
+echo "Next: GitHub > Actions > Deploy API > Run workflow."
 echo "Then paste azure/cloudshell-verify.sh here."
 SIDEGIGPH_AZURE_SETUP

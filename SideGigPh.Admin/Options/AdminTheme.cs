@@ -15,7 +15,7 @@ public static class AdminTheme
             Primary = "#5B2A86",
             Dark = "#222222",
             TextPrimary = "#222222",
-            Secondary = "#717171",
+            Secondary = "#6a6a6a",
             Success = "#118C4F",
             Warning = "#FFB400",
             Info = "#E8710A",

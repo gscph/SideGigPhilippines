@@ -306,10 +306,6 @@ h1:focus {
     color: var(--mud-palette-primary) !important;
 }
 
-.fd-pill-ghost {
-    border-color: color-mix(in srgb, var(--mud-palette-primary-text) 60%, transparent) !important;
-}
-
 .fd-cta {
     min-height: 48px;
     border-radius: 8px !important;

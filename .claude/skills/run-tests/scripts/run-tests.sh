@@ -40,7 +40,7 @@ for arg in "$@"; do
         since="since the last commit"
       fi
       changed="$( (echo "$committed"; git -C "$repo" diff --name-only HEAD; git -C "$repo" ls-files --others --exclude-standard) | sed '/^$/d' | sort -u)"
-      relevant="$(echo "$changed" | grep -E "$test_relevant" | grep -vE '\.(css|scss|md)$' || true)"
+      relevant="$(echo "$changed" | grep -E "$test_relevant" | awk '!/\.(css|scss)$/ && !(/\.md$/ && !/^docs\/legal\//)' || true)"
       if [ -z "$relevant" ]; then
         echo "No test-relevant change $since (only styling, markup, images or docs): tests skipped."
         exit 0

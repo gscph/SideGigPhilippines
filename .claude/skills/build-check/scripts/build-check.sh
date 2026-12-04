@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # Compile-checks SideGigPh in a throwaway copy, so Visual Studio's open build in the repo is never touched.
 #
-#   build-check.sh            the Android app (SideGigPh.Maui, net10.0-android) and the API (SideGigPh.Api)
+#   build-check.sh            the Android app (SideGigPh.Maui, net10.0-android) and the API (SideGigPh.Api, plus the
+#                             operator site SideGigPh.Admin, which deploy-api.yml ships inside it)
 #   build-check.sh --app      only the Android app
-#   build-check.sh --api      only the API
+#   build-check.sh --api      only the API and the operator site
 #   build-check.sh --site     only the landing page (SideGigPh.FrontDoor, Blazor WebAssembly)
 #
 # The copy lives in $BUILD_COPY (default: $TEMP/sidegigph-build). Source is refreshed on every run (bin/obj are
@@ -24,7 +25,7 @@ esac
 
 mkdir -p "$copy"
 echo "Refreshing the source in $copy ..."
-for project in MobileAppTheme MobileAppTheme.Firebase SideGigPh.Contracts SideGigPh.Maui SideGigPh.AzureSQL SideGigPh.Api SideGigPh.FrontDoor; do
+for project in MobileAppTheme MobileAppTheme.Firebase SideGigPh.Contracts SideGigPh.Maui SideGigPh.AzureSQL SideGigPh.Api SideGigPh.Admin SideGigPh.FrontDoor; do
   # Replace the sources but keep bin/obj for an incremental build.
   find "$copy/$project" -mindepth 1 -maxdepth 1 ! -name bin ! -name obj -exec rm -rf {} + 2>/dev/null
   mkdir -p "$copy/$project"
@@ -32,7 +33,7 @@ for project in MobileAppTheme MobileAppTheme.Firebase SideGigPh.Contracts SideGi
 done
 # The landing page (and the tests) embed the privacy, terms, data and help pages (docs/legal/).
 rm -rf "$copy/docs/legal" && mkdir -p "$copy/docs" && cp -r "$repo/docs/legal" "$copy/docs/"
-# The landing page links the store feature graphic (its Facebook preview) and two phone screenshots (its hero).
+# The landing page links the store feature graphic (its Facebook preview), the developer-page icon and the phone screenshots.
 mkdir -p "$copy/docs/store-assets/phone" && cp "$repo/docs/store-assets/feature-graphic.png" "$repo/docs/store-assets/developer-page-icon.png" "$copy/docs/store-assets/" && cp "$repo"/docs/store-assets/phone/*.png "$copy/docs/store-assets/phone/"
 # The Firebase settings files are git-ignored, so a worktree has none: take them from the main checkout. Without
 # google-services.json the app still builds (the csproj's Condition skips it) but Firebase never starts, and sign-in
@@ -51,6 +52,11 @@ status=0
 if [ "$want_api" = 1 ]; then
   echo "== SideGigPh.Api"
   output="$(cd "$copy/SideGigPh.Api" && dotnet build -nologo -v q 2>&1)"
+  build=$?
+  echo "$output" | grep -E " error |Build succeeded|Time Elapsed" | sort -u
+  [ $build -eq 0 ] || status=1
+  echo "== SideGigPh.Admin"
+  output="$(cd "$copy/SideGigPh.Admin" && dotnet build -nologo -v q 2>&1)"
   build=$?
   echo "$output" | grep -E " error |Build succeeded|Time Elapsed" | sort -u
   [ $build -eq 0 ] || status=1
