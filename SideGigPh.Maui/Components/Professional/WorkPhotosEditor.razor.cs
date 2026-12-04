@@ -14,9 +14,6 @@ public partial class WorkPhotosEditor : ComponentBase
     [Inject] private AppText T { get; set; } = default!;
     [Inject] private IPhotoPicker Picker { get; set; } = default!;
 
-    /// <summary>The gallery changed (a photo added or removed), so the page can update what depends on the count.</summary>
-    [Parameter] public EventCallback OnChanged { get; set; }
-
     private PhotoAddResult? _result;
     private bool _busy;
     private bool _uploading;
@@ -43,13 +40,23 @@ public partial class WorkPhotosEditor : ComponentBase
         {
             _busy = _uploading = false;
         }
-
-        await OnChanged.InvokeAsync();
     }
 
     private async Task RemoveAsync(string photoId)
     {
-        await Workspace.RemoveWorkPhotoAsync(photoId);
-        await OnChanged.InvokeAsync();
+        if (_busy)
+        {
+            return;
+        }
+
+        _busy = true;
+        try
+        {
+            await Workspace.RemoveWorkPhotoAsync(photoId);
+        }
+        finally
+        {
+            _busy = false;
+        }
     }
 }

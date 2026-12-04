@@ -24,14 +24,6 @@ public static class ListingText
             .OfType<CatalogOption>()
             .ToList();
 
-    /// <summary>"Taytay, Angono".</summary>
-    public static string Towns(this AppText text, ProfessionalListing listing) =>
-        string.Join(", ", text.Labels(ReferenceData.Cities, listing.CityIds));
-
-    /// <summary>The jobs' labels; an "Others" job shows what the worker typed for it.</summary>
-    public static IReadOnlyList<string> JobLabels(this AppText text, ProfessionalListing listing) =>
-        text.Jobs(listing).Select(job => job.Label).ToList();
-
     /// <summary>Each job's id (for its picture) and label; an "Others" job shows what the worker typed, an unknown id is skipped.</summary>
     public static IReadOnlyList<(string Id, string Label)> Jobs(this AppText text, ProfessionalListing listing)
     {

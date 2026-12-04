@@ -26,8 +26,7 @@ public class ListingTextTests
 
         text.Trades(Card).Should().Be("Aircon Technician");
         Card.TradeOptions().Select(trade => trade.Id).Should().Equal("aircon"); // the trade badge
-        text.Towns(Card).Should().Be("Taytay, Angono");
-        text.JobLabels(Card).Should().Equal("Aircon cleaning"); // an unknown job id is skipped, not shown blank
+        text.Jobs(Card).Select(job => job.Label).Should().Equal("Aircon cleaning"); // an unknown job id is skipped, not shown blank
         text.Rate(Card).Should().Be("₱1,200 average per service");
         Card.RateLabel().Should().Be("₱1,200");
         text.Experience(Card).Should().Be("Exp: 10+ years");

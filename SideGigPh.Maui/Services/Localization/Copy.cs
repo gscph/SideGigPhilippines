@@ -267,7 +267,6 @@ public static class Copy
     public static readonly LocalizedText RatePerJob = new("{0} average per service", "{0} average per service");
     public static readonly LocalizedText RateNotSet = new("No price yet", "Wala pang price");
     public static readonly LocalizedText ExperienceFact = new("Exp: {0}", "Exp: {0}");
-    public static readonly LocalizedText ServesFact = new("Location: {0}", "Location: {0}");
 
     // --- Professional interview -------------------------------------------
     public static readonly LocalizedText ProSkillsTitle = new("What work do you do?", "Ano'ng work mo?");

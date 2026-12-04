@@ -172,7 +172,7 @@ changing that area.**
   one request per badge), `BadgeText`; the pro's
   pages `ProRoutes.Badges` (`BadgesPage`, a `BadgeRow` per badge with its state) and `ProRoutes.BadgeProof(kind)`
   (`BadgeProofPage`: what to photograph, the photo guide, the unticked consent box, then the camera);
-  Seekers see `BadgeChips` (app-generic, verified-blue outlined chips like Meta's check) on every `ProCard`, a blue `Verified` check after the name on search results (`ResultRow`) and a blue-icon row per badge in the
+  Seekers see `BadgeChips` (app-generic, verified-blue outlined chips like Meta's check) on a post's offers (`ProCard`), a blue `Verified` check after the name on search results (`ResultRow`) and a blue-icon row per badge in the
   profile's "What we checked". **The operator decides in the app:** an account in `AdminUids` (`GET ops/me` →
   `AdminStatusDto`) gets a "Check badge requests" row on either Me page (`Components/Admin/OperatorMenuRow`) to
   `AdminRoutes.Badges` (`BadgeReviewPage`, full screen): one `PendingBadgeCard` per request, oldest first (profile

@@ -23,6 +23,7 @@ public partial class SeekerMePage : ComponentBase
     private bool _saved;
     private PhotoAddResult? _photoResult;
     private bool _busy;
+    private bool _savingName;
 
     // The worker side is set up: a plain switch row; until then the "Become a Skilled Worker" card offers it.
     private bool _workerSetUp;
@@ -42,8 +43,21 @@ public partial class SeekerMePage : ComponentBase
 
     private async Task SaveNameAsync()
     {
-        await Workspace.SetNameAsync(_name);
-        _saved = true;
+        if (_savingName)
+        {
+            return;
+        }
+
+        _savingName = true;
+        try
+        {
+            await Workspace.SetNameAsync(_name);
+            _saved = true;
+        }
+        finally
+        {
+            _savingName = false;
+        }
     }
 
     private async Task ChangePhotoAsync()
