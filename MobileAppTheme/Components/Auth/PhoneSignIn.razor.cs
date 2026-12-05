@@ -53,7 +53,7 @@ public partial class PhoneSignIn : ComponentBase, IDisposable
         get => _phoneNumber;
         set
         {
-            _phoneNumber = value;
+            _phoneNumber = PhoneFormat.Group(value ?? string.Empty);
             _numberIncomplete = false;
         }
     }

@@ -474,3 +474,17 @@ Found on the emulator, signed out: type "0917" and tap Continue (no SMS goes out
   `Onboarding/NumberField.razor(.cs)`.
 - **Handover (next round):** still signed out on the emulator. Ideas: group the phone digits as you type; scan the SMS
   code step and NamePage by code.
+
+## 37. Sign-in: the phone number groups itself as you type
+
+- **Before:** the box showed "09171234567" in one run while its hint read "0917 123 4567"; an 11-digit run is hard to
+  check at a glance, and a slip (one 1 too many) hides in it.
+- **After:** the digits group as they are typed, the way the number is said: "0917 123 4567", "917 123 4567",
+  "+63 917 123 4567". A landline or too many digits stays ungrouped (nothing lost; `TryNormalize` still decides).
+- **Why:** chunking (Miller): people check 4-3-4 at a glance, like Grab's and GCash's number boxes.
+- **Code:** skeleton `IPhoneNumberFormat.Group` (default: as typed), `PhoneSignIn.PhoneNumber` setter; the app's
+  `PhilippineMobile.Group` + `PhilippinePhoneNumberFormat`; tests in `PhilippineMobileTests` (grouping never changes
+  what the number is). Checked on the emulator by typing digit by digit.
+- **Handover (next round):** editing in the middle of the number puts the cursor at the end after the regroup (a
+  re-set value in a WebView input); rare on a phone box, but worth a look if testers mention it. Still signed out on
+  the emulator. Next: the SMS code step and NamePage by code.
