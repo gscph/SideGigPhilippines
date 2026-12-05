@@ -43,9 +43,9 @@
         <GoogleSignInButton OnAuthenticated="HandleAuthenticatedAsync" />
     }
 
-    @if (_error is not null)
+    @if (_error is { } error)
     {
-        <MudAlert Severity="Severity.Error" Variant="Variant.Text" Dense="true" role="alert">@_error</MudAlert>
+        <MudAlert Severity="Severity.Error" Variant="Variant.Text" Dense="true" role="alert">@T.Describe(error)</MudAlert>
     }
 
     @if (_sentTo is null)

@@ -27,7 +27,8 @@ public partial class AuthPage : ComponentBase, IDisposable
     [Inject] private NavigationManager Nav { get; set; } = default!;
     [Inject] private IAppAccount Account { get; set; } = default!;
 
-    private string? _error;
+    // What went wrong, worded when the page draws, so the banner follows a language switch.
+    private AuthError? _error;
     private PhoneSignIn? _phone;
 
     // The number the SMS code went to; while set, the sheet is "Confirm your number" with a back arrow.
@@ -70,7 +71,7 @@ public partial class AuthPage : ComponentBase, IDisposable
     {
         if (Identity.Methods == AuthMethods.None)
         {
-            _error = T.Describe(AuthError.NotAvailable);
+            _error = AuthError.NotAvailable;
             return;
         }
 
@@ -89,7 +90,7 @@ public partial class AuthPage : ComponentBase, IDisposable
             return;
         }
 
-        _error = T.Describe(result.Error);
+        _error = T.Describe(result.Error) is null ? null : result.Error; // a cancel says nothing
     }
 
     private void SentToChanged(string? number)
