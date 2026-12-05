@@ -104,6 +104,12 @@ public partial class AddPhonePage : ComponentBase
 
     private void DoLater() => Nav.NavigateTo(LaterDestination ?? Destination, replace: true);
 
+    private void ClearError()
+    {
+        _error = null;
+        _phoneInUse = false;
+    }
+
     private void SentToChanged(string? number)
     {
         _sentTo = number;

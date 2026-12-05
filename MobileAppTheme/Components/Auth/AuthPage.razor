@@ -14,7 +14,7 @@
 
     @if (HasPhone)
     {
-        <PhoneSignIn @ref="_phone" OnAuthenticated="HandleAuthenticatedAsync" SentToChanged="SentToChanged" />
+        <PhoneSignIn @ref="_phone" OnAuthenticated="HandleAuthenticatedAsync" SentToChanged="SentToChanged" NumberRejected="@(() => _error = null)" />
     }
 
     @if (HasPhone && HasOtherMethod && _sentTo is null)

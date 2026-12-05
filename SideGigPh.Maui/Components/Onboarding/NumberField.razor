@@ -1,7 +1,7 @@
 @using MobileAppTheme.Components.Auth
 
 <MudStack Spacing="3">
-    <PhoneSignIn @ref="_phone" LinkToCurrentUser="true" OnAuthenticated="HandleLinkedAsync" SentToChanged="SentToChangedAsync" />
+    <PhoneSignIn @ref="_phone" LinkToCurrentUser="true" OnAuthenticated="HandleLinkedAsync" SentToChanged="SentToChangedAsync" NumberRejected="ClearError" />
 
     @if (_error is not null)
     {

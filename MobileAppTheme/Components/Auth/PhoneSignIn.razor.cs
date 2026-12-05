@@ -38,6 +38,10 @@ public partial class PhoneSignIn : ComponentBase, IDisposable
     /// </summary>
     [Parameter] public EventCallback<string?> SentToChanged { get; set; }
 
+    /// <summary>The typed number isn't a whole number: the box says so itself, so the page clears any error it still
+    /// shows from an earlier try (one message at a time, next to what to fix).</summary>
+    [Parameter] public EventCallback NumberRejected { get; set; }
+
     private Step _step = Step.EnterPhone;
     private string _phoneNumber = string.Empty;
 
@@ -179,6 +183,7 @@ public partial class PhoneSignIn : ComponentBase, IDisposable
         if (!PhoneFormat.TryNormalize(_phoneNumber, out var e164))
         {
             _numberIncomplete = true; // shown on the box, next to what to fix, not in the page's error banner
+            await NumberRejected.InvokeAsync();
             return;
         }
         if (Limit.WaitLeft(e164) != TimeSpan.Zero)

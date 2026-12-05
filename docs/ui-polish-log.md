@@ -461,3 +461,16 @@ Found on the emulator, signed out: type "0917" and tap Continue (no SMS goes out
   let `PhoneSignIn` tell its parent to clear its banner (an `OnEditing` callback) when the box error shows or on typing.
 - Still signed out on the emulator; the "You're here" map (#33) is unseen in the signed-in app.
 - Ideas: group the phone digits as you type; scan the SMS code step and NamePage.
+
+## 36. Sign-in: one error at a time
+
+- **Before:** after a failed send (e.g. the "No connection" banner), tapping Continue with a short number showed the
+  new red box error under the phone box and kept the old banner at the bottom: two errors at once, the old one no
+  longer true. (QA's note on #35.)
+- **After:** `PhoneSignIn` raises `NumberRejected` when the box shows its own error; the three pages that host it
+  (`AuthPage`, `AddPhonePage`, onboarding `NumberField`) clear their banner (and the "number in use" card) then.
+- **Why:** one message, about the current problem, next to what to fix.
+- **Code:** skeleton `Auth/PhoneSignIn.razor.cs`, `AuthPage.razor`, `AddPhonePage.razor(.cs)`;
+  `Onboarding/NumberField.razor(.cs)`.
+- **Handover (next round):** still signed out on the emulator. Ideas: group the phone digits as you type; scan the SMS
+  code step and NamePage by code.
