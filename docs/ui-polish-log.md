@@ -437,3 +437,19 @@ Found on the emulator, signed out, before any change: tap the phone box on Log i
   Firebase test number, or sign in with Google), so only the sign-in sheet can be checked there. Also to check in the
   app once signed in: entry 33's "You're here" map. Next pages to scan by code when signed out: the SMS code step
   (`PhoneSignIn` `EnterCode`), `NamePage`.
+
+## 35. Sign-in: a short number is said on the phone box, with an example
+
+Found on the emulator, signed out: type "0917" and tap Continue (no SMS goes out; the number is checked first).
+
+- **Before:** a red banner "Check the mobile number." appeared at the bottom, under Continue with Google, far from
+  the box that was wrong; the box itself stayed gray, and the message didn't say what a right number looks like.
+- **After:** the phone box turns red and says under it "Enter the whole mobile number, like 0917 123 4567." /
+  "Ilagay ang buong mobile number, gaya ng 0917 123 4567." (`CommonCopy.AuthPhoneIncomplete`, the example is the
+  region's `PhoneFormat.Placeholder`). Typing again clears it. A number the sign-in provider itself refuses still
+  shows the banner (`AuthError.InvalidPhoneNumber`).
+- **Why:** errors go next to the thing to fix (proximity) and say how to fix it (Nielsen: help users recover).
+- **Code:** skeleton `Components/Auth/PhoneSignIn.razor(.cs)` (`_numberIncomplete`, `PhoneNumber` setter),
+  `Localization/CommonCopy.cs`.
+- **Handover (next round):** still signed out on the emulator (no test sign-in in the repo). Ideas on this screen:
+  group the digits as you type ("0917 123 4567", like Grab); check the SMS code step and NamePage by code.
