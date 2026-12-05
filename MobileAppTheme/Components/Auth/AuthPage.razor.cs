@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Components;
 using MobileAppTheme.Auth;
 using MobileAppTheme.Branding;
 using MobileAppTheme.Localization;
+using MobileAppTheme.Services;
 
 namespace MobileAppTheme.Components.Auth;
 
@@ -24,6 +25,7 @@ public partial class AuthPage : ComponentBase, IDisposable
     [Inject] private AppBrand Brand { get; set; } = default!;
     [Inject] private AppText T { get; set; } = default!;
     [Inject] private NavigationManager Nav { get; set; } = default!;
+    [Inject] private IAppAccount Account { get; set; } = default!;
 
     private string? _error;
     private PhoneSignIn? _phone;
@@ -44,6 +46,12 @@ public partial class AuthPage : ComponentBase, IDisposable
     private EventCallback BackHandler => _sentTo is null
         ? default
         : EventCallback.Factory.Create(this, () => _phone?.UseOtherNumberAsync() ?? Task.CompletedTask);
+
+    // The language picked on the first screen, changed here without going back (iPhones have no Back button).
+    private async Task SwitchLanguageAsync()
+    {
+        await Account.SetLanguageAsync(T.Language == AppLanguage.English ? AppLanguage.Taglish : AppLanguage.English);
+    }
 
     private bool HasPhone => Identity.Methods.HasFlag(AuthMethods.Phone);
 

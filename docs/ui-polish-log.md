@@ -488,3 +488,20 @@ Found on the emulator, signed out: type "0917" and tap Continue (no SMS goes out
 - **Handover (next round):** editing in the middle of the number puts the cursor at the end after the regroup (a
   re-set value in a WebView input); rare on a phone box, but worth a look if testers mention it. Still signed out on
   the emulator. Next: the SMS code step and NamePage by code.
+
+## 38. Sign-in: switch the language right there (in progress)
+
+- **Before:** the language is picked once, on the first screen. Android's Back returns there from sign-in, but an
+  iPhone has no Back button, so someone who picked the wrong language read the whole sign-in in it.
+- **After:** under the legal line, a link in the other language's own words: "Basahin sa Taglish" on the English page,
+  "Read in English" on the Taglish one (`CommonCopy.AuthOtherLanguage`, Translate icon), through
+  `IAppAccount.SetLanguageAsync` like the Me page's picker.
+- **Found on the emulator while building it:** switching rebuilt only AuthPage's own text; the parts that read
+  their own copy (`PhoneSignIn`'s "Bansa", hint and "Tuloy", `GoogleSignInButton`, `LegalConsent`) stayed in the old
+  language. AuthPage now keys its `SheetPage` on `T.Language`, so a switch rebuilds them all (a number typed before
+  the switch is cleared; acceptable on the first screen).
+- **Code:** skeleton `Components/Auth/AuthPage.razor(.cs)`, `Localization/CommonCopy.cs`.
+- **Handover (next round):** VERIFY the keyed rebuild on the emulator: open the app (it opens in the saved
+  language), tap the link at about (540, 1966) on the Pixel 7 screen, and check every line switched; then mark PR
+  ready and run QA. Also: the Taglish tagline capitalises "Pamilya" mid-sentence (`AppTheme.Brand` tagline), and the
+  Me page's `LanguagePicker` may have the same partial-rerender issue for child components that read their own text.

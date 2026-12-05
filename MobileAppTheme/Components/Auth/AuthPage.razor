@@ -1,6 +1,7 @@
 @page "/verify"
 
-<SheetPage Title="@T.Get(_sentTo is null ? CommonCopy.AuthTitle : CommonCopy.AuthCodeTitle)" OnBack="BackHandler">
+@* Keyed on the language: switching it here rebuilds every part, which read their own text. *@
+<SheetPage @key="T.Language" Title="@T.Get(_sentTo is null ? CommonCopy.AuthTitle : CommonCopy.AuthCodeTitle)" OnBack="BackHandler">
     @if (_sentTo is null)
     {
         <MudStack Spacing="1">
@@ -50,5 +51,9 @@
     @if (_sentTo is null)
     {
         <LegalConsent />
+        <MudButton Variant="Variant.Text" Color="Color.Dark" Class="app-link-button align-self-center"
+                   StartIcon="@Icons.Material.Rounded.Translate" OnClick="SwitchLanguageAsync">
+            @T.Get(CommonCopy.AuthOtherLanguage)
+        </MudButton>
     }
 </SheetPage>
