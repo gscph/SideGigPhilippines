@@ -40,6 +40,19 @@ public partial class PhoneSignIn : ComponentBase, IDisposable
 
     private Step _step = Step.EnterPhone;
     private string _phoneNumber = string.Empty;
+
+    // Continue was tapped with a number that isn't a whole mobile number: said on the box itself, cleared by typing.
+    private bool _numberIncomplete;
+
+    private string PhoneNumber
+    {
+        get => _phoneNumber;
+        set
+        {
+            _phoneNumber = value;
+            _numberIncomplete = false;
+        }
+    }
     private string _code = string.Empty;
     private string? _verificationId;
     private string? _sentTo;
@@ -165,7 +178,7 @@ public partial class PhoneSignIn : ComponentBase, IDisposable
         }
         if (!PhoneFormat.TryNormalize(_phoneNumber, out var e164))
         {
-            await OnAuthenticated.InvokeAsync(AuthResult.Fail(AuthError.InvalidPhoneNumber));
+            _numberIncomplete = true; // shown on the box, next to what to fix, not in the page's error banner
             return;
         }
         if (Limit.WaitLeft(e164) != TimeSpan.Zero)

@@ -7,9 +7,10 @@
                 <MudTextField T="string" Value="@PhoneFormat.Region" ReadOnly="true" Variant="Variant.Filled" Underline="false"
                               Label="@T.Get(CommonCopy.AuthRegionLabel)" Class="app-field" />
             }
-            <MudTextField T="string" @bind-Value="_phoneNumber" Immediate="true" Disabled="_busy" Variant="Variant.Filled" Underline="false"
+            <MudTextField T="string" @bind-Value="PhoneNumber" Immediate="true" Disabled="_busy" Variant="Variant.Filled" Underline="false"
                           Label="@T.Get(CommonCopy.AuthPhoneLabel)" Placeholder="@PhoneFormat.Placeholder" Class="app-field"
-                          InputType="InputType.Telephone" InputMode="InputMode.tel" autocomplete="tel" />
+                          InputType="InputType.Telephone" InputMode="InputMode.tel" autocomplete="tel"
+                          Error="_numberIncomplete" ErrorText="@T.Format(CommonCopy.AuthPhoneIncomplete, PhoneFormat.Placeholder)" />
         </MudStack>
         <MudText Typo="Typo.body2" Color="Color.Secondary">@T.Get(CommonCopy.AuthPhoneHint)</MudText>
         @if (WaitLeft is null)
