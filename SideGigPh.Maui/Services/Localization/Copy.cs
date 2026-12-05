@@ -628,6 +628,7 @@ public static class Copy
     // --- Location: the worker's base and travel distance, a post's place ---
     public static readonly LocalizedText UseMyLocation = new("Use my location", "Gamitin ang location ko");
     public static readonly LocalizedText LocationMapTitle = new("Map of where you are", "Mapa kung nasaan ka");
+    public static readonly LocalizedText LocationYouAreHere = new("You're here", "Nandito ka");
     public static readonly LocalizedText LocationSet = new("Location set from your phone.", "Naka-set na ang location mula sa phone mo.");
     public static readonly LocalizedText LocationTownCentre = new(
         "Not set: we use the middle of your town.", "Hindi pa naka-set: gitna ng bayan mo ang gamit namin.");

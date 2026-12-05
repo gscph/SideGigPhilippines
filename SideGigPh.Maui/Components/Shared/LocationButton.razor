@@ -1,7 +1,7 @@
 <MudStack Spacing="2">
     @if (Point is { } here)
     {
-        <MapFrame Point="here" Title="@T.Get(Copy.LocationMapTitle)" />
+        <MapFrame Point="here" Title="@T.Get(Copy.LocationMapTitle)" HereLabel="@T.Get(Copy.LocationYouAreHere)" />
     }
 
     <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2">

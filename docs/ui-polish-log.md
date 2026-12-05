@@ -394,16 +394,24 @@ Found in a sign-up from a fresh account on the emulator, before any change.
   - Defaults pre-filled, but an honest one: the middle choice, not the cheapest, so the first results don't look like everyone costs too much.
 - **Code:** skeleton `ChoiceTile` (`Multiple`, check box icon) and `ChoiceTiles` (passes `Multiple`); `Pricing.CustomStart` (+ its test).
 
-## 33. Use my location shows where you are on a map (in progress)
+## 33. Use my location shows where you are on a map
 
 - **Before:** after **Use my location**, the Where you work page and the post form only said "Location set from your
   phone." The person couldn't check the pin was really where they are.
-- **After:** once there's a point, a small map with the pin sits above the line (the chat's `MapFrame`, OpenStreetMap),
-  like Grab / Angkas / Lalamove show "you are here". Only on that phone; the server still never sends the point back.
-  The privacy policy says OpenStreetMap now also gets the map area on these two screens.
+- **After:** once there's a point, a map sits above that line with the app's own pin at its centre, a pulsing
+  brand-purple dot under it and a dark "You're here" / "Nandito ka" label on top, like Grab / Angkas / Lalamove. The
+  map is a still picture (no panning, `pointer-events: none`), so the pin can't drift off the place. OpenStreetMap's
+  blue pin is left off (`MapLinks.Frame(…, marker: false)`), keeping blue for the verified check. The chat's map is
+  unchanged. Only that phone shows it; the server still never sends the point back. The privacy policy says
+  OpenStreetMap now also gets the map area on these two screens. The pin and label carry a small shadow so they stand
+  out on a busy street map (the one place, besides `app-raised` cards, with a shadow).
 - **Why:** ride apps taught people to check the pin before they trust it; a sentence alone gives no feedback.
-- **Code:** `Shared/LocationButton.razor(.cs)` (`Point`), `Professional/WorkAreaPage.razor`, `JobPosts/PostPartFields.razor`,
-  `Copy.LocationMapTitle`, `docs/legal/privacy-policy.md`.
-- **Handover (next round):** check it on the emulator (`adb emu geo fix 121.0437 14.6760` puts it in Metro Manila;
-  the emulator's default point is abroad and is refused). Ideas left: a "You are here" label or pulse over the pin,
-  a taller map, a "Not right? Try again" link, the radius circle on Where you work.
+- **Code:** skeleton `MapFrame` (`HereLabel`), `MapLinks.Frame(marker)`, `mobile-app-theme.css` (`app-map-here*`);
+  `Shared/LocationButton.razor(.cs)` (`Point`), `Professional/WorkAreaPage.razor`, `JobPosts/PostPartFields.razor`,
+  `Copy.LocationMapTitle` / `LocationYouAreHere`, `docs/legal/privacy-policy.md`; test in `MeetLocationTests`.
+- **Handover (next round):** NOT yet seen on the emulator: the app opens on sign-in and the Firebase test phone number
+  isn't in the repo (docs only give an example; a wrong guess costs SMS sends, `SmsSendLimit`). Ask the owner for it or
+  sign in with Google on the emulator. Then `adb emu geo fix 121.0437 14.6760` (Metro Manila; the default point is
+  abroad and refused), open Me → Where you work → Use my location, and the post form's Where. Check the pin sits on
+  the map's centre (OSM fits the box to the frame, so it should). Ideas left: the travel-distance circle on Where you
+  work, a "Not right? Try again" link.

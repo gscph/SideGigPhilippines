@@ -69,6 +69,57 @@ h1:focus {
     border: 0;
 }
 
+/* "You are here" (MapFrame HereLabel): the app's pin over the map's centre, a still map under it. */
+.app-map-frame-here {
+    position: relative;
+    height: 200px;
+}
+
+.app-map-frame-here .app-map-frame-view {
+    pointer-events: none;
+}
+
+.app-map-here {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform: translate(-50%, calc(-100% + 6px));
+    pointer-events: none;
+}
+
+.app-map-here-label {
+    margin: 0 0 2px;
+    font-weight: 600;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.app-map-here-pin {
+    font-size: 40px !important;
+    filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35));
+}
+
+.app-map-here-dot {
+    width: 12px;
+    height: 12px;
+    margin-top: -8px;
+    border-radius: 50%;
+    background: var(--mud-palette-primary);
+    border: 2px solid var(--mud-palette-white);
+    animation: app-map-here-pulse 1.8s ease-out infinite;
+}
+
+@keyframes app-map-here-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(var(--mud-palette-primary-rgb), 0.5); }
+    100% { box-shadow: 0 0 0 16px rgba(var(--mud-palette-primary-rgb), 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .app-map-here-dot { animation: none; }
+}
+
 /* ConnectionBanner: the "you're offline" strip above every screen. It pushes the page down and sticks at the top
    (a chat opens scrolled to its end, so a strip in the flow would be off screen), and the sticky top bar sits
    right under it while it shows. Its background is solid gray with a hairline under it, like the top bar: MudAlert's
