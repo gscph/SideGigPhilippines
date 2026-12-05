@@ -90,8 +90,9 @@ Interview answers you have not finished are kept **only on your phone**.
 We read your phone's location **only when you tap Use my location, Send my location or Show how far I am** (see the
 table above; a Skilled Worker who already allowed location also gets the distance by itself while that chat is open,
 read on the phone and never sent), only while the App is open, never in the background; you can say no and the App
-still works with your town. The small map in the chat comes from **OpenStreetMap**, which gets the map area being
-shown (around the customer's place) and the phone's internet address, like any web map; it gets no name or account. We do **not** collect your
+still works with your town. The small maps in the chat, on **Where you work** and on the job post form (after you tap
+Use my location, so you can check the pin is where you are) come from **OpenStreetMap**, which gets the map area being
+shown (around that place) and the phone's internet address, like any web map; it gets no name or account. We do **not** collect your
 contacts, your call log, your SMS, or your advertising ID.
 
 ### 3.3 Our own usage counts (no analytics or advertising tools)

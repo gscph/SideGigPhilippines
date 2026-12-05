@@ -11,7 +11,7 @@
 
     <MudStack Spacing="2">
         <MudText Typo="Typo.h6" HtmlTag="h2">@T.Get(Copy.WorkAreaBase)</MudText>
-        <LocationButton IsSet="@(_point is not null || Workspace.Draft.BasePoint is not null)" Disabled="_busy"
+        <LocationButton IsSet="@(_point is not null || Workspace.Draft.BasePoint is not null)" Point="@(_point ?? Workspace.Draft.BasePoint)" Disabled="_busy"
                         Why="@T.Get(Copy.WorkAreaBaseWhy)" OnFound="@(point => _point = point)" />
     </MudStack>
 

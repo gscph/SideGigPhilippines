@@ -17,7 +17,7 @@
             <ChoiceTiles Items="@T.TownChoices()" SelectedIds="@Selected(Draft.CityId)" Compact="true" OnPick="PickTown" />
             <BarangayField TownId="@Draft.CityId" @bind-Value="Draft.BarangayId" />
         </MudStack>
-        <LocationButton IsSet="@(Draft.Point is not null)" Why="@T.Get(Copy.PostLocationWhy)" OnFound="@(point => Draft.Point = point)" />
+        <LocationButton IsSet="@(Draft.Point is not null)" Point="Draft.Point" Why="@T.Get(Copy.PostLocationWhy)" OnFound="@(point => Draft.Point = point)" />
         break;
     case PostPart.When:
         <MudText Typo="Typo.body2" Color="Color.Secondary">@T.Get(Copy.PostWhenWhy)</MudText>
