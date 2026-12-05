@@ -18,7 +18,7 @@ public static class ServiceCollectionExtensions
     /// Auth defaults: <see cref="NoIdentityProvider"/> (no sign-in until the app adds a provider such
     /// as <c>AddFirebaseAuth</c>), <see cref="HomeAuthLanding"/> and <see cref="E164PhoneNumberFormat"/>;
     /// push: <see cref="NoPushNotifications"/> (until the app adds a provider such as <c>AddFirebasePush</c>).
-    /// The app still registers <see cref="IAppAccount"/> (needed by <c>MePage</c>) and its own ports.
+    /// The app still registers <see cref="IAppAccount"/> (needed by <c>MePage</c>, <c>AuthPage</c> and <c>AddPhonePage</c>) and its own ports.
     /// </summary>
     public static IServiceCollection AddMobileAppTheme(this IServiceCollection services, AppBrand brand)
     {

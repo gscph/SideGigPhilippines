@@ -488,3 +488,24 @@ Found on the emulator, signed out: type "0917" and tap Continue (no SMS goes out
 - **Handover (next round):** editing in the middle of the number puts the cursor at the end after the regroup (a
   re-set value in a WebView input); rare on a phone box, but worth a look if testers mention it. Still signed out on
   the emulator. Next: the SMS code step and NamePage by code.
+
+## 38. Sign-in: switch the language right there
+
+- **Before:** the language is picked once, on the first screen. Android's Back returns there from sign-in, but an
+  iPhone has no Back button, so someone who picked the wrong language read the whole sign-in in it.
+- **After:** under the legal line, a link in the other language's own words: "Basahin sa Taglish" on the English page,
+  "Read in English" on the Taglish one (`CommonCopy.AuthOtherLanguage`, Translate icon), through
+  `IAppAccount.SetLanguageAsync` like the Me page's picker.
+- **Found on the emulator while building it:** switching rebuilt only AuthPage's own text; the parts that read
+  their own copy (`PhoneSignIn`'s "Bansa", hint and "Tuloy", `GoogleSignInButton`, `LegalConsent`) stayed in the old
+  language. AuthPage now keys its `SheetPage` on `T.Language`, so a switch rebuilds them all (a number typed before
+  the switch is cleared; acceptable on the first screen).
+- **Code:** skeleton `Components/Auth/AuthPage.razor(.cs)`, `Localization/CommonCopy.cs`.
+- **QA fix:** the link is ignored while a code is being sent (`PhoneSignIn.IsBusy`): a rebuild then would drop the
+  code step that send opens, leaving a paid SMS that can't be typed in and the number locked for 6 minutes.
+- **Checked on the emulator:** English → Taglish → English; every line switches, the box, the hint, Continue/Tuloy,
+  the Google button and the legal line included.
+- **Handover (next round):** the Taglish tagline's capital "Pamilya" is the same on the website and in
+  `marketing/landing/copy.md`, so it looks like the owner's brand choice: left as is. The Me page's `LanguagePicker`
+  may have the same partial-rerender issue for child components that read their own text: check it once signed in.
+  Still signed out on the emulator (no test sign-in in the repo).
