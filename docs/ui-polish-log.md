@@ -429,7 +429,8 @@ Found on the emulator, signed out, before any change: tap the phone box on Log i
 - **After:** the label stays, shrunk at the top of the box, as in the box above it.
 - **Cause:** a stacked group lifts the focused box (`z-index: 1`) so its dark border shows whole over its neighbour;
   the label is a sibling after the box with no z-index, so the box's white fill covered it. The group's labels now sit
-  above (`z-index: 2`, no taps).
+  above (`z-index: 2`), and the group is `isolation: isolate` so they never paint over the sticky footer (Next,
+  Save, Post) when the page scrolls under it (QA caught that).
 - **Why:** a field must always say what it is (Nielsen: recognition over recall), most of all while you type in it.
 - **Code:** skeleton `mobile-app-theme.css` (`.app-field-group > .app-field label.mud-input-label`).
 - **Handover (next round):** still signed out on the emulator (no test sign-in in the repo; ask the owner for the

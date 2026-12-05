@@ -306,10 +306,14 @@ body:has(.app-offline-banner) .app-chat-header {
 }
 
 /* The focused box is lifted over its neighbour (above) so its dark border shows whole; its label must sit above it
-   too, or the box's white fill hides "Phone number" while you type. */
+   too, or the box's white fill hides "Phone number" while you type. The group keeps that order to itself (isolate),
+   so its labels never paint over the sticky footer when the page scrolls under it. */
+.app-field-group {
+    isolation: isolate;
+}
+
 .app-field-group > .app-field label.mud-input-label {
     z-index: 2;
-    pointer-events: none;
 }
 
 /* ChoiceTiles: a bordered answer row; the chosen one gets a 2px brand-color border and a gray tint. */
