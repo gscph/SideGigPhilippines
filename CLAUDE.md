@@ -146,7 +146,10 @@ changing that area.**
   lists and town-based search stay until search moves to radius. **In the app** the point comes only from a tap on
   **Use my location** (`Components/Shared/LocationButton`, skeleton port `IDeviceLocation`, "while using the app",
   never background; rules in `Services/WorkArea`: a rough or foreign point is not used): the worker's **Where you
-  work** page (`ProRoutes.WorkArea`: base + travel distance, `ProWorkspace.SetWorkAreaAsync`) and the post form.
+  work** page (`ProRoutes.WorkArea`: base + travel distance, `ProWorkspace.SetWorkAreaAsync`) and the post form. Once
+  read, the point shows on that phone only as a still map with the app's pin and a "You're here" label at its centre,
+  like a ride app (`LocationButton.Point` → skeleton `MapFrame` `HereLabel`, OSM's own pin and dead zoom buttons left
+  out; the chat's map keeps OSM's pin).
 - **Worker verification** (`014-schema-verification.sql`, `VerificationFunctions`, `VerificationStore`, contracts in
   `Verification.cs`): **two badges**: a government ID and an NBI or police clearance (`clearance`, `031-schema-clearance-badge.sql`; its QR code is read by the server, ZXing.Net, only as a hint for the operator (`ClearanceQrReader`, `ScannedQr`, `ClearanceRules.OfficialLink`: an NBI / PNP address or "may be fake"), never a refusal; approving needs the "valid until" the operator reads off the paper (`VerificationDecisionRequest.ValidUntil`, `400 valid-until-needed`), kept in `WorkerVerifications.ValidUntil` (`034-schema-clearance-valid-until.sql`), and **the badge lapses the day after** (`ClearanceRules.HasLapsed`; `BadgeState.Expired`, a new one can be sent); both operator screens show a clearance checklist, `ClearanceCheck` / `ClearanceChecklist`). **TESDA and past-project badges were dropped** (25 Nov 2026): `tesda` / `developer` requests answer `400`, and rows
   approved before stay in the table but show and count nowhere (`VerificationKinds.All`; the unused `BadgeId` / `CompanyName` / `ProjectName`

@@ -2,10 +2,10 @@
     @Frame
     @if (HereLabel is not null)
     {
-        <div class="app-map-here" aria-hidden="true">
+        <MudStack AlignItems="AlignItems.Center" Spacing="0" Class="app-map-here" aria-hidden="true">
             <MudChip T="string" Size="Size.Small" Color="Color.Dark" Variant="Variant.Filled" Class="app-map-here-label">@HereLabel</MudChip>
             <MudIcon Icon="@Icons.Material.Rounded.LocationOn" Color="Color.Primary" Class="app-map-here-pin" />
-            <span class="app-map-here-dot"></span>
-        </div>
+            <MudElement HtmlTag="span" Class="app-map-here-dot" />
+        </MudStack>
     }
 </MudPaper>
