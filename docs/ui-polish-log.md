@@ -418,3 +418,21 @@ Found in a sign-up from a fresh account on the emulator, before any change.
   number isn't in the repo (a wrong guess costs SMS sends, `SmsSendLimit`); ask the owner or sign in with Google.
   Then Me → Where you work → Use my location, and the post form's Where. Ideas left: the travel-distance circle on
   Where you work, a "Not right? Try again" link. Next: scan other pages.
+
+## 34. Sign-in: "Phone number" stays on its box while you type
+
+Found on the emulator, signed out, before any change: tap the phone box on Log in or sign up and type.
+
+- **Before:** the moment the phone box had focus, its "Phone number" label vanished, leaving a bare box with digits in
+  it under a labelled "Country/Region" box. The same happened in every stacked pair (`app-field-group`: first over
+  last name).
+- **After:** the label stays, shrunk at the top of the box, as in the box above it.
+- **Cause:** a stacked group lifts the focused box (`z-index: 1`) so its dark border shows whole over its neighbour;
+  the label is a sibling after the box with no z-index, so the box's white fill covered it. The group's labels now sit
+  above (`z-index: 2`, no taps).
+- **Why:** a field must always say what it is (Nielsen: recognition over recall), most of all while you type in it.
+- **Code:** skeleton `mobile-app-theme.css` (`.app-field-group > .app-field label.mud-input-label`).
+- **Handover (next round):** still signed out on the emulator (no test sign-in in the repo; ask the owner for the
+  Firebase test number, or sign in with Google), so only the sign-in sheet can be checked there. Also to check in the
+  app once signed in: entry 33's "You're here" map. Next pages to scan by code when signed out: the SMS code step
+  (`PhoneSignIn` `EnterCode`), `NamePage`.

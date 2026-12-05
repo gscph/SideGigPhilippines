@@ -305,6 +305,13 @@ body:has(.app-offline-banner) .app-chat-header {
     z-index: 1;
 }
 
+/* The focused box is lifted over its neighbour (above) so its dark border shows whole; its label must sit above it
+   too, or the box's white fill hides "Phone number" while you type. */
+.app-field-group > .app-field label.mud-input-label {
+    z-index: 2;
+    pointer-events: none;
+}
+
 /* ChoiceTiles: a bordered answer row; the chosen one gets a 2px brand-color border and a gray tint. */
 .choice-tile {
     min-height: 4.5rem;
