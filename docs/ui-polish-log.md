@@ -393,3 +393,17 @@ Found in a sign-up from a fresh account on the emulator, before any change.
   - Hick's Law and the Spark Effect: the person sees at once they may tick several, with no extra words.
   - Defaults pre-filled, but an honest one: the middle choice, not the cheapest, so the first results don't look like everyone costs too much.
 - **Code:** skeleton `ChoiceTile` (`Multiple`, check box icon) and `ChoiceTiles` (passes `Multiple`); `Pricing.CustomStart` (+ its test).
+
+## 33. Use my location shows where you are on a map (in progress)
+
+- **Before:** after **Use my location**, the Where you work page and the post form only said "Location set from your
+  phone." The person couldn't check the pin was really where they are.
+- **After:** once there's a point, a small map with the pin sits above the line (the chat's `MapFrame`, OpenStreetMap),
+  like Grab / Angkas / Lalamove show "you are here". Only on that phone; the server still never sends the point back.
+  The privacy policy says OpenStreetMap now also gets the map area on these two screens.
+- **Why:** ride apps taught people to check the pin before they trust it; a sentence alone gives no feedback.
+- **Code:** `Shared/LocationButton.razor(.cs)` (`Point`), `Professional/WorkAreaPage.razor`, `JobPosts/PostPartFields.razor`,
+  `Copy.LocationMapTitle`, `docs/legal/privacy-policy.md`.
+- **Handover (next round):** check it on the emulator (`adb emu geo fix 121.0437 14.6760` puts it in Metro Manila;
+  the emulator's default point is abroad and is refused). Ideas left: a "You are here" label or pulse over the pin,
+  a taller map, a "Not right? Try again" link, the radius circle on Where you work.
