@@ -146,10 +146,10 @@ public class PricingTests
     }
 
     [Fact]
-    public void TypedBudget_StartsFromTheSavedRange_ElseTheJobsLowestToAverage()
+    public void TypedBudget_StartsFromTheSavedRange_ElseTheJobsAverageToHigh()
     {
         Pricing.CustomStart("900-1300", "aircon-cleaning", "aircon").Should().Be((900, 1300));
-        Pricing.CustomStart(null, "aircon-cleaning", "aircon").Should().Be((755, 1000));
+        Pricing.CustomStart(null, "aircon-cleaning", "aircon").Should().Be((1000, 1500), "the middle choice, not the cheapest");
         Pricing.CustomStart("under-1500", "aircon-cleaning", "aircon").Should().Be((null, 1500), "an \"up to\" alone leaves From empty, not ₱0");
         Pricing.CustomStart(null, null, null).Should().Be((null, null), "no guide: the boxes start empty");
     }

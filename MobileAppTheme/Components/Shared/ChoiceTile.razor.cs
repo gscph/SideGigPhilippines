@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Components;
+using MudBlazor;
 
 namespace MobileAppTheme.Components.Shared;
 
@@ -12,7 +13,12 @@ public partial class ChoiceTile : ComponentBase
 
     [Parameter] public bool Selected { get; set; }
 
+    /// <summary>A "pick all that apply" tile: a checkbox before the label shows that several may be picked.</summary>
+    [Parameter] public bool Multiple { get; set; }
+
     [Parameter] public EventCallback<string> OnPick { get; set; }
+
+    private string CheckIcon => Selected ? Icons.Material.Rounded.CheckBox : Icons.Material.Rounded.CheckBoxOutlineBlank;
 
     private string CssClass => Selected ? "choice-tile choice-tile-selected" : "choice-tile";
 }

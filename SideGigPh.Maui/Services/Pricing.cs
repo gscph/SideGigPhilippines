@@ -99,10 +99,13 @@ public static class Pricing
     /// <summary>The range to save: "800-1500", or "under-1500" without a "From" (<see cref="BudgetRange.Format"/>).</summary>
     public static string BudgetIdOf(int? min, int max) => BudgetRange.Format(min is > 0 ? min.Value : 0, max);
 
-    /// <summary>The two boxes' first values: the saved range, else the job's low to average price, else empty.</summary>
+    /// <summary>
+    /// The two boxes' first values: the saved range, else the job's average to high price (the middle choice, which most
+    /// workers' prices fit, so a first search doesn't mark them "Above your budget"), else empty.
+    /// </summary>
     public static (int? Min, int? Max) CustomStart(string? budgetId, string? serviceId, string? categoryId) =>
         BudgetRange.TryParse(budgetId, out var min, out var max) && max is { } top ? (min > 0 ? min : null, top)
-        : GuideFor(serviceId, categoryId) is { } guide ? (guide.Min, guide.Average)
+        : GuideFor(serviceId, categoryId) is { } guide ? (guide.Average, guide.High)
         : (null, null);
 
     /// <summary>"Usual price: ₱755 – ₱1,500. Only a guide." for a job (or a whole trade); null without a guide.</summary>

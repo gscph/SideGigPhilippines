@@ -103,7 +103,7 @@ Then step 7 shows the next page's shape in gray (`ResultsSkeleton`, or the post 
 
 **Pro home** shows `SetupCard` while something is missing, then the newest requests near them, messages and reviews; `NotLiveBanner` says when the listing isn't visible yet.
 
-**Not in the interview:** work photos. They are optional (never needed to publish) and added on Pro home or from the Me tab (`/professional/me/photos`), where the app encourages them ("customers pick workers with photos first"; they rank higher in search). Every photo gets a new random id (no duplicate check); they are uploaded to Azure Blob Storage through `SideGigPh.Api` (`ApiPhotoStore`).
+**Not in the interview:** work photos. They are optional (never needed to publish) and added on Pro home or from the Me tab (`/professional/me/photos`), where the app encourages them ("workers with photos show higher in search", which is true: they rank higher). Every photo gets a new random id (no duplicate check); they are uploaded to Azure Blob Storage through `SideGigPh.Api` (`ApiPhotoStore`).
 
 ### 2.3 The money hooks: what was proposed, with three adjustments
 

@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Components;
 using SideGigPh.Maui.Models;
 using SideGigPh.Maui.Services;
+using SideGigPh.Maui.Services.Localization;
 
 namespace SideGigPh.Maui.Components.JobPosts;
 
@@ -52,7 +53,7 @@ public partial class PostPartFields : ComponentBase
         return OnJobPicked.InvokeAsync();
     }
 
-    private void PickTown(string? cityId) => PostReview.PickTown(Draft, cityId);
+    private void PickTown(string cityId) => PostReview.PickTown(Draft, cityId);
 
     private DateTime? PickedDate => Draft.NeededOn?.ToDateTime(TimeOnly.MinValue);
 
@@ -62,5 +63,10 @@ public partial class PostPartFields : ComponentBase
 
     private void PickDay(DateTime? date) => Draft.NeededOn = date is { } d ? DateOnly.FromDateTime(d) : null;
 
-    private void AnyDay() => Draft.NeededOn = null;
+    /// <summary>"Any day is fine", a tile like the rest of the form's answers: picked while no day is.</summary>
+    private const string AnyDayId = "any-day";
+
+    private IReadOnlyList<ChoiceItem> AnyDayChoice => [new(AnyDayId, T.Get(Copy.PostAnyDayButton), AppImages.When)];
+
+    private void AnyDay(string _) => Draft.NeededOn = null;
 }

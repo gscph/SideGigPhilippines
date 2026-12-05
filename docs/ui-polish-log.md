@@ -338,3 +338,58 @@ listed here.
   police clearance." (Taglish "…mo"), `Copy.BadgeIdNoteMine` / `BadgeClearanceNoteMine` through `BadgeText.BadgeNote(…,
   mine: true)`; the profile keeps "their".
 - **Why:** a page about you speaks to you. Code: `Services/Localization/BadgeText.cs`, `Professional/BadgesPage.razor.cs`.
+
+## 30. Post form: towns are tiles, and "Any day" is a choice, not a second button
+
+- **Before:** the Where sheet picked the town from a dropdown (`MudSelect`), while the interview and the search sheet
+  use tiles for the same three towns. The When sheet's "Any day is fine" was a full-width button that turned filled
+  purple whenever no day was picked (its default), so the sheet opened with two filled buttons (it and Save).
+- **After:** Where shows the towns as compact `ChoiceTiles` (`T.TownChoices()`), the barangay under them. When shows
+  "Any day is fine" as one compact tile with the calendar picture, outlined in purple while no day is picked; Save is
+  the only filled button.
+- **Why:** one control for one kind of answer across the app, and one filled button per screen. Code:
+  `JobPosts/PostPartFields.razor(.cs)`.
+
+## 31. Onboarding copy: no claims we can't back, and every "why" says what's in it for you
+
+(The onboarding focus starts here: a review against `onboarding-ux-review` and `docs/onboarding.md`.)
+
+- **Before:**
+  - The worker's price step titled its guide chips "What others charge for this:".
+  - The household's budget step said "Most people pay ₱1,000 for Aircon cleaning."
+  - The photo nudges said "Customers pick workers with photos first."
+  - Those numbers are the config's price guides, not measured behaviour: fake social proof, which the trust
+    guardrails forbid.
+  - Several "why" lines talked about the system ("So we can filter Skilled workers.") or both claimed to be "first"
+    ("Customers look at this first." on experience, "Customers see it first." on price).
+  - The role screen's Taglish called the worker tile "Mag hanap ng Tarbaho", while the English said "I am a Skilled
+    Worker", and its hint repeated the label. The title named the household first, though the worker tile sits on top.
+- **After:**
+  - "Usual prices for these services:" / "Karaniwang presyo para dito:".
+  - "A usual price for {job} is about ₱1,000."
+  - "Workers with photos show higher in search", which is true (`SearchRanker.PhotosFeature`).
+  - The jobs step: "You'll only see workers who do this."
+  - Experience: "It shows on your listing."
+  - Price: "It shows in green on your listing."
+  - The role screen: "Skilled Worker ako" with "Magkaroon ng customer malapit sa'yo". The title now names the worker
+    first, "Offer your skills or find a skilled worker", in the same order as the tiles.
+- **Why:**
+  - No fake numbers or social proof (trust guardrail).
+  - Ask → Offer: every ask carries the person's own benefit.
+  - The Spark Effect: a one-tap answer must be clear at a glance, in both languages alike.
+- **Code:** `Services/Localization/Copy.cs`.
+
+## 32. Sign-up: check boxes on "pick all that apply", and the budget starts on the middle range
+
+Found in a sign-up from a fresh account on the emulator, before any change.
+
+- **Before:**
+  - On the services and towns steps, a picked tile only got a thin purple border, the same look as a one-pick question. Nothing showed that several could be picked.
+  - The household's budget step opened with the cheapest range already picked ("₱755 – ₱1,000, Budget-friendly"), and its numbers filled the boxes. Nobody chose it, yet it went on to the results as a filter, so most workers would show "Above your budget".
+- **After:**
+  - A "pick all that apply" tile has a check box before its label: an empty gray box, and a purple tick once picked. `ChoiceTiles.Multiple` already promised this but never drew it.
+  - The budget step starts on the middle range, from the usual price up to the high one ("₱1,000 – ₱1,500, Average"). That matches the "about ₱1,000" line above it, and most workers' prices fit.
+- **Why:**
+  - Hick's Law and the Spark Effect: the person sees at once they may tick several, with no extra words.
+  - Defaults pre-filled, but an honest one: the middle choice, not the cheapest, so the first results don't look like everyone costs too much.
+- **Code:** skeleton `ChoiceTile` (`Multiple`, check box icon) and `ChoiceTiles` (passes `Multiple`); `Pricing.CustomStart` (+ its test).

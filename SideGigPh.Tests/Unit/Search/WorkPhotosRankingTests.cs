@@ -6,7 +6,7 @@ namespace SideGigPh.Tests.Unit.Search;
 
 /// <summary>
 /// Work photos are optional (a listing publishes without them), so they earn a bonus on top of the 100 instead of a
-/// requirement: customers pick workers with photos first, and a worker who adds some moves up. A worker without
+/// requirement: a worker who adds some moves up. A worker without
 /// photos must score exactly as before, or making photos optional would quietly push them down.
 /// </summary>
 public class WorkPhotosRankingTests
