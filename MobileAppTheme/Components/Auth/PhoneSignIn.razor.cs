@@ -61,6 +61,9 @@ public partial class PhoneSignIn : ComponentBase, IDisposable
     private string? _verificationId;
     private string? _sentTo;
     private bool _busy;
+
+    /// <summary>A code is being sent or checked right now: the page must not rebuild this part until it answers.</summary>
+    public bool IsBusy => _busy;
     private Timer? _ticker;
     private bool _counting;
 

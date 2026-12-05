@@ -501,6 +501,8 @@ Found on the emulator, signed out: type "0917" and tap Continue (no SMS goes out
   language. AuthPage now keys its `SheetPage` on `T.Language`, so a switch rebuilds them all (a number typed before
   the switch is cleared; acceptable on the first screen).
 - **Code:** skeleton `Components/Auth/AuthPage.razor(.cs)`, `Localization/CommonCopy.cs`.
+- **QA fix:** the link is ignored while a code is being sent (`PhoneSignIn.IsBusy`): a rebuild then would drop the
+  code step that send opens, leaving a paid SMS that can't be typed in and the number locked for 6 minutes.
 - **Checked on the emulator:** English → Taglish → English; every line switches, the box, the hint, Continue/Tuloy,
   the Google button and the legal line included.
 - **Handover (next round):** the Taglish tagline's capital "Pamilya" is the same on the website and in

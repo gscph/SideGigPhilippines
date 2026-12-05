@@ -50,6 +50,11 @@ public partial class AuthPage : ComponentBase, IDisposable
     // The language picked on the first screen, changed here without going back (iPhones have no Back button).
     private async Task SwitchLanguageAsync()
     {
+        if (_phone is { IsBusy: true })
+        {
+            return; // a code is on its way: rebuilding now would lose the code step it opens
+        }
+
         await Account.SetLanguageAsync(T.Language == AppLanguage.English ? AppLanguage.Taglish : AppLanguage.English);
     }
 
