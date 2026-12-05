@@ -534,3 +534,13 @@ Found on the emulator, signed out: type "0917" and tap Continue (no SMS goes out
   language link.
 - **Handover (next round):** same idea may apply to `AddPhonePage` / onboarding `NumberField` banners (they store
   worded text too), though neither has a language link on screen. Still signed out; emulator off.
+
+## Round 12 audit: the lint's "2 h1s in source" warnings are false alarms (no change)
+
+- `ui-lint.sh` warns on `ThreadPage`, `NewPostPage`, `RequestDetailPage` and `ProReviewsPage`. Each page's h1s sit in
+  `@if` / `else if` / `else` branches that can't render together (loading, gone or failed, loaded), so only one
+  shows at a time. Nothing to fix; don't re-check them.
+- Not done, low value: `ProReviewsPage`'s loading state has no h1 (FocusOnNavigate finds none until the list loads).
+- Handover (next round): the emulator is still off (stopped by Claude Code for low memory; restart only when the owner
+  says), and there is no test sign-in, so every page past sign-in can only be changed blind. Prefer waiting for the
+  owner's answer over more blind sign-in tweaks.
