@@ -518,3 +518,19 @@ Found on the emulator, signed out: type "0917" and tap Continue (no SMS goes out
   so on-screen checks wait.
 - Still signed out (no test sign-in); open: the "You're here" map in the signed-in app, the Me page's
   `LanguagePicker` partial rerender.
+
+## 39. Sign-in: an error banner switches language with the page
+
+- **Before:** the sign-in page kept its error banner as text already worded in the language at the time
+  (`AuthPage._error = T.Describe(...)`), so after "Read in English" the whole page switched but the banner stayed in
+  Taglish (QA's note on #160).
+- **After:** the page keeps *which* error it was (`AuthError?`) and words it as it draws (`T.Describe(error)`), so the
+  banner follows a switch and stays on screen. An error with no words (a cancelled Google sign-in) still shows no
+  banner.
+- **Why:** one language on screen at a time.
+- **Code:** skeleton `Components/Auth/AuthPage.razor(.cs)`.
+- **Not seen on the emulator:** it was stopped for low memory and stays off until the owner says. Checked by build and
+  tests only. To see it: turn the emulator's network off, tap Continue with Google (a network error banner), then the
+  language link.
+- **Handover (next round):** same idea may apply to `AddPhonePage` / onboarding `NumberField` banners (they store
+  worded text too), though neither has a language link on screen. Still signed out; emulator off.
