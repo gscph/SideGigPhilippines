@@ -409,9 +409,12 @@ Found in a sign-up from a fresh account on the emulator, before any change.
 - **Code:** skeleton `MapFrame` (`HereLabel`), `MapLinks.Frame(marker)`, `mobile-app-theme.css` (`app-map-here*`);
   `Shared/LocationButton.razor(.cs)` (`Point`), `Professional/WorkAreaPage.razor`, `JobPosts/PostPartFields.razor`,
   `Copy.LocationMapTitle` / `LocationYouAreHere`, `docs/legal/privacy-policy.md`; test in `MeetLocationTests`.
-- **Handover (next round):** NOT yet seen on the emulator: the app opens on sign-in and the Firebase test phone number
-  isn't in the repo (docs only give an example; a wrong guess costs SMS sends, `SmsSendLimit`). Ask the owner for it or
-  sign in with Google on the emulator. Then `adb emu geo fix 121.0437 14.6760` (Metro Manila; the default point is
-  abroad and refused), open Me → Where you work → Use my location, and the post form's Where. Check the pin sits on
-  the map's centre (OSM fits the box to the frame, so it should). Ideas left: the travel-distance circle on Where you
-  work, a "Not right? Try again" link.
+- **Checked on the emulator** (Chrome on the Pixel 7 AVD, the same OSM frame and CSS in a test page, Metro Manila
+  point): the app's pin sits within ~2 px of OpenStreetMap's own pin for the same point. OSM's zoom buttons, dead on a
+  still map, were showing; the frame is now 56 px wider than its box so they fall outside, and the pin moves with the
+  centre (`left: calc(50% + 28px)`). The "© OpenStreetMap contributors" credit stays in view (the licence needs it),
+  and the map is 220 px tall so the credit doesn't eat it.
+- **Handover (next round):** not yet seen inside the app itself: the app opens on sign-in and the Firebase test phone
+  number isn't in the repo (a wrong guess costs SMS sends, `SmsSendLimit`); ask the owner or sign in with Google.
+  Then Me → Where you work → Use my location, and the post form's Where. Ideas left: the travel-distance circle on
+  Where you work, a "Not right? Try again" link. Next: scan other pages.

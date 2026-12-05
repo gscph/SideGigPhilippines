@@ -72,16 +72,19 @@ h1:focus {
 /* "You are here" (MapFrame HereLabel): the app's pin over the map's centre, a still map under it. */
 .app-map-frame-here {
     position: relative;
-    height: 200px;
+    height: 220px;
 }
 
+/* A still map: 56px wider than its box so OpenStreetMap's zoom buttons (top right, dead here) fall outside it; the
+   credit at the bottom left stays. The map's centre is then 28px right of the box's, and the pin follows it. */
 .app-map-frame-here .app-map-frame-view {
+    width: calc(100% + 56px);
     pointer-events: none;
 }
 
 .app-map-here {
     position: absolute;
-    left: 50%;
+    left: calc(50% + 28px);
     top: 50%;
     display: flex;
     flex-direction: column;
