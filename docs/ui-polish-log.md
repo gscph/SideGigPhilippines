@@ -509,3 +509,12 @@ Found on the emulator, signed out: type "0917" and tap Continue (no SMS goes out
   `marketing/landing/copy.md`, so it looks like the owner's brand choice: left as is. The Me page's `LanguagePicker`
   may have the same partial-rerender issue for child components that read their own text: check it once signed in.
   Still signed out on the emulator (no test sign-in in the repo).
+
+## Handover after #160 (for round 11)
+
+- QA's minor note: an error banner on sign-in (`AuthPage._error`, already translated) stays in the old language when
+  the language link is tapped; clearing `_error` in `SwitchLanguageAsync` fixes it.
+- The emulator was stopped by Claude Code for low memory (5 Dec 2026); it is not restarted until the owner says so,
+  so on-screen checks wait.
+- Still signed out (no test sign-in); open: the "You're here" map in the signed-in app, the Me page's
+  `LanguagePicker` partial rerender.
