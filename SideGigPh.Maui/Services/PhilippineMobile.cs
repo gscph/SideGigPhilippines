@@ -6,9 +6,6 @@ namespace SideGigPh.Maui.Services;
 public static class PhilippineMobile
 {
     /// <summary>
-    /// Accepts 09XXXXXXXXX, 9XXXXXXXXX, 639XXXXXXXXX or +639XXXXXXXXX, with any spaces or dashes.
-    /// </summary>
-    /// <summary>
     /// The digits grouped as Filipinos say a mobile number while it is typed: "0917 123 4567", "917 123 4567",
     /// "+63 917 123 4567". Anything else (a landline, too many digits) keeps its digits ungrouped, so nothing is lost
     /// and <see cref="TryNormalize"/> still decides.
@@ -52,6 +49,9 @@ public static class PhilippineMobile
         return plus + string.Join(' ', parts);
     }
 
+    /// <summary>
+    /// Accepts 09XXXXXXXXX, 9XXXXXXXXX, 639XXXXXXXXX or +639XXXXXXXXX, with any spaces or dashes.
+    /// </summary>
     public static bool TryNormalize(string? input, [NotNullWhen(true)] out string? e164)
     {
         e164 = null;
