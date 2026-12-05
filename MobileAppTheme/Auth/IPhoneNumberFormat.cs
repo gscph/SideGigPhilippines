@@ -20,6 +20,12 @@ public interface IPhoneNumberFormat
     string? Region => null;
 
     bool TryNormalize(string? input, [NotNullWhen(true)] out string? e164);
+
+    /// <summary>
+    /// The typed number grouped the way it is said, shown in the box as the person types (e.g. "0917 123 4567").
+    /// The default leaves it as typed.
+    /// </summary>
+    string Group(string input) => input;
 }
 
 /// <summary>Default <see cref="IPhoneNumberFormat"/>: a leading <c>+</c> and 8–15 digits; spaces and dashes are ignored.</summary>

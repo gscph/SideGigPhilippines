@@ -54,4 +54,33 @@ public class PhilippineMobileTests
         format.Region.Should().Contain("+63");
         PhilippineMobile.TryNormalize(format.Placeholder, out _).Should().BeTrue("the example number in the box is itself valid");
     }
+
+    [Theory]
+    [InlineData("0", "0")]
+    [InlineData("0917", "0917")]
+    [InlineData("09171", "0917 1")]
+    [InlineData("09171234567", "0917 123 4567")]
+    [InlineData("0917 123 4567", "0917 123 4567")]
+    [InlineData("0917-123-4567", "0917 123 4567")]
+    [InlineData("9171234567", "917 123 4567")]
+    [InlineData("+639171234567", "+63 917 123 4567")]
+    [InlineData("639171234567", "63 917 123 4567")]
+    [InlineData("091712345678", "091712345678")]
+    [InlineData("028123456", "028123456")]
+    [InlineData("", "")]
+    public void Group_AsTyped_SpacesTheDigitsLikeTheyAreSaid(string typed, string shown)
+    {
+        PhilippineMobile.Group(typed).Should().Be(shown);
+    }
+
+    [Theory]
+    [InlineData("0917 1")]
+    [InlineData("0917 123 4567")]
+    [InlineData("+63 917 123 4567")]
+    public void Group_NeverChangesWhatTheNumberIs(string typed)
+    {
+        PhilippineMobile.TryNormalize(PhilippineMobile.Group(typed), out var grouped).Should()
+            .Be(PhilippineMobile.TryNormalize(typed, out var raw));
+        grouped.Should().Be(raw);
+    }
 }

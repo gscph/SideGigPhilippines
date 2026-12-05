@@ -53,7 +53,7 @@ public partial class PhoneSignIn : ComponentBase, IDisposable
         get => _phoneNumber;
         set
         {
-            _phoneNumber = value;
+            _phoneNumber = PhoneFormat.Group(value ?? string.Empty);
             _numberIncomplete = false;
         }
     }
@@ -170,7 +170,7 @@ public partial class PhoneSignIn : ComponentBase, IDisposable
     // "Send a new code" on the code step: the same number again, once the wait is over.
     private Task ResendAsync()
     {
-        _phoneNumber = _sentTo ?? _phoneNumber;
+        PhoneNumber = _sentTo ?? _phoneNumber;
         return SendCodeAsync();
     }
 

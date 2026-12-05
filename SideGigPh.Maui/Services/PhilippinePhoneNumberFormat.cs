@@ -14,4 +14,6 @@ public sealed class PhilippinePhoneNumberFormat : IPhoneNumberFormat
 
     public bool TryNormalize(string? input, [NotNullWhen(true)] out string? e164) =>
         PhilippineMobile.TryNormalize(input, out e164);
+
+    public string Group(string input) => PhilippineMobile.Group(input);
 }
