@@ -77,6 +77,7 @@ public class MeetLocationTests
         MapLinks.Web(place).Should().Be("https://www.google.com/maps/dir/?api=1&destination=14.529123,121.15&travelmode=driving");
         MapLinks.Frame(place).Should().StartWith("https://www.openstreetmap.org/export/embed.html?bbox=121.146,14.525123,121.154,14.533123")
             .And.EndWith("&marker=14.529123,121.15");
+        MapLinks.Frame(place, marker: false).Should().EndWith("&layer=mapnik");
     }
 
     // The chat's map frame loads inside the app; every other web address is a page the in-app browser shows (MainPage).

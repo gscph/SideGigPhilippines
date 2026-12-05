@@ -20,6 +20,10 @@ public partial class LocationButton : ComponentBase
     /// <summary>A precise point is already set.</summary>
     [Parameter] public bool IsSet { get; set; }
 
+    /// <summary>The point read on this phone, when there is one: shown on a small map with a pin (<c>MapFrame</c>), so
+    /// the person sees where the app thinks they are, as in a ride app. Only on this phone; the server never sends it back.</summary>
+    [Parameter] public GeoPoint? Point { get; set; }
+
     /// <summary>Why the point is asked for and who sees what, under the button.</summary>
     [Parameter] public string? Why { get; set; }
 

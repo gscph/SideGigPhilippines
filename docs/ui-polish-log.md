@@ -393,3 +393,28 @@ Found in a sign-up from a fresh account on the emulator, before any change.
   - Hick's Law and the Spark Effect: the person sees at once they may tick several, with no extra words.
   - Defaults pre-filled, but an honest one: the middle choice, not the cheapest, so the first results don't look like everyone costs too much.
 - **Code:** skeleton `ChoiceTile` (`Multiple`, check box icon) and `ChoiceTiles` (passes `Multiple`); `Pricing.CustomStart` (+ its test).
+
+## 33. Use my location shows where you are on a map
+
+- **Before:** after **Use my location**, the Where you work page and the post form only said "Location set from your
+  phone." The person couldn't check the pin was really where they are.
+- **After:** once there's a point, a map sits above that line with the app's own pin at its centre, a pulsing
+  brand-purple dot under it and a dark "You're here" / "Nandito ka" label on top, like Grab / Angkas / Lalamove. The
+  map is a still picture (no panning, `pointer-events: none`), so the pin can't drift off the place. OpenStreetMap's
+  blue pin is left off (`MapLinks.Frame(…, marker: false)`), keeping blue for the verified check. The chat's map is
+  unchanged. Only that phone shows it; the server still never sends the point back. The privacy policy says
+  OpenStreetMap now also gets the map area on these two screens. The pin and label carry a small shadow so they stand
+  out on a busy street map (the one place, besides `app-raised` cards, with a shadow).
+- **Why:** ride apps taught people to check the pin before they trust it; a sentence alone gives no feedback.
+- **Code:** skeleton `MapFrame` (`HereLabel`), `MapLinks.Frame(marker)`, `mobile-app-theme.css` (`app-map-here*`);
+  `Shared/LocationButton.razor(.cs)` (`Point`), `Professional/WorkAreaPage.razor`, `JobPosts/PostPartFields.razor`,
+  `Copy.LocationMapTitle` / `LocationYouAreHere`, `docs/legal/privacy-policy.md`; test in `MeetLocationTests`.
+- **Checked on the emulator** (Chrome on the Pixel 7 AVD, the same OSM frame and CSS in a test page, Metro Manila
+  point): the app's pin sits within ~2 px of OpenStreetMap's own pin for the same point. OSM's zoom buttons, dead on a
+  still map, were showing; the frame is now 56 px wider than its box so they fall outside, and the pin moves with the
+  centre (`left: calc(50% + 28px)`). The "© OpenStreetMap contributors" credit stays in view (the licence needs it),
+  and the map is 220 px tall so the credit doesn't eat it.
+- **Handover (next round):** not yet seen inside the app itself: the app opens on sign-in and the Firebase test phone
+  number isn't in the repo (a wrong guess costs SMS sends, `SmsSendLimit`); ask the owner or sign in with Google.
+  Then Me → Where you work → Use my location, and the post form's Where. Ideas left: the travel-distance circle on
+  Where you work, a "Not right? Try again" link. Next: scan other pages.

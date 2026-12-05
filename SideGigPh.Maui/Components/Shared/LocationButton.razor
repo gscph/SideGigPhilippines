@@ -1,4 +1,9 @@
 <MudStack Spacing="2">
+    @if (Point is { } here)
+    {
+        <MapFrame Point="here" Title="@T.Get(Copy.LocationMapTitle)" HereLabel="@T.Get(Copy.LocationYouAreHere)" />
+    }
+
     <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2">
         <MudIcon Icon="@(IsSet ? Icons.Material.Rounded.CheckCircle : Icons.Material.Rounded.LocationOn)"
                  Color="@(IsSet ? Color.Success : Color.Secondary)" Size="Size.Small" aria-hidden="true" />
