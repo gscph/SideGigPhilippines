@@ -453,3 +453,24 @@ Found on the emulator, signed out: type "0917" and tap Continue (no SMS goes out
   `Localization/CommonCopy.cs`.
 - **Handover (next round):** still signed out on the emulator (no test sign-in in the repo). Ideas on this screen:
   group the digits as you type ("0917 123 4567", like Grab); check the SMS code step and NamePage by code.
+
+## Handover after #157 (for round 8)
+
+- QA's open minor note on #35: if an earlier send failed (e.g. "No connection" banner) and Continue is then tapped
+  with a short number, the old banner stays next to the new box error (banners clear only on the next result). A fix:
+  let `PhoneSignIn` tell its parent to clear its banner (an `OnEditing` callback) when the box error shows or on typing.
+- Still signed out on the emulator; the "You're here" map (#33) is unseen in the signed-in app.
+- Ideas: group the phone digits as you type; scan the SMS code step and NamePage.
+
+## 36. Sign-in: one error at a time
+
+- **Before:** after a failed send (e.g. the "No connection" banner), tapping Continue with a short number showed the
+  new red box error under the phone box and kept the old banner at the bottom: two errors at once, the old one no
+  longer true. (QA's note on #35.)
+- **After:** `PhoneSignIn` raises `NumberRejected` when the box shows its own error; the three pages that host it
+  (`AuthPage`, `AddPhonePage`, onboarding `NumberField`) clear their banner (and the "number in use" card) then.
+- **Why:** one message, about the current problem, next to what to fix.
+- **Code:** skeleton `Auth/PhoneSignIn.razor.cs`, `AuthPage.razor`, `AddPhonePage.razor(.cs)`;
+  `Onboarding/NumberField.razor(.cs)`.
+- **Handover (next round):** still signed out on the emulator. Ideas: group the phone digits as you type; scan the SMS
+  code step and NamePage by code.

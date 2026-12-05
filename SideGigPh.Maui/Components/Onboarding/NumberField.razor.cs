@@ -65,6 +65,12 @@ public partial class NumberField : ComponentBase
         _phoneInUse = result.Error == AuthError.PhoneInUse;
     }
 
+    private void ClearError()
+    {
+        _error = null;
+        _phoneInUse = false;
+    }
+
     private async Task SentToChangedAsync(string? number)
     {
         _sentTo = number;
