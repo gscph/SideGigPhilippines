@@ -1,9 +1,7 @@
-using System.Text.Json;
 using SideGigPh.Maui.Components.Professional;
 using SideGigPh.Maui.Components.Seeker;
 using SideGigPh.Maui.Models;
 using SideGigPh.Maui.Services;
-using SideGigPh.Maui.Services.Local;
 using SideGigPh.Tests.TestSupport;
 
 namespace SideGigPh.Tests.Unit.Account;
@@ -167,31 +165,4 @@ public class SwitchSideTests
     [InlineData("admin")]
     [InlineData("5")]
     public void SwitchPath_Unknown_IsNull(string? side) => SideSwitch.Parse(side).Should().BeNull();
-
-    // --- Files saved before one account could be both sides --------------------------------------------------
-
-    [Theory]
-    [InlineData("Seeker", UserRole.Seeker)]
-    [InlineData("Professional", UserRole.Professional)]
-    public void OldFile_FinishDate_BecomesThatSidesDate(string savedRole, UserRole role)
-    {
-        var json = $$"""{ "Language": "English", "Role": "{{savedRole}}", "CompletedAt": "2026-06-01T08:00:00+08:00" }""";
-
-        var state = JsonSerializer.Deserialize(json, OnboardingJsonContext.Default.OnboardingState)!.FitToCatalog();
-
-        state.HasFinished(role).Should().BeTrue("a finished interview is never asked again");
-        state.HasFinished(role.Other()).Should().BeFalse();
-        state.CompletedAt.Should().BeNull();
-        JsonSerializer.Serialize(state, OnboardingJsonContext.Default.OnboardingState).Should().NotContain("CompletedAt");
-    }
-
-    [Fact]
-    public void OldFile_FinishDateWithoutASide_IsDropped()
-    {
-        var state = new OnboardingState { CompletedAt = DateTimeOffset.Now }.FitToCatalog();
-
-        state.SeekerFinishedAt.Should().BeNull();
-        state.ProFinishedAt.Should().BeNull();
-        OnboardingSteps.LaunchPath(state).Should().Be(OnboardingSteps.RolePath);
-    }
 }

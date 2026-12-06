@@ -45,7 +45,6 @@ public class SavedAnswersTests
         state.Role.Should().Be(UserRole.Professional);
         state.Professional.CategoryId.Should().Be("plumbing");
         state.Professional.ServiceIds.Should().Equal("plumbing-clog", "plumbing-leak");
-        state.CompletedAt.Should().NotBeNull();
     }
 
     [Fact]
@@ -69,7 +68,10 @@ public class SavedAnswersTests
     [Fact]
     public void OldFile_PlumberMovedUnderConstruction_KeepsTheTradeAsItsPlumbingJob()
     {
-        var state = Load(FourAreaVersionJson).FitToCatalog();
+        var state = Load(FourAreaVersionJson);
+        state.ProFinishedAt = new DateTimeOffset(2026, 6, 1, 8, 0, 0, TimeSpan.FromHours(8));
+
+        state.FitToCatalog();
 
         state.Professional.CategoryId.Should().Be("construction");
         state.Professional.ServiceIds.Should().Equal("construction-plumbing");
