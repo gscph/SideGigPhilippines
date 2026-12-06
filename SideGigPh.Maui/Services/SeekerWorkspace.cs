@@ -182,6 +182,7 @@ public sealed class SeekerWorkspace(
         {
             Answers.CategoryId = intent.CategoryId;
             Answers.ServiceId = intent.ServiceId;
+            Answers.OtherJobText = null; // as with a tapped trade: words typed for an earlier "Others" search don't ride along
         }
         else if (Answers.SearchText is { } typed)
         {

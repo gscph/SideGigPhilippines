@@ -9,11 +9,16 @@ namespace SideGigPh.Maui.Services;
 /// </summary>
 /// <param name="onPage">Runs a change on the page's renderer and redraws it (the page's <c>InvokeAsync</c> + <c>StateHasChanged</c>).</param>
 /// <param name="updated">Called with every new state (the Seeker's page lets them review once any job is completed).</param>
+/// <param name="linkChanged">
+/// Called when a pick starts or stops linking the two after the first read (a pick made, or the last one called off by
+/// either side): the page checks again whether Call and Text show.
+/// </param>
 public sealed class PickedJobsTracker(JobBoard board, AppVisibility visibility, string otherUid, Func<Action, Task> onPage,
-    Action<IReadOnlyList<PickedJob>>? updated = null, TimeProvider? clock = null) : IDisposable
+    Action<IReadOnlyList<PickedJob>>? updated = null, TimeProvider? clock = null, Func<Task>? linkChanged = null) : IDisposable
 {
     private PickedJobWatch? _watch;
     private bool _disposed;
+    private bool? _linked;
 
     /// <summary>Newest first, as the server answered.</summary>
     public IReadOnlyList<PickedJob> Jobs { get; private set; } = [];
@@ -24,10 +29,13 @@ public sealed class PickedJobsTracker(JobBoard board, AppVisibility visibility, 
     /// <summary>Reads the picked jobs and starts watching them (when the chat opens).</summary>
     public async Task LoadAsync() => Set(await board.PickedJobsAsync(otherUid));
 
-    /// <summary>A new message may come with a pick made meanwhile; an empty answer is a failed read, so the card stays.</summary>
+    /// <summary>
+    /// A new message may come with a pick made or called off meanwhile (a cancel sends its reason in the chat): the card
+    /// follows the answer, an empty one too; a failed read leaves it as it is.
+    /// </summary>
     public async Task RefreshAsync()
     {
-        if (await board.PickedJobsAsync(otherUid) is { Count: > 0 } jobs)
+        if (await board.ReadPickedJobsAsync(otherUid) is { } jobs)
         {
             Set(jobs);
         }
@@ -54,6 +62,13 @@ public sealed class PickedJobsTracker(JobBoard board, AppVisibility visibility, 
 
         Jobs = jobs;
         updated?.Invoke(jobs);
+        var linked = jobs.Count > 0;
+        if (_linked is { } was && was != linked && linkChanged is not null)
+        {
+            _ = linkChanged();
+        }
+
+        _linked = linked;
         _watch?.Dispose();
         PickedJobWatch? watch = null;
         watch = _watch = PickedJobWatch.Start(board, visibility, otherUid, jobs, changed => onPage(() =>
