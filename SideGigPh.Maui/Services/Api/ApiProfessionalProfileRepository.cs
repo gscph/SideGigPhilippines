@@ -11,16 +11,17 @@ namespace SideGigPh.Maui.Services.Api;
 /// <para>
 /// Listings change rarely, so answers are kept a while: a page of search results for <see cref="SearchFreshFor"/> (the
 /// server ranks them, so each query and page is its own request; Back to an earlier search reuses it), a listing for
-/// <see cref="ListingFreshFor"/> (the Inbox, the public profile and chats reuse it). Publishing or removing drops both.
+/// <see cref="ListingFreshFor"/> in <see cref="KeptListings"/>, shared with the Seeker's Inbox and the offers on a post
+/// (the public profile and chats reuse it). Publishing or removing drops both.
 /// </para>
 /// </summary>
-public sealed class ApiProfessionalProfileRepository(ApiClient api) : IProfessionalProfileRepository
+public sealed class ApiProfessionalProfileRepository(ApiClient api, KeptListings? kept = null) : IProfessionalProfileRepository
 {
     public static readonly TimeSpan SearchFreshFor = TimeSpan.FromSeconds(60);
     public static readonly TimeSpan ListingFreshFor = TimeSpan.FromMinutes(5);
 
     private readonly TimedCache<SearchResult> _searches = new(SearchFreshFor);
-    private readonly TimedCache<ProfessionalListing> _listings = new(ListingFreshFor);
+    private readonly KeptListings _listings = kept ?? new KeptListings();
 
     // Not from the kept listings: those carry no photo ids, and the restore needs the server's latest. Not through
     // ReadAsync either: a failed read must not look like "no listing" (the restore would treat a live worker as new).
@@ -52,7 +53,7 @@ public sealed class ApiProfessionalProfileRepository(ApiClient api) : IProfessio
             _searches.Set(path, result);
             foreach (var hit in result.InTown.Concat(result.OtherTowns))
             {
-                _listings.Set(hit.Pro.Id, hit.Pro);
+                _listings.Keep(hit.Pro);
             }
 
             return result;
@@ -74,7 +75,7 @@ public sealed class ApiProfessionalProfileRepository(ApiClient api) : IProfessio
             var listing = (await api.GetAsync($"professionals/{ApiClient.Escape(professionalId)}", ApiJson.Default.ListingDto))?.ToModel();
             if (listing is not null)
             {
-                _listings.Set(professionalId, listing);
+                _listings.Keep(listing);
             }
 
             return listing;
@@ -124,7 +125,7 @@ public sealed class ApiProfessionalProfileRepository(ApiClient api) : IProfessio
     /// <summary>The listing changed or was blocked: the next read of it, and every search, asks the server.</summary>
     public void Forget(string professionalId)
     {
-        _listings.Remove(professionalId);
+        _listings.Forget(professionalId);
         _searches.Clear();
     }
 

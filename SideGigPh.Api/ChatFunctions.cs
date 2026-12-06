@@ -7,12 +7,15 @@ using SideGigPh.Contracts;
 namespace SideGigPh.Api;
 
 /// <summary>In-app chat. Every call is about the caller's own chats; nobody else's can be read.</summary>
-public sealed class ChatFunctions(FirebaseTokenValidator auth, ChatStore chats, ChatNotifier notifier, UserStore users, CallerLimits limits)
+public sealed class ChatFunctions(
+    FirebaseTokenValidator auth, ChatStore chats, ChatNotifier notifier, UserStore users, ProfessionalStore professionals, CallerLimits limits)
 {
     /// <summary>
     /// <c>GET chats?side=seeker&amp;take=30&amp;before={chatId}</c> (or <c>side=professional</c>): one page of the caller's
-    /// Inbox on that side, newest first (<c>take</c> left out: <see cref="Paging.Inbox"/>). A
-    /// Skilled Worker reading theirs is active on the app (<see cref="UserStore.TouchAsync"/>, ranked in search).
+    /// Inbox on that side, newest first (<c>take</c> left out: <see cref="Paging.Inbox"/>). A Seeker's page carries each
+    /// worker's listing (<see cref="ChatDto.Professional"/>, read for the whole page at once), so the app doesn't read
+    /// the workers one by one. A Skilled Worker reading theirs is active on the app (<see cref="UserStore.TouchAsync"/>,
+    /// ranked in search).
     /// </summary>
     [Function("GetInbox")]
     public async Task<IActionResult> Inbox(
@@ -40,7 +43,16 @@ public sealed class ChatFunctions(FirebaseTokenValidator auth, ChatStore chats, 
         }
 
         string? before = request.Query["before"];
-        return new OkObjectResult(await chats.InboxAsync(uid, asSeeker, take, string.IsNullOrEmpty(before) ? null : before, cancellationToken));
+        var page = await chats.InboxAsync(uid, asSeeker, take, string.IsNullOrEmpty(before) ? null : before, cancellationToken);
+        if (!asSeeker || page.Count == 0)
+        {
+            return new OkObjectResult(page);
+        }
+
+        // Published listings only: a worker who took theirs down gets none, and the app leaves their chat out.
+        var listings = (await professionals.GetManyAsync([.. page.Select(chat => chat.ProfessionalId).Distinct()], cancellationToken))
+            .ToDictionary(listing => listing.Id);
+        return new OkObjectResult(page.Select(chat => chat with { Professional = listings.GetValueOrDefault(chat.ProfessionalId) }).ToList());
     }
 
     /// <summary>

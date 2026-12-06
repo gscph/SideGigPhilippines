@@ -10,18 +10,37 @@ namespace SideGigPh.Maui.Services.Api;
 /// message in one transaction, and only lets the two people in a chat read or write it. Live updates while a chat is
 /// open are a light poll of the chat (<see cref="WatchInterval"/>), paused while the app is hidden (<see cref="AppVisibility"/>).
 /// </summary>
-public sealed class ApiChatRepository(ApiClient api, AppVisibility visibility, ILogger<ApiChatRepository> logger, TimeProvider? clock = null) : IChatRepository
+public sealed class ApiChatRepository(
+    ApiClient api, AppVisibility visibility, ILogger<ApiChatRepository> logger, TimeProvider? clock = null, KeptListings? kept = null) : IChatRepository
 {
     /// <summary>How often an open chat checks for a new message.</summary>
     public static readonly TimeSpan WatchInterval = TimeSpan.FromSeconds(5);
 
     private readonly AppVisibility _visibility = visibility;
     private readonly TimeProvider _clock = clock ?? TimeProvider.System;
+    private readonly KeptListings _listings = kept ?? new KeptListings();
 
     public Task<IReadOnlyList<Chat>> GetInboxAsync(string personId, ChatSide side, string? beforeChatId = null) => api.ReadAsync<IReadOnlyList<Chat>>(async () =>
-        (await api.GetAsync($"chats?side={side.ToWire()}&take={Paging.Inbox}"
-            + (beforeChatId is null ? string.Empty : $"&before={ApiClient.Escape(beforeChatId)}"), ApiJson.Default.ListChatDto) ?? []).Select(dto => dto.ToModel()).ToList(),
+        (await ReadInboxAsync(side, beforeChatId)).Select(dto => dto.ToModel()).ToList(),
         [], $"the {side} Inbox of {personId}");
+
+    /// <summary>The page with each worker's listing, which is kept (<see cref="KeptListings"/>): opening their profile or chat next reads nothing.</summary>
+    public Task<IReadOnlyList<SeekerInboxChat>> GetSeekerInboxAsync(string seekerId, string? beforeChatId = null) => api.ReadAsync<IReadOnlyList<SeekerInboxChat>>(async () =>
+        (await ReadInboxAsync(ChatSide.Seeker, beforeChatId)).Select(dto =>
+        {
+            var pro = dto.Professional?.ToModel();
+            if (pro is not null)
+            {
+                _listings.Keep(pro);
+            }
+
+            return new SeekerInboxChat(dto.ToModel(), pro);
+        }).ToList(),
+        [], $"the Seeker Inbox of {seekerId}");
+
+    private async Task<List<ChatDto>> ReadInboxAsync(ChatSide side, string? beforeChatId) =>
+        await api.GetAsync($"chats?side={side.ToWire()}&take={Paging.Inbox}"
+            + (beforeChatId is null ? string.Empty : $"&before={ApiClient.Escape(beforeChatId)}"), ApiJson.Default.ListChatDto) ?? [];
 
     public Task<Chat?> GetAsync(string chatId) => api.ReadAsync(async () =>
         (await api.GetAsync($"chats/{ApiClient.Escape(chatId)}", ApiJson.Default.ChatDto))?.ToModel(),

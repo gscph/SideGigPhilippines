@@ -9,9 +9,9 @@ namespace SideGigPh.Maui.Services.Api;
 /// </summary>
 public sealed class ApiBadgeReviewRepository(ApiClient api) : IBadgeReviewRepository
 {
-    public Task<bool> IsOperatorAsync() => api.ReadAsync(async () =>
+    public Task<bool?> IsOperatorAsync() => api.ReadAsync<bool?>(async () =>
         (await api.GetAsync("ops/me", ApiJson.Default.AdminStatusDto))?.IsOperator == true,
-        false, "whether this account is an operator");
+        null, "whether this account is an operator");
 
     public Task<IReadOnlyList<PendingBadge>> PendingAsync(int take) => api.ReadAsync<IReadOnlyList<PendingBadge>>(async () =>
         (await api.GetAsync($"ops/verifications?take={take}", ApiJson.Default.ListAdminVerificationDto) ?? [])

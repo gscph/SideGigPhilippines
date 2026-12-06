@@ -52,7 +52,7 @@ public class WireContractTests
     public void ChatDto_FieldNamesNeverChange() =>
         FieldNames(Chat(), ApiJson.Default.ChatDto).Should().Equal(
             "id", "professionalId", "seekerId", "professionalName", "seekerName", "serviceId", "cityId", "urgencyId",
-            "budgetId", "lastMessage", "seekerReadAt", "professionalReadAt", "createdAt", "serviceName");
+            "budgetId", "lastMessage", "seekerReadAt", "professionalReadAt", "createdAt", "serviceName", "professional");
 
     [Fact]
     public void SendMessageRequest_FieldNamesNeverChange() =>
@@ -173,6 +173,12 @@ public class WireContractTests
                 ApiJson.Default.PickedJobDto)
             .Should().Contain(["meetLatitude", "meetLongitude", "meetSharedAt"]);
     }
+
+    // GET picked-jobs/{otherUid}: the chat's job card and whether it shows Call and Text, in one answer.
+    [Fact]
+    public void Picked_jobs_answer_field_names_never_change() =>
+        FieldNames(new PickedJobsDto([new PickedJobDto(1, "plumbing-clog", 900, At, true, false, false)], CanContact: true), ApiJson.Default.PickedJobsDto)
+            .Should().Equal("jobs", "canContact");
 
     // A post's, chat's and picked job's own copy of a trade's or job's name (an operator's rename never changes it).
     [Fact]

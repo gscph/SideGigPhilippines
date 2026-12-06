@@ -95,8 +95,7 @@ public partial class ThreadPage : ComponentBase, IDisposable
             _jobs = new PickedJobsTracker(Board, Visibility, proId, Redraw,
                 jobs => { if (jobs.Any(job => job.IsCompleted)) { Workspace.CompletedJobWith(proId); } });
             var read = Workspace.MarkReadAsync(Id);
-            var canContact = Contact.IsOpenAsync(Id);
-            var jobs = _jobs.LoadAsync();
+            var jobs = _jobs.LoadAsync(); // with whether Call and Text show: one read, not two
             _history = await Workspace.GetMessagesAsync(Id);
             _failed = _history.Count == 0 && (!Network.IsOnline || Workspace.ThreadWith(Id) is not null);
             _message = _history.Count == 0 && !_failed ? Workspace.DefaultMessage(_pro) : null;
@@ -105,8 +104,8 @@ public partial class ThreadPage : ComponentBase, IDisposable
                 _watch = Workspace.WatchChat(Id, _history.LastId, chat => InvokeAsync(() => ReloadAsync(chat)));
             }
 
-            _canContact = await canContact;
             await jobs;
+            _canContact = _jobs.CanContact;
             await read;
         }
     }
@@ -228,6 +227,7 @@ public partial class ThreadPage : ComponentBase, IDisposable
         if (_jobs is not null)
         {
             await _jobs.RefreshAsync();
+            _canContact = _jobs.CanContact;
         }
 
         StateHasChanged();

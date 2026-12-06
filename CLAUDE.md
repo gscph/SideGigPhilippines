@@ -51,12 +51,18 @@ changing that area.**
 - **Workspaces** (`ProWorkspace`, `SeekerWorkspace`, singletons) hold each side's data and actions and raise
   `Changed`; pages call them, keep rules in `Services/` (tests compile only `Models/` and `Services/`).
 - **Lists come in pages:** search (`Paging.Search` 4, ranked on the server), chat messages (`Paging.Messages` 20,
-  `ChatHistory`), Inbox (`Paging.Inbox` 30, `InboxPages`); each scrolls with the skeleton `LoadMoreOnScroll`. A
+  `ChatHistory`), Inbox (`Paging.Inbox` 30, `InboxPages`; the Seeker's page carries each worker's listing,
+  `ChatDto.Professional`, so it costs no read per chat); each scrolls with the skeleton `LoadMoreOnScroll`. A
   request without `take` gets one page too.
-- **Caching windows are named constants:** app `SearchFreshFor` 60 s, `ListingFreshFor` 5 min, `ActivityFreshFor`
-  15 s, chat poll `WatchInterval` 5 s (paused while the app is hidden, skeleton `AppVisibility`); server
-  `ListingCache` 30 s, `ConfigStore.ConfigFor` 12 h; the app config `RemoteConfigRules.FreshFor` 12 h (only for the app build that saved it: an update asks at once), then
-  `If-None-Match` → `304`. Writes update lists from the server's answer, never re-read everything.
+- **Caching windows are named constants:** app `SearchFreshFor` 60 s, `ListingFreshFor` 5 min (one `KeptListings`
+  that search, the Seeker's Inbox and a post's offers fill, so a profile or chat opened from them reads nothing; a
+  block, the Seeker's own review and marking a job done drop them),
+  `ActivityFreshFor` 15 s, `SeekerWorkspace.ReviewsFreshFor` 60 s (a worker's reviews for their profile and its pages;
+  the Seeker's own review drops them), chat poll `WatchInterval` 5 s (paused while the app is hidden, skeleton
+  `AppVisibility`); server `ListingCache` 30 s, `ConfigStore.ConfigFor` 12 h; the app config `RemoteConfigRules.FreshFor` 12 h (only for the app build that saved it: an update asks at once), then
+  `If-None-Match` → `304`. Once per run, not per screen: the phone's notification address per account and token
+  (`ApiUserRepository.SaveDeviceAsync`; after Delete account it goes again) and the operator check per account
+  (`BadgeReview.IsOperatorAsync`; a failed read asks again). Writes update lists from the server's answer, never re-read everything.
 - **App config** (trades, jobs with price guides, towns, answer lists): one `ConfigDto` from public
   `GET config`, loaded once per launch behind the splash (`LaunchRouter` → `AppConfigService.LoadAsync`), held by
   `ReferenceData` (`UseConfig`, guarded by `CanUse`); pages never fetch it. New stale-OK data goes into this config,
@@ -71,7 +77,8 @@ changing that area.**
   `db.InTransactionAsync`; a caller's own data sits under `…/me` / `…/mine`. Settings: `PhotoStorage`,
   `SqlDatabase`, `FirebaseProjectId`, optional `FirebaseServiceAccount`, `ShowErrorDetails`, `DocumentIntelligenceEndpoint` / `DocumentIntelligenceKey`, `AdminUids`. **Cold starts:** the
   app's `ServerWarmup` calls signed-in `GET warmup` (`WarmupStore`: `SELECT 1`, at most once a minute per instance)
-  when it opens and when it comes back after `IdleAfter` (5 min), so the Function App and the auto-pausing database
+  when it opens and when it comes back after `IdleAfter` (5 min) without a wake or any answer from the server
+  (`ApiClient.LastAnswerAt`: it was awake then), so the Function App and the auto-pausing database
   wake behind the splash instead of on the first search.
 - **Chats:** an open chat is a full screen outside the tab shell (`Components/Chats/ChatScreen`: pinned header, one divider per day, "3 hr ago" under the last bubble of each sender's run (`ChatTimeline`), pinned box with a **Send** button). Only the Seeker starts a chat (id `{proId}_{seekerId}`); the server stamps times and takes the worker's
   name from their listing; reviews only 24 h after the chat started (`ReviewRules`, both sides), or at once after a
@@ -89,8 +96,9 @@ changing that area.**
   **Notifications:** a customer writing to a worker rings, a worker's reply only badges the icon; permission is asked
   only with a reason, never at first launch (`ChatAlerts`; a household is asked right after its first post). A new
   job post rings the workers its Requests feed would show it to (`JobAlerts`, `JobPostStore.WorkersToAlertAsync`, at
-  most `MaxWorkers` 30: a service they offer first, then nearest; a retry doesn't ring again), and an offer rings the
-  household; channels `requests` / `offers`, a tap opens the feed or `/posts/{id}/offers` (`ChatAlerts.PathFor`).
+  most `MaxWorkers` 30: a service they offer first, then nearest; a retry doesn't ring again; the household waits on
+  Post, so their phones are read in three queries, `PushDeviceStore.TargetsAsync`, and the notifications go side by
+  side), and an offer rings the household; channels `requests` / `offers`, a tap opens the feed or `/posts/{id}/offers` (`ChatAlerts.PathFor`).
 - **Error reports** (`Services/Diagnostics/`): logged errors (`ErrorLogLoggerProvider`), and crashes
   go into `ErrorLog` (`diagnostics.json`), **scrubbed when recorded and again on
   the server** (`ErrorReportRules.Scrub`: no tokens, numbers, emails, uids, query strings), and `ErrorReportSender`
@@ -219,8 +227,10 @@ changing that area.**
   but the listing's owner (search, profiles, offers); the two sides talk in the app's chat, and **Call and Text** show on both
   chat pages only once a picked offer links them (`GET contacts/{otherUid}` → `ContactDto`,
   `JobPostStore.ContactNumberAsync`; null with no pick, a block, or no number). **The app never shows the number:** pages
-  know only whether they may contact (`PickedContact.IsOpenAsync`); each tap (`Components/Shared/ContactButtons`) reads it
-  then and hands it straight to the dialer / SMS app (`PickedContact.CallAsync` / `TextAsync`), which still show it
+  know only whether they may contact, which comes with the chat's picked jobs (`GET picked-jobs/{otherUid}` →
+  `PickedJobsDto.CanContact`, the same rule, `PickedJobsTracker.CanContact`: a chat opens on one read); each tap
+  (`Components/Shared/ContactButtons`) reads the number then and hands it straight to the dialer / SMS app
+  (`PickedContact.CallAsync` / `TextAsync`), which still show it
   (UI-only on purpose, free: in-app VoIP calls like Messenger, e.g. Agora, were offered and deferred).
 - **There is no loading screen:** a page that loads shows **skeletons** (MudSkeleton in the shape of what comes: `ResultsSkeleton` / `ResultRowSkeleton` for search results, `ProfileSkeleton`, `ReviewRowSkeleton`, `ChatSkeleton`, gray rows on lists), and a tapped action waits in its own button (skeleton `BusyText`: the label turns into a small spinner; `InterviewStep.Busy`, `ConfirmActionCard.Busy`) or, for a photo upload, a gray tile in the grid; only the launch splash (`SplashScreen` in `LaunchRouter`) stays.
 - **App shell:** skeleton `AppShell` (top bar, optional banner, bottom tabs); each side's thin layout

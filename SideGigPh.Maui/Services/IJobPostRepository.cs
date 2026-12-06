@@ -56,8 +56,11 @@ public interface IJobPostRepository
     /// <summary>The worker's own offers, newest change first, with how each stands (empty when the read failed).</summary>
     Task<IReadOnlyList<MyOffer>> GetMyOffersAsync();
 
-    /// <summary>The picked jobs between this person and <paramref name="otherUid"/>, newest first. Empty when none or it can't be read.</summary>
-    Task<IReadOnlyList<PickedJob>> GetPickedJobsAsync(string otherUid);
+    /// <summary>
+    /// The picked jobs between this person and <paramref name="otherUid"/>, newest first, and whether their chat shows
+    /// Call and Text. <see cref="PickedJobs.None"/> when there are none or it can't be read.
+    /// </summary>
+    Task<PickedJobs> GetPickedJobsAsync(string otherUid);
 
     /// <summary>This person marks a picked job done; answers with it. Throws when it didn't send (status 404: not theirs).</summary>
     Task<PickedJob> MarkDoneAsync(long postId);

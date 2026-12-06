@@ -12,7 +12,10 @@ namespace SideGigPh.Api;
 /// </summary>
 public sealed class PickedJobFunctions(FirebaseTokenValidator auth, PickedJobStore jobs, CallerLimits limits)
 {
-    /// <summary><c>GET picked-jobs/{otherUid}</c>: the picked jobs between the caller and that person, newest first (empty when none).</summary>
+    /// <summary>
+    /// <c>GET picked-jobs/{otherUid}</c>: the picked jobs between the caller and that person, newest first (empty when
+    /// none), and whether their chat shows Call and Text (<see cref="PickedJobsDto"/>).
+    /// </summary>
     [Function("GetPickedJobs")]
     public async Task<IActionResult> Between(
         [HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "picked-jobs/{otherUid}")] HttpRequest request,
@@ -24,7 +27,7 @@ public sealed class PickedJobFunctions(FirebaseTokenValidator auth, PickedJobSto
             return new UnauthorizedResult();
         }
 
-        return new OkObjectResult(await jobs.BetweenAsync(uid, otherUid, cancellationToken));
+        return new OkObjectResult(await jobs.WithAsync(uid, otherUid, cancellationToken));
     }
 
     /// <summary>

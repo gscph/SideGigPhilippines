@@ -4,4 +4,7 @@ namespace SideGigPh.Maui.Services;
 public interface IServerWarmup
 {
     Task WarmUpAsync();
+
+    /// <summary>When the server last answered any request from this app (null before the first): it was awake then.</summary>
+    DateTimeOffset? LastAnswerAt { get; }
 }

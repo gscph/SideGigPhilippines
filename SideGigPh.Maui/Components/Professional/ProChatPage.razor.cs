@@ -140,11 +140,10 @@ public partial class ProChatPage : ComponentBase, IDisposable
 
         _jobs = new PickedJobsTracker(Board, Visibility, _chat.SeekerId, Redraw);
         var read = Workspace.MarkReadAsync(ChatId);
-        var canContact = Contact.IsOpenAsync(_chat.SeekerId);
-        var jobs = _jobs.LoadAsync();
+        var jobs = _jobs.LoadAsync(); // with whether Call and Text show: one read, not two
         _history = await Workspace.GetMessagesAsync(ChatId);
-        _canContact = await canContact;
         await jobs;
+        _canContact = _jobs.CanContact;
         await read;
     }
 
@@ -190,10 +189,11 @@ public partial class ProChatPage : ComponentBase, IDisposable
         _scrollToEnd = true;
         await Workspace.MarkReadAsync(ChatId);
 
-        // The pick's first message: the card appears without reopening.
+        // The pick's first message: the card, and Call and Text, appear without reopening.
         if (_jobs is not null)
         {
             await _jobs.RefreshAsync();
+            _canContact = _jobs.CanContact;
         }
 
         StateHasChanged();

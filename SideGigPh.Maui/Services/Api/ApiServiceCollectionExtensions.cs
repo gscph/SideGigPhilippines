@@ -16,6 +16,7 @@ public static class ApiServiceCollectionExtensions
         services.AddSingleton<ApiClient>();
         services.TryAddSingleton<AppVisibility>(); // AddMobileAppTheme's; tests call only this
         services.AddSingleton<IPhotoStore, ApiPhotoStore>();
+        services.AddSingleton<KeptListings>(); // one store for the listings search, the Seeker's Inbox and offers bring
         services.AddSingleton<IProfessionalProfileRepository, ApiProfessionalProfileRepository>();
         services.AddSingleton<IUserRepository, ApiUserRepository>();
         services.AddSingleton<IChatRepository, ApiChatRepository>();

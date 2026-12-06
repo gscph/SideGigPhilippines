@@ -31,6 +31,14 @@ public sealed class SeekerWorkspace(
     /// <summary>How long the Inbox and reviews count as fresh: switching tabs within this doesn't ask the server again.</summary>
     public static readonly TimeSpan ActivityFreshFor = TimeSpan.FromSeconds(15);
 
+    /// <summary>
+    /// How long a worker's reviews, read for their profile, are reused: the profile, "Show all reviews" and Back to the
+    /// profile read them once. The Seeker's own review of that worker, or a block, drops them at once.
+    /// </summary>
+    public static readonly TimeSpan ReviewsFreshFor = TimeSpan.FromSeconds(60);
+
+    private readonly Dictionary<string, (IReadOnlyList<Review> Reviews, DateTimeOffset At)> _reviewsOf = [];
+
     private OnboardingState? _state;
     private readonly HashSet<string> _completedWith = [];
     private Task<bool>? _loading;
@@ -244,7 +252,29 @@ public sealed class SeekerWorkspace(
 
     public Task<ProfessionalListing?> GetProAsync(string professionalId) => profiles.GetByIdAsync(professionalId);
 
-    public Task<IReadOnlyList<Review>> GetReviewsAsync(string professionalId) => reviews.GetForProfessionalAsync(professionalId);
+    /// <summary>
+    /// A worker's reviews, newest first, reused for <see cref="ReviewsFreshFor"/>. An empty answer isn't kept: it may be a
+    /// read that failed (offline), and the page offers Try again.
+    /// </summary>
+    public async Task<IReadOnlyList<Review>> GetReviewsAsync(string professionalId)
+    {
+        if (_reviewsOf.TryGetValue(professionalId, out var kept) && DateTimeOffset.UtcNow - kept.At < ReviewsFreshFor)
+        {
+            return kept.Reviews;
+        }
+
+        var read = await reviews.GetForProfessionalAsync(professionalId);
+        if (read.Count > 0)
+        {
+            _reviewsOf[professionalId] = (read, DateTimeOffset.UtcNow);
+        }
+        else
+        {
+            _reviewsOf.Remove(professionalId);
+        }
+
+        return read;
+    }
 
     public InboxThread? ThreadWith(string professionalId) => Threads.FirstOrDefault(t => t.Pro.Id == professionalId);
 
@@ -354,6 +384,8 @@ public sealed class SeekerWorkspace(
             thread.Chat.ServiceId,
             DateTimeOffset.Now);
         await reviews.SaveAsync(review);
+        _reviewsOf.Remove(pro.Id); // their profile shows the new review, and its stars, at once
+        profiles.Forget(pro.Id);
         MyReviews = [review, .. MyReviews.Where(r => r.ProfessionalId != pro.Id)];
 
         Answers.ReviewerName = name;
@@ -424,6 +456,7 @@ public sealed class SeekerWorkspace(
     private void Hide(string personId)
     {
         profiles.Forget(personId);
+        _reviewsOf.Remove(personId);
         Threads = [.. Threads.Where(t => t.Pro.Id != personId)];
         Changed?.Invoke();
     }
@@ -440,26 +473,27 @@ public sealed class SeekerWorkspace(
         HasMoreThreads = false;
         _oldestChatId = null;
         MyReviews = [];
+        _reviewsOf.Clear();
     }
 
     /// <summary>Re-reads the Inbox and reviews unless they were read within <see cref="ActivityFreshFor"/> (a tab opening).</summary>
     public Task RefreshIfStaleAsync() =>
         DateTimeOffset.UtcNow - _refreshedAt < ActivityFreshFor ? Task.CompletedTask : RefreshActivityAsync();
 
-    /// <summary>Re-reads the Inbox and the Seeker's reviews, side by side; the pros' listings come from the cache when it has them.</summary>
+    /// <summary>Re-reads the Inbox (each chat with its pro's listing, in one answer) and the Seeker's reviews, side by side.</summary>
     public async Task RefreshActivityAsync()
     {
-        var inbox = chats.GetInboxAsync(MyId, ChatSide.Seeker);
+        var inbox = chats.GetSeekerInboxAsync(MyId);
         var written = reviews.GetBySeekerAsync(MyId);
         var firstPage = await inbox;
-        var page = await ThreadsOfAsync(firstPage);
+        var page = ThreadsOf(firstPage);
         var full = InboxPages.IsFull(firstPage.Count);
         var merged = InboxPages.WithFirstPage(page, full, Threads, thread => thread.Chat);
         if (merged.Count == page.Count)
         {
             // Nothing older kept: the fresh page is the whole list so far.
             HasMoreThreads = full;
-            _oldestChatId = firstPage.Count == 0 ? null : firstPage[^1].Id;
+            _oldestChatId = firstPage.Count == 0 ? null : firstPage[^1].Chat.Id;
         }
 
         Threads = merged;
@@ -476,23 +510,20 @@ public sealed class SeekerWorkspace(
             return;
         }
 
-        var older = await chats.GetInboxAsync(MyId, ChatSide.Seeker, _oldestChatId);
-        Threads = InboxPages.WithOlder(Threads, await ThreadsOfAsync(older), thread => thread.Chat);
+        var older = await chats.GetSeekerInboxAsync(MyId, _oldestChatId);
+        Threads = InboxPages.WithOlder(Threads, ThreadsOf(older), thread => thread.Chat);
         HasMoreThreads = InboxPages.IsFull(older.Count);
         if (older.Count > 0)
         {
-            _oldestChatId = older[^1].Id;
+            _oldestChatId = older[^1].Chat.Id;
         }
 
         Changed?.Invoke();
     }
 
-    /// <summary>Each chat with its pro's listing (from the cache when it has them). A pro who took their listing down drops out.</summary>
-    private async Task<IReadOnlyList<InboxThread>> ThreadsOfAsync(IReadOnlyList<Chat> chatList)
-    {
-        var pros = await Task.WhenAll(chatList.Select(chat => profiles.GetByIdAsync(chat.ProfessionalId)));
-        return chatList.Zip(pros, (chat, pro) => pro is null ? null : new InboxThread(pro, chat)).OfType<InboxThread>().ToList();
-    }
+    /// <summary>Each chat with its pro's listing, as the server sent them. A pro who took their listing down drops out.</summary>
+    private static List<InboxThread> ThreadsOf(IReadOnlyList<SeekerInboxChat> page) =>
+        [.. page.Where(row => row.Pro is not null).Select(row => new InboxThread(row.Pro!, row.Chat))];
 
     private async Task<bool> LoadAsync()
     {

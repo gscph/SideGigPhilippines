@@ -21,15 +21,27 @@ public sealed class PickedJobsTracker(JobBoard board, AppVisibility visibility, 
     /// <summary>The job the card shows (null when no offer was ever picked between the two).</summary>
     public PickedJob? Newest => Jobs.FirstOrDefault();
 
-    /// <summary>Reads the picked jobs and starts watching them (when the chat opens).</summary>
-    public async Task LoadAsync() => Set(await board.PickedJobsAsync(otherUid));
+    /// <summary>
+    /// Call and Text show, as the last read said (it comes with the picked jobs, so a chat opens on one read). The page
+    /// never holds the number: <see cref="PickedContact"/> reads it on each tap.
+    /// </summary>
+    public bool CanContact { get; private set; }
+
+    /// <summary>Reads the picked jobs and whether Call and Text show, and starts watching them (when the chat opens).</summary>
+    public async Task LoadAsync()
+    {
+        var read = await board.PickedWithAsync(otherUid);
+        CanContact = read.CanContact;
+        Set(read.Jobs);
+    }
 
     /// <summary>A new message may come with a pick made meanwhile; an empty answer is a failed read, so the card stays.</summary>
     public async Task RefreshAsync()
     {
-        if (await board.PickedJobsAsync(otherUid) is { Count: > 0 } jobs)
+        if (await board.PickedWithAsync(otherUid) is { Jobs.Count: > 0 } read)
         {
-            Set(jobs);
+            CanContact = read.CanContact;
+            Set(read.Jobs);
         }
     }
 

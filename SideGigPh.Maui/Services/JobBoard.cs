@@ -147,7 +147,13 @@ public sealed class JobBoard(IJobPostRepository posts, IPhotoStore photos)
     public static int PhotoRoom(JobPostDraft draft) => Math.Max(0, MaxPhotos - draft.Photos.Count);
 
     /// <summary>The picked jobs between this person and <paramref name="otherUid"/>, newest first (for the chat's job card).</summary>
-    public Task<IReadOnlyList<PickedJob>> PickedJobsAsync(string otherUid) => posts.GetPickedJobsAsync(otherUid);
+    public async Task<IReadOnlyList<PickedJob>> PickedJobsAsync(string otherUid) => (await posts.GetPickedJobsAsync(otherUid)).Jobs;
+
+    /// <summary>
+    /// What a chat with <paramref name="otherUid"/> opens on, in one read: the picked jobs and whether Call and Text show
+    /// (<see cref="PickedContact"/> still reads the number on each tap).
+    /// </summary>
+    public Task<PickedJobs> PickedWithAsync(string otherUid) => posts.GetPickedJobsAsync(otherUid);
 
     /// <summary>This person marks the picked job done: the job as it is now, or null when it didn't send.</summary>
     public async Task<PickedJob?> MarkDoneAsync(PickedJob job)

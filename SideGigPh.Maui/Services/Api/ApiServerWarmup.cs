@@ -5,6 +5,8 @@ namespace SideGigPh.Maui.Services.Api;
 /// <summary><c>GET warmup</c> (see <see cref="ServerWarmup"/>). A failure is only a trail line: offline is normal.</summary>
 public sealed class ApiServerWarmup(ApiClient api, ILogger<ApiServerWarmup> logger) : IServerWarmup
 {
+    public DateTimeOffset? LastAnswerAt => api.LastAnswerAt;
+
     public async Task WarmUpAsync()
     {
         try

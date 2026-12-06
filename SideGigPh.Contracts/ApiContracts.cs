@@ -261,6 +261,12 @@ public sealed record ReviewSummaryDto(double Average, int Count);
 
 public sealed record MessageDto(string Id, string ChatId, string SenderId, string Kind, string? Text, DateTimeOffset At);
 
+/// <summary>One chat between a Seeker and a Skilled Worker (id <c>{professionalId}_{seekerId}</c>).</summary>
+/// <param name="ServiceName">The job's name when the chat started (an operator's later rename doesn't change it).</param>
+/// <param name="Professional">
+/// The worker's listing (photo, trade), only in the Seeker's Inbox (<c>GET chats?side=seeker</c>), so its rows need no
+/// read per worker; null everywhere else, and for a worker who took their listing down.
+/// </param>
 public sealed record ChatDto(
     string Id,
     string ProfessionalId,
@@ -275,7 +281,8 @@ public sealed record ChatDto(
     DateTimeOffset? SeekerReadAt,
     DateTimeOffset? ProfessionalReadAt,
     DateTimeOffset CreatedAt,
-    CatalogNameDto? ServiceName = null);
+    CatalogNameDto? ServiceName = null,
+    ListingDto? Professional = null);
 
 /// <summary>
 /// <c>POST chats/{chatId}/messages</c>. The first message creates the chat from the names and job here (only the

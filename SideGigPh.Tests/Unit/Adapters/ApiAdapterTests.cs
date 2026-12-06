@@ -337,6 +337,37 @@ public class ApiAdapterTests
         (await chats.GetMessagesAsync("pro-1_seeker-1")).Select(m => m.Kind).Should().Equal(ChatMessageKind.Text, ChatMessageKind.Call);
     }
 
+    // The Seeker's Inbox comes with each worker's listing (one answer, not one read per chat), and those listings are
+    // kept where the profile looks: opening a worker from the Inbox asks the server nothing more.
+    [Fact]
+    public async Task SeekerInbox_BringsEachWorkersListing_SoOpeningTheirProfileAsksNothingMore()
+    {
+        var server = new StubServer();
+        server.Answer("GET chats?side=seeker&take=30", HttpStatusCode.OK, Json(new List<ChatDto>
+        {
+            ChatDto() with { Professional = ListingDto("pro-1") },
+            ChatDto() with { Id = "pro-2_seeker-1", ProfessionalId = "pro-2" }, // took their listing down
+        }, ApiJson.Default.ListChatDto));
+        var kept = new KeptListings();
+        var chats = new ApiChatRepository(server.Client(), new AppVisibility(), NullLogger<ApiChatRepository>.Instance, kept: kept);
+        var profiles = new ApiProfessionalProfileRepository(server.Client(), kept);
+
+        var inbox = await chats.GetSeekerInboxAsync("seeker-1");
+
+        inbox.Select(row => row.Pro?.Id).Should().Equal("pro-1", null);
+        inbox[0].Chat.LastMessage.Text.Should().Be("Hi po");
+        (await profiles.GetByIdAsync("pro-1"))!.DisplayName.Should().Be("Maria");
+        server.Requests.Select(r => r.Route).Should().Equal("GET chats?side=seeker&take=30");
+    }
+
+    [Fact]
+    public async Task SeekerInbox_Offline_IsEmpty()
+    {
+        var chats = new ApiChatRepository(new StubServer { Offline = true }.Client(), new AppVisibility(), NullLogger<ApiChatRepository>.Instance);
+
+        (await chats.GetSeekerInboxAsync("seeker-1")).Should().BeEmpty();
+    }
+
     [Fact]
     public async Task Chats_OlderMessages_AskForThePageBeforeTheOldestShown()
     {
@@ -500,6 +531,9 @@ public class ApiAdapterTests
         await new ApiReviewRepository(server.Client()).Invoking(r => r.SaveAsync(review)).Should().ThrowAsync<HttpRequestException>();
     }
 
+    private static ApiUserRepository Users(StubServer server, FakeIdentity? identity = null) =>
+        new(server.Client(), identity ?? new FakeIdentity(TestData.Worker()));
+
     [Fact]
     public async Task Profile_GetSaveDelete()
     {
@@ -508,7 +542,7 @@ public class ApiAdapterTests
         server.Answer("GET users/me", HttpStatusCode.OK, Json(dto, ApiJson.Default.UserDto));
         server.Answer("PUT users/me", HttpStatusCode.OK, Json(dto, ApiJson.Default.UserDto));
         server.Answer("DELETE users/me", HttpStatusCode.NoContent);
-        var users = new ApiUserRepository(server.Client());
+        var users = Users(server);
 
         var profile = await users.GetAsync("uid");
         await users.SaveAsync(profile!);
@@ -524,7 +558,7 @@ public class ApiAdapterTests
         var server = new StubServer();
         server.Answer("PUT users/me/devices", HttpStatusCode.NoContent);
 
-        await new ApiUserRepository(server.Client()).SaveDeviceAsync("fcm-1", Wire.Ios);
+        await Users(server).SaveDeviceAsync("fcm-1", Wire.Ios);
 
         var request = server.Requests.Single();
         request.Route.Should().Be("PUT users/me/devices");
@@ -537,15 +571,54 @@ public class ApiAdapterTests
         var server = new StubServer();
         server.Answer("PUT users/me/devices", HttpStatusCode.BadRequest);
 
-        var save = () => new ApiUserRepository(server.Client()).SaveDeviceAsync("fcm-1", Wire.Android);
+        var save = () => Users(server).SaveDeviceAsync("fcm-1", Wire.Android);
 
         await save.Should().ThrowAsync<Exception>();
+    }
+
+    // The layouts register the phone each time the tabs open, and a Seeker's message asks again: the server already has
+    // the same account and token, so only a change (new token, another account, the server forgot it) goes out.
+    [Fact]
+    public async Task Device_IsSentOncePerAccountAndToken_AndAgainWhenEitherChangesOrTheServerForgotIt()
+    {
+        var server = new StubServer();
+        server.Answer("PUT users/me/devices", HttpStatusCode.NoContent);
+        server.Answer("DELETE users/me", HttpStatusCode.NoContent);
+        var identity = new FakeIdentity(TestData.Worker());
+        var users = Users(server, identity);
+
+        await users.SaveDeviceAsync("fcm-1", Wire.Android);
+        await users.SaveDeviceAsync("fcm-1", Wire.Android);
+        await users.SaveDeviceAsync("fcm-1", Wire.Android);
+        server.CountOf("PUT users/me/devices").Should().Be(1);
+
+        await users.SaveDeviceAsync("fcm-2", Wire.Android); // Firebase gave the phone a new token
+        identity.User = TestData.SeekerUser();
+        await users.SaveDeviceAsync("fcm-2", Wire.Android); // another account on this phone takes it
+        await users.DeleteAsync(TestData.SeekerUid);         // the server forgets the person's phones with the profile
+        await users.SaveDeviceAsync("fcm-2", Wire.Android);
+
+        server.CountOf("PUT users/me/devices").Should().Be(4);
+    }
+
+    [Fact]
+    public async Task Device_NotTaken_IsSentAgainNextTime()
+    {
+        var server = new StubServer();
+        server.Answer("PUT users/me/devices", HttpStatusCode.BadRequest);
+        var users = Users(server);
+        await users.Invoking(u => u.SaveDeviceAsync("fcm-1", Wire.Android)).Should().ThrowAsync<Exception>();
+
+        server.Answer("PUT users/me/devices", HttpStatusCode.NoContent);
+        await users.SaveDeviceAsync("fcm-1", Wire.Android);
+
+        server.CountOf("PUT users/me/devices").Should().Be(2);
     }
 
     [Fact]
     public async Task Profile_NotSavedYet_IsNull()
     {
-        (await new ApiUserRepository(new StubServer().Client()).GetAsync("uid")).Should().BeNull();
+        (await Users(new StubServer()).GetAsync("uid")).Should().BeNull();
     }
 
     [Fact]
@@ -557,6 +630,78 @@ public class ApiAdapterTests
         using var _ = await client.SendAsync(HttpMethod.Get, "users/me");
 
         server.Requests.Single().Token.Should().BeNull();
+    }
+
+    // --- Job posts and the operator ---------------------------------------------------
+
+    // A chat opens on one read: the picked jobs say whether Call and Text show (the number itself is read on a tap).
+    [Fact]
+    public async Task PickedJobs_ComeWithWhetherCallAndTextShow_AndAFailedReadShowsNone()
+    {
+        var server = new StubServer();
+        server.Answer("GET picked-jobs/seeker-1", HttpStatusCode.OK, Json(
+            new PickedJobsDto([new PickedJobDto(7, "aircon-cleaning", 900, At, false, false, false)], CanContact: true), ApiJson.Default.PickedJobsDto));
+
+        var read = await new ApiJobPostRepository(server.Client()).GetPickedJobsAsync("seeker-1");
+
+        read.CanContact.Should().BeTrue();
+        read.Jobs.Should().ContainSingle().Which.PostId.Should().Be(7);
+        server.Requests.Should().ContainSingle();
+        (await new ApiJobPostRepository(new StubServer { Offline = true }.Client()).GetPickedJobsAsync("seeker-1")).Should().Be(PickedJobs.None);
+    }
+
+    [Fact]
+    public async Task Offers_BringEachWorkersListing_SoOpeningTheirProfileAsksNothingMore_UntilAJobIsMarkedDone()
+    {
+        var server = new StubServer();
+        server.Answer("GET job-posts/7/offers", HttpStatusCode.OK, Json(new List<JobOfferDto>
+        {
+            new(3, 7, ListingDto("pro-3"), 650, "Bukas", JobOfferStatuses.Sent, false, 2, At),
+        }, ApiJson.Default.ListJobOfferDto));
+        server.Answer("POST picked-jobs/7/done", HttpStatusCode.OK, Json(new PickedJobDto(7, "aircon-cleaning", 650, At, true, true, true), ApiJson.Default.PickedJobDto));
+        server.Answer("GET professionals/pro-3", HttpStatusCode.OK, Json(ListingDto("pro-3") with { CompletedJobs = 1 }, ApiJson.Default.ListingDto));
+        var kept = new KeptListings();
+        var posts = new ApiJobPostRepository(server.Client(), kept);
+        var profiles = new ApiProfessionalProfileRepository(server.Client(), kept);
+
+        (await posts.GetOffersAsync(7)).Should().ContainSingle().Which.Pro.Id.Should().Be("pro-3");
+        (await profiles.GetByIdAsync("pro-3"))!.CompletedJobs.Should().Be(0);
+        server.CountOf("GET professionals/pro-3").Should().Be(0);
+
+        await posts.MarkDoneAsync(7);
+
+        (await profiles.GetByIdAsync("pro-3"))!.CompletedJobs.Should().Be(1, "a completed job counts on the worker's profile at once");
+    }
+
+    [Fact]
+    public async Task OperatorCheck_IsTheServersAnswer_AndAFailedReadIsUnknown()
+    {
+        var server = new StubServer();
+        server.Answer("GET ops/me", HttpStatusCode.OK, Json(new AdminStatusDto(true), ApiJson.Default.AdminStatusDto));
+
+        (await new ApiBadgeReviewRepository(server.Client()).IsOperatorAsync()).Should().BeTrue();
+        (await new ApiBadgeReviewRepository(new StubServer { Offline = true }.Client()).IsOperatorAsync())
+            .Should().BeNull("unknown, so it is asked again next time");
+    }
+
+    // The warm-up stays quiet while the server answered within its window (ServerWarmup): any answer counts, even a
+    // refusal, and a request that got none leaves the time as it was.
+    [Fact]
+    public async Task LastAnswerAt_IsTheServersLastAnswer_AndNoAnswerLeavesIt()
+    {
+        var server = new StubServer();
+        var client = server.Client();
+        client.LastAnswerAt.Should().BeNull();
+
+        using (await client.SendAsync(HttpMethod.Get, "users/me"))
+        {
+        }
+
+        var answered = client.LastAnswerAt;
+        answered.Should().BeCloseTo(DateTimeOffset.UtcNow, TimeSpan.FromMinutes(1));
+        server.Offline = true;
+        await client.Invoking(c => c.SendAsync(HttpMethod.Get, "users/me")).Should().ThrowAsync<HttpRequestException>();
+        client.LastAnswerAt.Should().Be(answered);
     }
 
     // MauiProgram calls AddSideGigPhApi: every port must resolve, with the API photo store replacing the on-device one.

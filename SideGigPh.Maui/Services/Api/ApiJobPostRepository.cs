@@ -4,9 +4,15 @@ using SideGigPh.Maui.Models;
 
 namespace SideGigPh.Maui.Services.Api;
 
-/// <summary><see cref="IJobPostRepository"/> on SideGigPh.Api (<c>job-posts</c>): posting, the household's own posts, the worker's feed, offers.</summary>
-public sealed class ApiJobPostRepository(ApiClient api) : IJobPostRepository
+/// <summary>
+/// <see cref="IJobPostRepository"/> on SideGigPh.Api (<c>job-posts</c>): posting, the household's own posts, the worker's
+/// feed, offers. The workers' listings that come with the offers are kept (<see cref="KeptListings"/>), so opening one's
+/// profile from the offers reads nothing more; marking a job done drops them (it may count on the worker's listing).
+/// </summary>
+public sealed class ApiJobPostRepository(ApiClient api, KeptListings? kept = null) : IJobPostRepository
 {
+    private readonly KeptListings _listings = kept ?? new KeptListings();
+
     // A read that failed says nothing about the listing: assume there is one, so the page doesn't ask to publish.
     private static readonly JobPostFeed Empty = new([], HasMore: false, HasListing: true);
 
@@ -57,7 +63,12 @@ public sealed class ApiJobPostRepository(ApiClient api) : IJobPostRepository
     }
 
     public Task<IReadOnlyList<JobOffer>> GetOffersAsync(long postId) => api.ReadAsync<IReadOnlyList<JobOffer>>(async () =>
-        (await api.GetAsync($"job-posts/{postId}/offers", ApiJson.Default.ListJobOfferDto) ?? []).Select(dto => dto.ToModel()).ToList(),
+        (await api.GetAsync($"job-posts/{postId}/offers", ApiJson.Default.ListJobOfferDto) ?? []).Select(dto =>
+        {
+            var offer = dto.ToModel();
+            _listings.Keep(offer.Pro);
+            return offer;
+        }).ToList(),
         [], "the offers on a job post");
 
     public async Task<JobOffer> PickOfferAsync(long postId, long offerId)
@@ -75,14 +86,20 @@ public sealed class ApiJobPostRepository(ApiClient api) : IJobPostRepository
         (await api.GetAsync("offers/mine", ApiJson.Default.ListMyOfferDto) ?? []).Select(dto => dto.ToModel()).ToList(),
         [], "the worker's offers");
 
-    public Task<IReadOnlyList<PickedJob>> GetPickedJobsAsync(string otherUid) => api.ReadAsync<IReadOnlyList<PickedJob>>(async () =>
-        (await api.GetAsync($"picked-jobs/{ApiClient.Escape(otherUid)}", ApiJson.Default.ListPickedJobDto) ?? []).Select(dto => dto.ToModel()).ToList(),
-        [], "the picked jobs with someone");
+    public Task<PickedJobs> GetPickedJobsAsync(string otherUid) => api.ReadAsync(async () =>
+        await api.GetAsync($"picked-jobs/{ApiClient.Escape(otherUid)}", ApiJson.Default.PickedJobsDto) is { } answer
+            ? new PickedJobs([.. answer.Jobs.Select(dto => dto.ToModel())], answer.CanContact)
+            : PickedJobs.None,
+        PickedJobs.None, "the picked jobs with someone");
 
     public async Task<PickedJob> MarkDoneAsync(long postId)
     {
         using var response = await api.SendAsync(HttpMethod.Post, $"picked-jobs/{postId}/done");
         await api.EnsureWrittenAsync(response, "mark the job done");
+
+        // Once both sides marked it done, it counts on the worker's listing (services done): the kept copies go, so
+        // their profile shows it. The answer doesn't name the worker, and marking done is rare.
+        _listings.ForgetAll();
         return (await response.Content.ReadFromJsonAsync(ApiJson.Default.PickedJobDto))!.ToModel();
     }
 

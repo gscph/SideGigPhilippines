@@ -60,11 +60,27 @@ public sealed class PickedJobStore(SideGigPhDb db, ListingCache listings, AppEve
     public const int MaxBetween = 20;
 
     /// <summary>The picked jobs between the caller and <paramref name="otherUid"/>, either way round, newest first.</summary>
-    public async Task<List<PickedJobDto>> BetweenAsync(string uid, string otherUid, CancellationToken cancellationToken)
+    public async Task<List<PickedJobDto>> BetweenAsync(string uid, string otherUid, CancellationToken cancellationToken) =>
+        (await ReadBetweenAsync(uid, otherUid, cancellationToken)).Jobs;
+
+    /// <summary>
+    /// What a chat with <paramref name="otherUid"/> shows when it opens (<c>GET picked-jobs/{otherUid}</c>): the picked
+    /// jobs between the two (<see cref="BetweenAsync"/>) and whether Call and Text show, by the rule of
+    /// <see cref="JobPostStore.ContactNumberAsync"/>: a pick links them, neither blocked the other, and the other person
+    /// has a number. The number stays here; a tap reads it then.
+    /// </summary>
+    public async Task<PickedJobsDto> WithAsync(string uid, string otherUid, CancellationToken cancellationToken)
+    {
+        var (jobs, blocked) = await ReadBetweenAsync(uid, otherUid, cancellationToken);
+        return new PickedJobsDto(jobs, jobs.Count > 0 && !blocked && await JobPostStore.NumberOfAsync(db, otherUid, cancellationToken) is not null);
+    }
+
+    /// <summary>The picked jobs (see <see cref="BetweenAsync"/>), and whether either of the two blocked the other (read only when there are some).</summary>
+    private async Task<(List<PickedJobDto> Jobs, bool Blocked)> ReadBetweenAsync(string uid, string otherUid, CancellationToken cancellationToken)
     {
         if (uid == otherUid)
         {
-            return [];
+            return ([], false);
         }
 
         var rows = await (from o in db.JobOffers.AsNoTracking()
@@ -81,7 +97,7 @@ public sealed class PickedJobStore(SideGigPhDb db, ListingCache listings, AppEve
             .ToListAsync(cancellationToken);
         if (rows.Count == 0)
         {
-            return [];
+            return ([], false);
         }
 
         // A block either way hides the household's exact point from the other side, as it hides the phone number.
@@ -95,7 +111,7 @@ public sealed class PickedJobStore(SideGigPhDb db, ListingCache listings, AppEve
             .Where(r => (r.SeekerUid == uid && r.ProUid == otherUid) || (r.SeekerUid == otherUid && r.ProUid == uid))
             .Select(r => new Written(r.SeekerUid, r.Rating, r.UpdatedAt)).ToListAsync(cancellationToken);
         var now = DateTimeOffset.UtcNow;
-        return [.. rows.Select(r =>
+        return ([.. rows.Select(r =>
         {
             var householdUid = r.Household ? uid : otherUid;
             var ofWorker = ofWorkers.FirstOrDefault(w => w.HouseholdUid == householdUid);
@@ -118,7 +134,7 @@ public sealed class PickedJobStore(SideGigPhDb db, ListingCache listings, AppEve
                 MeetLongitude: completedAt is null && !blocked ? r.MeetLongitude : null,
                 MeetSharedAt: completedAt is null && !blocked && r.MeetLatitude is not null ? r.MeetSharedAt : null,
                 ServiceName: CatalogNames.Of(r.ServiceLabelEnglish, r.ServiceLabelTaglish));
-        })];
+        })], blocked);
     }
 
     /// <summary>One review between the two: the household it is about or by, its stars and when it was last written.</summary>
