@@ -54,6 +54,7 @@ namespace SideGigPh.Contracts;
 [JsonSerializable(typeof(ContactDto))]
 [JsonSerializable(typeof(PickedJobDto))]
 [JsonSerializable(typeof(List<PickedJobDto>))]
+[JsonSerializable(typeof(PickedJobsDto))]
 [JsonSerializable(typeof(SaveHouseholdReviewRequest))]
 [JsonSerializable(typeof(CancelPickRequest))]
 [JsonSerializable(typeof(ShareMeetLocationRequest))]

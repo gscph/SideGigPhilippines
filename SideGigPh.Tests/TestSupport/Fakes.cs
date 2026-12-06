@@ -69,8 +69,14 @@ public sealed class FakeProfiles : IProfessionalProfileRepository
         return Task.FromResult(SearchResults);
     }
 
-    public Task<ProfessionalListing?> GetByIdAsync(string professionalId) =>
-        Task.FromResult(ById.GetValueOrDefault(professionalId));
+    /// <summary>How many times one listing was asked for (the Seeker's Inbox brings them with the chats).</summary>
+    public int ByIdReads { get; private set; }
+
+    public Task<ProfessionalListing?> GetByIdAsync(string professionalId)
+    {
+        ByIdReads++;
+        return Task.FromResult(ById.GetValueOrDefault(professionalId));
+    }
 
     /// <summary>Thrown by the next publishes (e.g. a lost connection), after <see cref="LandsAnyway"/> is applied.</summary>
     public Exception? PublishThrows { get; set; }
@@ -253,6 +259,13 @@ public sealed class FakeChats : IChatRepository
             ? []
             : Inbox.Skip(start).Take(SideGigPh.Contracts.Paging.Inbox).ToList());
     }
+
+    /// <summary>The worker's listing the Seeker's Inbox brings with each chat, by worker id (null: they took it down).</summary>
+    public Func<string, ProfessionalListing?> ListingOf { get; set; } = _ => null;
+
+    /// <summary>Like the server: the Seeker's page of <see cref="Inbox"/>, each chat with <see cref="ListingOf"/> its worker (one Inbox read).</summary>
+    public async Task<IReadOnlyList<SeekerInboxChat>> GetSeekerInboxAsync(string seekerId, string? beforeChatId = null) =>
+        [.. (await GetInboxAsync(seekerId, ChatSide.Seeker, beforeChatId)).Select(chat => new SeekerInboxChat(chat, ListingOf(chat.ProfessionalId)))];
 
     public Task<Chat?> GetAsync(string chatId) => Task.FromResult(Inbox.FirstOrDefault(c => c.Id == chatId));
 
@@ -808,7 +821,14 @@ public sealed class FakeJobPosts : IJobPostRepository
     /// <summary>The numbers <see cref="GetContactNumberAsync"/> gives, by the other person's uid (a pick linked them).</summary>
     public Dictionary<string, string> Numbers { get; } = [];
 
-    public Task<string?> GetContactNumberAsync(string otherUid) => Task.FromResult(Numbers.GetValueOrDefault(otherUid));
+    /// <summary>How many times <see cref="GetContactNumberAsync"/> was asked (the number is read only on a Call or Text tap).</summary>
+    public int ContactReads { get; private set; }
+
+    public Task<string?> GetContactNumberAsync(string otherUid)
+    {
+        ContactReads++;
+        return Task.FromResult(Numbers.GetValueOrDefault(otherUid));
+    }
 
     /// <summary>The picked jobs <see cref="GetPickedJobsAsync"/> gives, by the other person's uid (none while <see cref="Fail"/>: a failed read).</summary>
     public Dictionary<string, List<PickedJob>> PickedWith { get; } = [];
@@ -816,8 +836,17 @@ public sealed class FakeJobPosts : IJobPostRepository
     /// <summary>The household ratings sent: household uid, stars, comment.</summary>
     public List<(string SeekerUid, int Rating, string? Comment)> HouseholdRatings { get; } = [];
 
-    public Task<IReadOnlyList<PickedJob>?> GetPickedJobsAsync(string otherUid) =>
-        Task.FromResult<IReadOnlyList<PickedJob>?>(Fail ? null : PickedWith.TryGetValue(otherUid, out var jobs) ? [.. jobs] : []);
+    /// <summary>Like the server: Call and Text show once a pick links the two and the other person has a number (<see cref="Numbers"/>).</summary>
+    public Task<PickedJobs?> GetPickedJobsAsync(string otherUid)
+    {
+        if (Fail)
+        {
+            return Task.FromResult<PickedJobs?>(null);
+        }
+
+        List<PickedJob> jobs = PickedWith.TryGetValue(otherUid, out var picked) ? [.. picked] : [];
+        return Task.FromResult<PickedJobs?>(new PickedJobs(jobs, jobs.Count > 0 && Numbers.ContainsKey(otherUid)));
+    }
 
     public Task<PickedJob> MarkDoneAsync(long postId)
     {

@@ -57,10 +57,11 @@ public interface IJobPostRepository
     Task<IReadOnlyList<MyOffer>> GetMyOffersAsync();
 
     /// <summary>
-    /// The picked jobs between this person and <paramref name="otherUid"/>, newest first. Empty when none (never picked,
-    /// or called off); null when it can't be read (offline), so an open chat's card can tell the two apart.
+    /// The picked jobs between this person and <paramref name="otherUid"/>, newest first, and whether their chat shows
+    /// Call and Text. <see cref="PickedJobs.None"/> when there are none; null when it can't be read (offline), so an
+    /// open chat can tell "no pick" from "didn't hear back".
     /// </summary>
-    Task<IReadOnlyList<PickedJob>?> GetPickedJobsAsync(string otherUid);
+    Task<PickedJobs?> GetPickedJobsAsync(string otherUid);
 
     /// <summary>This person marks a picked job done; answers with it. Throws when it didn't send (status 404: not theirs).</summary>
     Task<PickedJob> MarkDoneAsync(long postId);

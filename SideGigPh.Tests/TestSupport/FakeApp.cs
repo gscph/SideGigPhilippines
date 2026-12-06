@@ -19,6 +19,7 @@ public sealed class FakeApp
         Identity = new FakeIdentity(user);
         Text.Use(language);
         Analytics = new TarbahoAnalytics(PendingEvents, TimeProvider.System, NullLogger<TarbahoAnalytics>.Instance);
+        Chats.ListingOf = id => Profiles.ById.GetValueOrDefault(id); // like the server: the Seeker's Inbox brings the published listings
         Pro = new ProWorkspace(Store, Photos, Picker, Chats, Reviews, Profiles, Identity, Safety);
         Seeker = new SeekerWorkspace(Store, new ProfessionalSearch(Profiles), Profiles, Chats, Reviews, Identity, Picker, Photos, Safety, Text, Analytics);
         Account = new LocalAccount(Store, Identity, Users, Photos, Profiles, Chats, Reviews, JobPosts, Pro, Seeker, Text, NullLogger<LocalAccount>.Instance);

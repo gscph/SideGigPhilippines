@@ -8,8 +8,8 @@ namespace SideGigPh.Maui.Services;
 /// </summary>
 public interface IBadgeReviewRepository
 {
-    /// <summary>Whether the signed-in account is an operator (false when it isn't, or the call failed).</summary>
-    Task<bool> IsOperatorAsync();
+    /// <summary>Whether the signed-in account is an operator; null when the call failed (so it can be asked again).</summary>
+    Task<bool?> IsOperatorAsync();
 
     /// <summary>The requests waiting for a decision, oldest first.</summary>
     Task<IReadOnlyList<PendingBadge>> PendingAsync(int take);

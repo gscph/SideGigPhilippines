@@ -36,3 +36,13 @@ public sealed record PickedJob(
     /// <summary>This person already marked it done.</summary>
     public bool DoneByMe => IAmTheHousehold ? DoneByHousehold : DoneByWorker;
 }
+
+/// <summary>
+/// What a chat with someone shows when it opens: the picked jobs between the two, newest first, and whether Call and
+/// Text show (a pick links them, nobody blocked, the other has a number; the number itself is read only on a tap).
+/// </summary>
+public sealed record PickedJobs(IReadOnlyList<PickedJob> Jobs, bool CanContact)
+{
+    /// <summary>No pick between the two.</summary>
+    public static readonly PickedJobs None = new([], false);
+}

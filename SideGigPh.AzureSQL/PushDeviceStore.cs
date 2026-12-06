@@ -56,20 +56,52 @@ public sealed class PushDeviceStore(SideGigPhDb db)
     /// Where to send a notification for a message to <paramref name="uid"/> on one side of a chat, or null when they
     /// have no phone registered (nothing to send).
     /// </summary>
-    public async Task<PushTarget?> TargetAsync(string uid, bool asSeeker, CancellationToken cancellationToken)
+    public async Task<PushTarget?> TargetAsync(string uid, bool asSeeker, CancellationToken cancellationToken) =>
+        (await TargetsAsync([uid], asSeeker, cancellationToken)).GetValueOrDefault(uid);
+
+    /// <summary>
+    /// <see cref="TargetAsync"/> for many people at once (a new post's workers), in three queries for them all instead
+    /// of three each. People with no phone registered are left out.
+    /// </summary>
+    public async Task<IReadOnlyDictionary<string, PushTarget>> TargetsAsync(
+        IReadOnlyCollection<string> uids, bool asSeeker, CancellationToken cancellationToken)
     {
-        var tokens = await db.PushDevices.AsNoTracking().Where(d => d.Uid == uid).Select(d => d.Token).ToListAsync(cancellationToken);
-        if (tokens.Count == 0)
+        var wanted = uids.Distinct().ToList();
+        var devices = wanted.Count == 0 ? [] : await db.PushDevices.AsNoTracking()
+            .Where(d => wanted.Contains(d.Uid))
+            .Select(d => new { d.Uid, d.Token })
+            .ToListAsync(cancellationToken);
+        if (devices.Count == 0)
         {
-            return null;
+            return new Dictionary<string, PushTarget>();
         }
 
-        var language = await db.Users.AsNoTracking().Where(u => u.Uid == uid).Select(u => u.Language).FirstOrDefaultAsync(cancellationToken);
-        var chats = db.Chats.AsNoTracking().Where(c => c.LastMessageSenderId != uid);
+        var reached = devices.Select(d => d.Uid).Distinct().ToList();
+        var languages = await db.Users.AsNoTracking()
+            .Where(u => reached.Contains(u.Uid))
+            .Select(u => new { u.Uid, u.Language })
+            .ToDictionaryAsync(u => u.Uid, u => u.Language, cancellationToken);
+
+        // The badge: chats on that side where the other person wrote last and this person hasn't opened it since.
+        var chats = db.Chats.AsNoTracking();
         var unread = asSeeker
-            ? await chats.CountAsync(c => c.SeekerId == uid && (c.SeekerReadAt == null || c.SeekerReadAt < c.LastMessageAt), cancellationToken)
-            : await chats.CountAsync(c => c.ProfessionalId == uid && (c.ProfessionalReadAt == null || c.ProfessionalReadAt < c.LastMessageAt), cancellationToken);
-        return new PushTarget(tokens, language ?? Wire.English, unread);
+            ? await chats
+                .Where(c => reached.Contains(c.SeekerId) && c.LastMessageSenderId != c.SeekerId && (c.SeekerReadAt == null || c.SeekerReadAt < c.LastMessageAt))
+                .GroupBy(c => c.SeekerId)
+                .Select(g => new { Uid = g.Key, Count = g.Count() })
+                .ToDictionaryAsync(g => g.Uid, g => g.Count, cancellationToken)
+            : await chats
+                .Where(c => reached.Contains(c.ProfessionalId) && c.LastMessageSenderId != c.ProfessionalId && (c.ProfessionalReadAt == null || c.ProfessionalReadAt < c.LastMessageAt))
+                .GroupBy(c => c.ProfessionalId)
+                .Select(g => new { Uid = g.Key, Count = g.Count() })
+                .ToDictionaryAsync(g => g.Uid, g => g.Count, cancellationToken);
+
+        return devices.GroupBy(d => d.Uid).ToDictionary(
+            phones => phones.Key,
+            phones => new PushTarget(
+                [.. phones.Select(d => d.Token)],
+                languages.GetValueOrDefault(phones.Key) ?? Wire.English,
+                unread.GetValueOrDefault(phones.Key)));
     }
 
     /// <summary>Forgets tokens Google says no longer reach a phone (app removed, data cleared).</summary>

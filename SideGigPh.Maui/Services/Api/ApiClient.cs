@@ -52,6 +52,19 @@ public sealed class ApiClient(ApiOptions options, IIdentityProvider identity, IL
 
     private static readonly HttpRequestOptionsKey<bool> RepeatedKey = new("tarbaho.repeated");
 
+    // UTC ticks of the last answer (0 before the first): answers arrive on any thread, so it is one atomic number.
+    private long _lastAnswerTicks;
+
+    /// <summary>When the server last answered a request (any status): it was awake then (<see cref="ServerWarmup"/>).</summary>
+    public DateTimeOffset? LastAnswerAt
+    {
+        get
+        {
+            var ticks = Interlocked.Read(ref _lastAnswerTicks);
+            return ticks == 0 ? null : new DateTimeOffset(ticks, TimeSpan.Zero);
+        }
+    }
+
     /// <summary>
     /// Whether <paramref name="response"/> answers a write sent once more (<see cref="WriteTries"/>): the first may have
     /// gone through, so a refusal like "already sent" can be the first one's doing.
@@ -160,6 +173,7 @@ public sealed class ApiClient(ApiOptions options, IIdentityProvider identity, IL
         {
             var response = await SendTriesAsync(makeRequest, cancellationToken, repeatable);
             network?.Answered();
+            Interlocked.Exchange(ref _lastAnswerTicks, DateTimeOffset.UtcNow.UtcTicks);
             return response;
         }
         catch (Exception ex) when (!cancellationToken.IsCancellationRequested)

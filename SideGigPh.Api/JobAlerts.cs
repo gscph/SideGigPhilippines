@@ -9,7 +9,8 @@ namespace SideGigPh.Api;
 /// same match as their Requests feed: <see cref="JobPostStore.WorkersToAlertAsync"/>), at most <see cref="MaxWorkers"/>,
 /// a service they offer first, then nearest. An offer rings the household that posted: offers are what it waits for.
 /// The household's point and the worker's number never go into a notification. A failed notification never fails
-/// the post or the offer.
+/// the post or the offer. The household waits on its Post button while a new post's notifications go, so the workers'
+/// phones are read in one go (<see cref="PushDeviceStore.TargetsAsync"/>) and the notifications sent side by side.
 /// </summary>
 public sealed class JobAlerts(JobPostStore posts, PushDeviceStore devices, IPushSender sender, ILogger<JobAlerts> logger)
 {
@@ -20,13 +21,12 @@ public sealed class JobAlerts(JobPostStore posts, PushDeviceStore devices, IPush
     {
         try
         {
-            foreach (var uid in await posts.WorkersToAlertAsync(post.Id, MaxWorkers, cancellationToken))
-            {
-                if (await devices.TargetAsync(uid, asSeeker: false, cancellationToken) is { } target)
-                {
-                    await devices.RemoveAsync(await sender.SendAsync(PostMessage(post, target), cancellationToken), cancellationToken);
-                }
-            }
+            var workers = await posts.WorkersToAlertAsync(post.Id, MaxWorkers, cancellationToken);
+            var targets = await devices.TargetsAsync(workers, asSeeker: false, cancellationToken);
+            var dead = await Task.WhenAll(workers
+                .Where(targets.ContainsKey)
+                .Select(uid => sender.SendAsync(PostMessage(post, targets[uid]), cancellationToken)));
+            await devices.RemoveAsync(dead.SelectMany(tokens => tokens).ToList(), cancellationToken);
         }
         catch (Exception ex)
         {

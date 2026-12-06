@@ -210,12 +210,15 @@ public class JobOfferTests(ApiTestHost api)
         (await household.Seeker.GetProAsync(picked.Uid))!.MobileNumber.Should().BeEmpty("profiles never carry the number");
         (await household.DialedAsync(picked.Uid)).Should().BeNull("no pick yet: they chat in the app");
         (await picked.DialedAsync(household.Uid)).Should().BeNull();
+        (await CallAndTextShowAsync(household, picked)).Should().BeFalse();
 
         var offers = await board.LoadOffersAsync(post.Id);
         (await board.PickAsync(offers.Single(o => o.Pro.Id == picked.Uid))).Should().Be(OfferResult.Done);
 
         (await household.DialedAsync(picked.Uid)).Should().Be(picked.PhoneNumber);
         (await picked.DialedAsync(household.Uid)).Should().BeNull("this household signed in without a number");
+        (await CallAndTextShowAsync(household, picked)).Should().BeTrue("the chat opens with Call and Text, in the same read as its job card");
+        (await CallAndTextShowAsync(picked, household)).Should().BeFalse("this household signed in without a number");
         // A household signed in with its phone: the account's number is the token's.
         using (var saved = await api.Client(api.Tokens.For(household.Uid, "+639170000417")).PutAsJsonAsync("users/me",
                    new UserDto(household.Uid, "Lihim", null, null, Wire.English, Wire.Seeker, null, DateTimeOffset.UtcNow, DateTimeOffset.UtcNow),
@@ -225,14 +228,22 @@ public class JobOfferTests(ApiTestHost api)
         }
 
         (await picked.DialedAsync(household.Uid)).Should().Be("+639170000417");
+        (await CallAndTextShowAsync(picked, household)).Should().BeTrue();
         (await household.DialedAsync(other.Uid)).Should().BeNull("only the picked worker");
         (await other.DialedAsync(household.Uid)).Should().BeNull();
+        (await CallAndTextShowAsync(household, other)).Should().BeFalse();
+        (await CallAndTextShowAsync(other, household)).Should().BeFalse();
         (await other.Get<IProfessionalProfileRepository>().GetByIdAsync(other.Uid))!.MobileNumber
             .Should().Be(other.PhoneNumber, "a worker still sees their own number");
 
         await household.Seeker.BlockAsync(picked.Uid);
         (await picked.DialedAsync(household.Uid)).Should().BeNull("a block hides the number again");
+        (await CallAndTextShowAsync(picked, household)).Should().BeFalse("a block hides Call and Text again");
     }
+
+    /// <summary>Whether <paramref name="from"/>'s chat with <paramref name="to"/> shows Call and Text (it comes with the picked jobs).</summary>
+    private static async Task<bool> CallAndTextShowAsync(TestPhone from, TestPhone to) =>
+        (await from.Get<JobBoard>().PickedWithAsync(to.Uid))!.CanContact;
 
     [IntegrationFact]
     public async Task ABlock_HidesTheOffer_AndStopsNewOnes()

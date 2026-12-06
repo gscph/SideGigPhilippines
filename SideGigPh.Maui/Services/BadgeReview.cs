@@ -11,7 +11,7 @@ namespace SideGigPh.Maui.Services;
 /// Approving a clearance needs its "valid until" date, read off the paper (<see cref="ClearanceRules"/>): the badge
 /// lapses after it.
 /// </summary>
-public sealed class BadgeReview(IBadgeReviewRepository repository, ILogger<BadgeReview> logger)
+public sealed class BadgeReview(IBadgeReviewRepository repository, IIdentityProvider identity, ILogger<BadgeReview> logger)
 {
     /// <summary>How many requests a page loads.</summary>
     public const int PageSize = 20;
@@ -19,16 +19,33 @@ public sealed class BadgeReview(IBadgeReviewRepository repository, ILogger<Badge
     /// <summary>The longest reason the worker is shown.</summary>
     public const int MaxReason = 200;
 
-    private bool _isOperator;
+    // The server's answer for the account that asked (who is an operator changes only in the server's settings).
+    private (string? Uid, bool IsOperator)? _operator;
     private List<PendingBadge> _pending = [];
 
     public IReadOnlyList<PendingBadge> Pending => _pending;
 
     /// <summary>
-    /// Whether this account is an operator. A yes is kept for the rest of the launch; a no is asked again next time
-    /// (it may have been a dropped call).
+    /// Whether this account is an operator. The server's answer, yes or no, is kept for the account while the app runs,
+    /// so the Me page doesn't ask on every visit; a call that failed is asked again next time, and another account asks
+    /// for itself.
     /// </summary>
-    public async Task<bool> IsOperatorAsync() => _isOperator || (_isOperator = await repository.IsOperatorAsync());
+    public async Task<bool> IsOperatorAsync()
+    {
+        var uid = (await identity.GetCurrentUserAsync())?.Uid;
+        if (_operator is { } known && known.Uid == uid)
+        {
+            return known.IsOperator;
+        }
+
+        if (await repository.IsOperatorAsync() is not { } answer)
+        {
+            return false;
+        }
+
+        _operator = (uid, answer);
+        return answer;
+    }
 
     public async Task LoadAsync() => _pending = [.. await repository.PendingAsync(PageSize)];
 

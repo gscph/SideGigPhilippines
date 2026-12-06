@@ -36,6 +36,16 @@ public sealed record PickedJobDto(
     CatalogNameDto? ServiceName = null);
 
 /// <summary>
+/// <c>GET picked-jobs/{otherUid}</c>: the picked jobs between the caller and that person, newest first (empty when none),
+/// and whether the chat shows Call and Text, so opening a chat is one read, not two.
+/// </summary>
+/// <param name="CanContact">
+/// A picked offer links the two, neither blocked the other, and the other person has a number (the rule of
+/// <c>GET contacts/{otherUid}</c>). The number itself never comes here: a Call or Text tap reads it then.
+/// </param>
+public sealed record PickedJobsDto(List<PickedJobDto> Jobs, bool CanContact);
+
+/// <summary>
 /// <c>PUT picked-jobs/{postId}/location</c>: the household sends the worker it picked the exact place to come to (the
 /// phone's precise location, sent only on the household's tap). Sending again replaces it. Private to the two; cleared
 /// when the job is called off or both mark it done.

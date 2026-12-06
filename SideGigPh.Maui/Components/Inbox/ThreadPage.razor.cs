@@ -21,7 +21,6 @@ public partial class ThreadPage : ComponentBase, IDisposable
     [Inject] private ILogger<ThreadPage> Logger { get; set; } = default!;
     [Inject] private ChatAlerts Alerts { get; set; } = default!;
     [Inject] private JobBoard Board { get; set; } = default!;
-    [Inject] private PickedContact Contact { get; set; } = default!;
     [Inject] private AppVisibility Visibility { get; set; } = default!;
     [Inject] private SignInGate Gate { get; set; } = default!;
     [Inject] private INetworkStatus Network { get; set; } = default!;
@@ -37,8 +36,11 @@ public partial class ThreadPage : ComponentBase, IDisposable
     /// </summary>
     private bool _failed;
 
-    /// <summary>Call and Text show: the Seeker picked their offer on a post. The page never holds the number (<see cref="PickedContact"/>).</summary>
-    private bool _canContact;
+    /// <summary>
+    /// Call and Text show: the Seeker picked their offer on a post (it comes with each read of the picked jobs). The page
+    /// never holds the number (<see cref="PickedContact"/>).
+    /// </summary>
+    private bool CanContact => _jobs?.CanContact ?? false;
 
     /// <summary>The picked jobs with this pro, watched while the newest waits on the worker (marking done sends no message).</summary>
     private PickedJobsTracker? _jobs;
@@ -87,16 +89,14 @@ public partial class ThreadPage : ComponentBase, IDisposable
     private async Task LoadAsync()
     {
         _pro = Workspace.ThreadWith(Id)?.Pro ?? await Workspace.GetProAsync(Id);
-        _canContact = false;
         if (_pro is not null)
         {
             // Any completed job (an earlier one too) lets the Seeker review at once.
             var proId = Id;
             _jobs = new PickedJobsTracker(Board, Visibility, proId, Redraw,
-                jobs => { if (jobs.Any(job => job.IsCompleted)) { Workspace.CompletedJobWith(proId); } }, linkChanged: RecheckContactAsync);
+                jobs => { if (jobs.Any(job => job.IsCompleted)) { Workspace.CompletedJobWith(proId); } });
             var read = Workspace.MarkReadAsync(Id);
-            var canContact = Contact.IsOpenAsync(Id);
-            var jobs = _jobs.LoadAsync();
+            var jobs = _jobs.LoadAsync(); // with whether Call and Text show: one read, not two
             _history = await Workspace.GetMessagesAsync(Id);
             _failed = _history.Count == 0 && (!Network.IsOnline || Workspace.ThreadWith(Id) is not null);
             _message = _history.Count == 0 && !_failed ? Workspace.DefaultMessage(_pro) : null;
@@ -105,7 +105,6 @@ public partial class ThreadPage : ComponentBase, IDisposable
                 _watch = Workspace.WatchChat(Id, _history.LastId, chat => InvokeAsync(() => ReloadAsync(chat)));
             }
 
-            _canContact = await canContact;
             await jobs;
             await read;
         }
@@ -175,28 +174,14 @@ public partial class ThreadPage : ComponentBase, IDisposable
     private void JobChanged(PickedJob job) => _jobs?.Changed(job);
 
     /// <summary>
-    /// The card called the job off: drop it (Call and Text are checked again when no pick links the two any more) and
-    /// send the worker the reason in this chat.
+    /// The card called the job off: drop it (Call and Text go with the last pick) and send the worker the reason in this
+    /// chat.
     /// </summary>
     private async Task JobCancelledAsync(string message)
     {
         _jobs?.Cancelled();
         _message = message;
         await SendAsync();
-    }
-
-    /// <summary>A pick started or stopped linking the two (made, or called off by either side): Call and Text follow.</summary>
-    private async Task RecheckContactAsync()
-    {
-        var proId = Id;
-        var open = await Contact.IsOpenAsync(proId);
-        await Redraw(() =>
-        {
-            if (proId == Id)
-            {
-                _canContact = open; // else the page moved on to another chat meanwhile
-            }
-        });
     }
 
     /// <summary>

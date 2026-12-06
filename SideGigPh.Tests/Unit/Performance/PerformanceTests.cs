@@ -6,6 +6,7 @@ using SideGigPh.Maui.Services.Api;
 using SideGigPh.Maui.Services.Search;
 using SideGigPh.Tests.TestSupport;
 using Microsoft.Extensions.Caching.Memory;
+using Microsoft.Extensions.Logging.Abstractions;
 
 namespace SideGigPh.Tests.Unit.Performance;
 
@@ -128,6 +129,8 @@ public class PerformanceTests
         ProWorkspace.ActivityFreshFor.Should().Be(TimeSpan.FromSeconds(15));
         SeekerWorkspace.ActivityFreshFor.Should().Be(TimeSpan.FromSeconds(15));
         ApiChatRepository.WatchInterval.Should().Be(TimeSpan.FromSeconds(5));
+        SeekerWorkspace.ReviewsFreshFor.Should().Be(TimeSpan.FromSeconds(60));
+        ServerWarmup.IdleAfter.Should().Be(TimeSpan.FromMinutes(5));
         ListingCache.SearchFor.Should().Be(TimeSpan.FromSeconds(30));
     }
 
@@ -175,5 +178,99 @@ public class PerformanceTests
         cache.Clear();
         await cache.SearchAsync("aircon", "rizal", Read);
         reads.Should().Be(2, "a publish or review clears the cache at once");
+    }
+
+    // The Inbox answer carries each worker's listing: 30 chats used to cost 30 more reads.
+    [Fact]
+    public async Task TheSeekersInbox_BringsItsWorkers_SoItReadsNoListingPerChat()
+    {
+        var app = await FakeApp.SeekerAsync(before: app =>
+        {
+            foreach (var name in new[] { "Ana", "Ben", "Carlo" })
+            {
+                app.Profiles.ById[name.ToLowerInvariant()] = TestData.Listing(name);
+                app.Chats.Inbox.Add(TestData.ChatWith(name.ToLowerInvariant(), name.ToLowerInvariant()));
+            }
+
+            app.Chats.Inbox.Add(TestData.ChatWith("gone", "gone")); // took their listing down
+        });
+
+        app.Seeker.Threads.Select(thread => thread.Pro.Id).Should().Equal("ana", "ben", "carlo");
+        app.Profiles.ByIdReads.Should().Be(0);
+    }
+
+    // The profile, "Show all reviews" and Back to the profile read a worker's reviews once; the Seeker's own review
+    // shows at once.
+    [Fact]
+    public async Task AWorkersReviews_AreReadOnceForTheirProfileAndItsPages_UntilTheSeekerReviewsThem()
+    {
+        var pro = TestData.Listing("Ana");
+        var app = await FakeApp.SeekerAsync(before: app =>
+        {
+            app.Profiles.ById[pro.Id] = pro;
+            app.Chats.Inbox.Add(TestData.ChatWith(pro.Id, pro.Id, startedAt: DateTimeOffset.Now.AddDays(-2)));
+            app.Reviews.AboutPro = [new Review(Chat.IdFor(pro.Id, "someone"), pro.Id, "someone", "Lito", 5, null, null, DateTimeOffset.Now)];
+        });
+
+        await app.Seeker.GetReviewsAsync(pro.Id);
+        await app.Seeker.GetReviewsAsync(pro.Id);
+        await app.Seeker.GetReviewsAsync(pro.Id);
+        app.Reviews.Reads.Should().Be(1);
+
+        (await app.Seeker.SubmitReviewAsync(pro, 4, "Ayos", "Maricel")).Should().BeTrue();
+        await app.Seeker.GetReviewsAsync(pro.Id);
+        app.Reviews.Reads.Should().Be(2, "their profile shows the Seeker's own review at once");
+        app.Profiles.Forgotten.Should().Equal([pro.Id], "and the stars on their listing");
+    }
+
+    [Fact]
+    public async Task NoReviews_IsNotKept_SinceItMayBeAReadThatFailed()
+    {
+        var app = await FakeApp.SeekerAsync();
+
+        await app.Seeker.GetReviewsAsync("ana");
+        await app.Seeker.GetReviewsAsync("ana");
+
+        app.Reviews.Reads.Should().Be(2, "offline, the page's Try again must ask the server");
+    }
+
+    private sealed class CountingOperatorCheck : IBadgeReviewRepository
+    {
+        public bool? Answer { get; set; }
+
+        public int Asked { get; private set; }
+
+        public Task<bool?> IsOperatorAsync()
+        {
+            Asked++;
+            return Task.FromResult(Answer);
+        }
+
+        public Task<IReadOnlyList<PendingBadge>> PendingAsync(int take) => Task.FromResult<IReadOnlyList<PendingBadge>>([]);
+
+        public Task<byte[]?> DocumentAsync(long id) => Task.FromResult<byte[]?>(null);
+
+        public Task DecideAsync(long id, bool approve, string? reason, RejectCode? code, DateOnly? validUntil) => Task.CompletedTask;
+    }
+
+    // The Me page asks on every visit; the server's answer only changes with its settings.
+    [Fact]
+    public async Task TheOperatorCheck_IsAskedOncePerAccount_AndAgainAfterAFailedRead()
+    {
+        var server = new CountingOperatorCheck { Answer = null }; // offline
+        var identity = new FakeIdentity(TestData.Worker());
+        var review = new BadgeReview(server, identity, NullLogger<BadgeReview>.Instance);
+
+        (await review.IsOperatorAsync()).Should().BeFalse();
+        server.Answer = false;
+        (await review.IsOperatorAsync()).Should().BeFalse();
+        (await review.IsOperatorAsync()).Should().BeFalse();
+        (await review.IsOperatorAsync()).Should().BeFalse();
+        server.Asked.Should().Be(2, "a failed read is asked again; the server's answer is kept");
+
+        identity.User = TestData.SeekerUser();
+        server.Answer = true;
+        (await review.IsOperatorAsync()).Should().BeTrue("another account asks for itself");
+        server.Asked.Should().Be(3);
     }
 }

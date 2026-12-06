@@ -70,6 +70,25 @@ public class PickedJobsTrackerTests
     }
 
     [Fact]
+    public async Task AFailedReadAsTheChatOpens_ShowsNoCardAndNoCallOrText_UntilAReadComesBack()
+    {
+        var posts = new FakeJobPosts { Fail = true };
+        posts.PickedWith["seeker-1"] = [Job(8, false, false)];
+        posts.Numbers["seeker-1"] = "+639170000001";
+        using var tracker = new PickedJobsTracker(new JobBoard(posts, new FakePhotoStore()), new AppVisibility(), "seeker-1", Now,
+            clock: new ManualClock());
+
+        await tracker.LoadAsync();
+        tracker.Newest.Should().BeNull();
+        tracker.CanContact.Should().BeFalse();
+
+        posts.Fail = false;
+        await tracker.RefreshAsync();
+        tracker.Newest!.PostId.Should().Be(8);
+        tracker.CanContact.Should().BeTrue();
+    }
+
+    [Fact]
     public async Task APickTheOtherSideCalledOff_TakesTheCardAway()
     {
         var posts = new FakeJobPosts();
@@ -86,26 +105,72 @@ public class PickedJobsTrackerTests
     }
 
     [Fact]
-    public async Task APickMadeOrCalledOff_TellsThePageToCheckCallAndText_OnlyThen()
+    public async Task APickMadeOrCalledOff_MovesCallAndText_FromTheSameRead_WithNoContactRead()
     {
         var posts = new FakeJobPosts();
         posts.PickedWith["seeker-1"] = [];
-        var checks = 0;
+        posts.Numbers["seeker-1"] = "+639170000001";
         using var tracker = new PickedJobsTracker(new JobBoard(posts, new FakePhotoStore()), new AppVisibility(), "seeker-1", Now,
-            clock: new ManualClock(), linkChanged: () => { checks++; return Task.CompletedTask; });
+            clock: new ManualClock());
         await tracker.LoadAsync();
-        checks.Should().Be(0, "the page checks Call and Text itself when the chat opens");
+        tracker.CanContact.Should().BeFalse("no pick links the two yet");
 
-        // The pick's first message arrives: Call and Text may show now.
+        // The pick's first message arrives: Call and Text show now.
         posts.PickedWith["seeker-1"] = [Job(8, false, false)];
         await tracker.RefreshAsync();
+        tracker.CanContact.Should().BeTrue();
         tracker.Changed(Job(8, false, true));
-        checks.Should().Be(1, "marking done keeps the two linked");
+        tracker.CanContact.Should().BeTrue("marking done keeps the two linked");
+
+        // Offline: nothing changes.
+        posts.Fail = true;
+        await tracker.RefreshAsync();
+        tracker.CanContact.Should().BeTrue();
+        posts.Fail = false;
 
         // The other side calls it off: the numbers hide again, without reopening the chat.
         posts.PickedWith["seeker-1"] = [];
         await tracker.RefreshAsync();
-        checks.Should().Be(2);
+        tracker.CanContact.Should().BeFalse();
+        tracker.Newest.Should().BeNull();
+        posts.ContactReads.Should().Be(0, "whether Call and Text show comes with the picked jobs; the number is read only on a tap");
+    }
+
+    [Fact]
+    public async Task WhileTheChatIsOpen_TheOtherSidesCancel_TakesTheCardAndCallAndTextAway_OnTheWatch()
+    {
+        var posts = new FakeJobPosts();
+        var clock = new ManualClock();
+        posts.PickedWith["seeker-1"] = [Job(8, false, false)];
+        posts.Numbers["seeker-1"] = "+639170000001";
+        var redrawn = new TaskCompletionSource();
+        using var tracker = new PickedJobsTracker(new JobBoard(posts, new FakePhotoStore()), new AppVisibility(), "seeker-1",
+            change => { change(); redrawn.TrySetResult(); return Task.CompletedTask; }, clock: clock);
+        await tracker.LoadAsync();
+        tracker.CanContact.Should().BeTrue();
+
+        posts.PickedWith["seeker-1"] = [];
+        clock.Advance(PickedJobWatch.Interval);
+        await redrawn.Task.WaitAsync(TimeSpan.FromSeconds(5));
+
+        tracker.Newest.Should().BeNull();
+        tracker.CanContact.Should().BeFalse();
+    }
+
+    [Fact]
+    public async Task CallingTheLastJobOffOnThisPhone_HidesCallAndText()
+    {
+        var posts = new FakeJobPosts();
+        posts.PickedWith["seeker-1"] = [Job(8, false, false)];
+        posts.Numbers["seeker-1"] = "+639170000001";
+        using var tracker = new PickedJobsTracker(new JobBoard(posts, new FakePhotoStore()), new AppVisibility(), "seeker-1", Now,
+            clock: new ManualClock());
+        await tracker.LoadAsync();
+
+        tracker.Cancelled();
+
+        tracker.Newest.Should().BeNull();
+        tracker.CanContact.Should().BeFalse();
     }
 
     [Fact]

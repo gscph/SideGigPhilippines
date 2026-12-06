@@ -515,9 +515,13 @@ public sealed class JobPostStore(SideGigPhDb db, PhotoLinks photoLinks, ConfigSt
             return null;
         }
 
-        return await db.Professionals.Where(p => p.Id == otherUid).Select(p => p.MobileNumber).FirstOrDefaultAsync(cancellationToken)
-            ?? await db.Users.Where(u => u.Uid == otherUid).Select(u => u.PhoneNumber).FirstOrDefaultAsync(cancellationToken);
+        return await NumberOfAsync(db, otherUid, cancellationToken);
     }
+
+    /// <summary>A person's number for Call and Text: their listing's, else the account's; null with neither.</summary>
+    internal static async Task<string?> NumberOfAsync(SideGigPhDb db, string uid, CancellationToken cancellationToken) =>
+        await db.Professionals.Where(p => p.Id == uid).Select(p => p.MobileNumber).FirstOrDefaultAsync(cancellationToken)
+            ?? await db.Users.Where(u => u.Uid == uid).Select(u => u.PhoneNumber).FirstOrDefaultAsync(cancellationToken);
 
     /// <summary>
     /// The workers to tell about a new post: the same match as their Requests feed (<see cref="FeedAsync"/>): the

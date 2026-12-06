@@ -146,14 +146,14 @@ public sealed class JobBoard(IJobPostRepository posts, IPhotoStore photos)
     /// <summary>How many more photos fit on <paramref name="draft"/>.</summary>
     public static int PhotoRoom(JobPostDraft draft) => Math.Max(0, MaxPhotos - draft.Photos.Count);
 
-    /// <summary>The picked jobs between this person and <paramref name="otherUid"/>, newest first (for the chat's job card); empty also when the read failed.</summary>
-    public async Task<IReadOnlyList<PickedJob>> PickedJobsAsync(string otherUid) => await posts.GetPickedJobsAsync(otherUid) ?? [];
+    /// <summary>The picked jobs between this person and <paramref name="otherUid"/>, newest first (for the chat's job card).</summary>
+    public async Task<IReadOnlyList<PickedJob>> PickedJobsAsync(string otherUid) => (await posts.GetPickedJobsAsync(otherUid))?.Jobs ?? [];
 
     /// <summary>
-    /// The same, or null when the read failed (offline): a card already on screen keeps it then, but goes when the
-    /// answer is empty (the other side called the pick off).
+    /// What a chat with <paramref name="otherUid"/> opens on, in one read: the picked jobs and whether Call and Text show
+    /// (<see cref="PickedContact"/> still reads the number on each tap). Null when the read failed (offline).
     /// </summary>
-    public Task<IReadOnlyList<PickedJob>?> ReadPickedJobsAsync(string otherUid) => posts.GetPickedJobsAsync(otherUid);
+    public Task<PickedJobs?> PickedWithAsync(string otherUid) => posts.GetPickedJobsAsync(otherUid);
 
     /// <summary>This person marks the picked job done: the job as it is now, or null when it didn't send.</summary>
     public async Task<PickedJob?> MarkDoneAsync(PickedJob job)

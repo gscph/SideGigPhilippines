@@ -78,6 +78,37 @@ public class PagingTests(ApiTestHost api)
         firstPage!.Should().HaveCount(Paging.Inbox);
     }
 
+    // The Seeker's Inbox rows need each worker's photo and trade: they come in the same answer, not one read per chat.
+    [IntegrationFact]
+    public async Task SeekersInbox_BringsEachWorkersListing_InTheSameAnswer()
+    {
+        var shown = await TestPhone.WorkerReadyToPublishAsync(api, "Lando");
+        await shown.Pro.PublishAsync();
+        var gone = await TestPhone.WorkerReadyToPublishAsync(api, "Pido");
+        await gone.Pro.PublishAsync();
+        var seeker = await TestPhone.SeekerAsync(api, "Rita");
+        foreach (var worker in new[] { shown, gone })
+        {
+            await seeker.Seeker.SendAsync((await seeker.Seeker.GetProAsync(worker.Uid))!, "Hi po");
+        }
+
+        using (var removed = await api.Client(api.Tokens.For(gone.Uid)).DeleteAsync("professionals/me"))
+        {
+            removed.IsSuccessStatusCode.Should().BeTrue();
+        }
+
+        var page = await api.Client(api.Tokens.For(seeker.Uid)).GetFromJsonAsync("chats?side=seeker&take=30", ApiJson.Default.ListChatDto);
+        var withShown = page!.Single(chat => chat.ProfessionalId == shown.Uid).Professional!;
+        withShown.DisplayName.Should().Be("Lando");
+        withShown.MobileNumber.Should().BeEmpty("the number stays private until a pick");
+        page!.Single(chat => chat.ProfessionalId == gone.Uid).Professional.Should().BeNull("they took their listing down");
+        var workersPage = await api.Client(api.Tokens.For(shown.Uid)).GetFromJsonAsync("chats?side=professional&take=30", ApiJson.Default.ListChatDto);
+        workersPage!.Should().ContainSingle().Which.Professional.Should().BeNull("a worker's own Inbox has no use for listings");
+
+        await seeker.Seeker.RefreshActivityAsync();
+        seeker.Seeker.Threads.Should().ContainSingle().Which.Pro.Id.Should().Be(shown.Uid);
+    }
+
     [IntegrationFact]
     public async Task Chat_OpensOnTheNewestMessages_AndScrollingUpLoadsTheOlderOnes()
     {

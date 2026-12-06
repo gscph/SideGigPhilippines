@@ -74,3 +74,9 @@ public sealed record SearchResult(
 
 /// <summary>One row in the Seeker's Inbox: their chat with a pro, and the pro's listing (photo, trade).</summary>
 public sealed record InboxThread(ProfessionalListing Pro, Chat Chat);
+
+/// <summary>
+/// A chat in the Seeker's Inbox as the server sends it: with its worker's listing in the same answer, or null when the
+/// worker took their listing down (the Inbox then leaves the chat out, but pages on after it).
+/// </summary>
+public sealed record SeekerInboxChat(Chat Chat, ProfessionalListing? Pro);

@@ -15,16 +15,14 @@ public enum ContactOutcome
 
 /// <summary>
 /// Call and Text on the chat pages once a picked offer links a household and a worker, without the app ever showing
-/// the other person's number: the pages only learn whether they may call (<see cref="IsOpenAsync"/>), and each tap
+/// the other person's number: the pages only learn whether they may call (with the picked jobs,
+/// <see cref="PickedJobsTracker.CanContact"/>), and each tap
 /// reads the number from the server right then and hands it straight to the phone's own app
 /// (<see cref="IContactLauncher"/>), so a block or a cancelled pick since the page opened is honoured. The dialer or
 /// SMS app still shows the number: this makes taking the deal offline harder, not impossible.
 /// </summary>
 public sealed class PickedContact(IJobPostRepository posts, IContactLauncher phone)
 {
-    /// <summary>Whether Call and Text show: a picked offer links the two and the other person has a number.</summary>
-    public async Task<bool> IsOpenAsync(string otherUid) => await posts.GetContactNumberAsync(otherUid) is not null;
-
     /// <summary>Opens the dialer on the other person's number, read from the server now.</summary>
     public Task<ContactOutcome> CallAsync(string otherUid) => LaunchAsync(otherUid, phone.CallAsync);
 
