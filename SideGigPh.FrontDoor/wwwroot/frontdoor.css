@@ -279,10 +279,6 @@ h1:focus {
     background: currentColor;
 }
 
-.fd-title-mark-dark {
-    background: color-mix(in srgb, var(--mud-palette-primary-text) 16%, transparent);
-}
-
 .fd-title-sub {
     max-width: 40em;
 }
@@ -474,11 +470,6 @@ h1:focus {
 
 .fd-store-soon {
     opacity: 0.55;
-}
-
-.fd-store-badge-dark {
-    color: var(--mud-palette-primary-text) !important;
-    border-color: var(--mud-palette-primary-text) !important;
 }
 
 .fd-badge-line {

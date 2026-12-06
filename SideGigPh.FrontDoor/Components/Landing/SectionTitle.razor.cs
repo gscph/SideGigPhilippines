@@ -1,5 +1,4 @@
 using Microsoft.AspNetCore.Components;
-using MudBlazor;
 
 namespace SideGigPh.FrontDoor.Components.Landing;
 
@@ -15,13 +14,4 @@ public partial class SectionTitle
     [Parameter, EditorRequired] public string Mark { get; set; } = "";
 
     [Parameter] public string? Sub { get; set; }
-
-    /// <summary>White, for the purple band.</summary>
-    [Parameter] public bool OnDark { get; set; }
-
-    private Color TitleColor => OnDark ? Color.Inherit : Color.Primary;
-
-    private string MarkClass => OnDark ? "fd-title-mark fd-title-mark-dark" : "fd-title-mark";
-
-    private string SubClass => OnDark ? "fd-on-primary-muted fd-title-sub" : "mud-secondary-text fd-title-sub";
 }
