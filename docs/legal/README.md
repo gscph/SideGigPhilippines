@@ -46,7 +46,7 @@ support and legal. **Promise:** reports, data requests and deletion-by-email are
 | 5 | **Sign in with Apple** next to Google (Apple 4.8), iOS only | `AppleSignInButton`, `FirebaseIdentityProvider.SignInWithAppleAsync`, `Platforms/iOS/Entitlements.plist` |
 | 6 | ~~Reference consent~~ | **Gone with references** (dropped November 18, 2026): the app no longer asks for third people's details. Rows stored before then are read by nothing and purged by Delete account (Privacy Policy §3.4) |
 | 7 | **Act on reports** within 5 business days | `dbo.Reports` (query below) |
-| 8 | **Public policy pages** | The website pages above (`SideGigPh.FrontDoor` `/privacy|terms|data|help`); the API's `GET legal/{page}` only redirects (`LegalFunctions`) |
+| 8 | **Public policy pages** | The website pages above (`SideGigPh.FrontDoor`: `/privacy`, `/terms`, `/data`, `/help`); the API's `GET legal/{page}` only redirects (`LegalFunctions`) |
 
 ### Reading and closing reports
 
@@ -75,8 +75,8 @@ UPDATE dbo.Reports SET Status = 'dismissed', ResolvedAt = SYSDATETIMEOFFSET() WH
    Code Art. 13(b)) and whether the Internet Transactions Act (RA 11967) needs DTI registration.
 5. If you register a business name with DTI, add it to the operator line in all four pages.
 6. Apple 1.2 also lists "a method for filtering objectionable material": the blocked-words filter covers posts, offers,
-   reviews, ratings and feedback (`SideGigPh.Contracts/Moderation/BlockedWords`); only chats are unfiltered, and
-   reporting and blocking cover them.
+   reviews, ratings, display names and feedback (`SideGigPh.Contracts/Moderation/BlockedWords`); chats and a Skilled
+   Worker's typed "Others" work on their listing are not filtered yet, and reporting and blocking cover them.
 
 ## Store forms
 
