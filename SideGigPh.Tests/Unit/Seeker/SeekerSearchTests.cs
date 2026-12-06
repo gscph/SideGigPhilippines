@@ -111,6 +111,20 @@ public class SeekerSearchTests
     }
 
     [Fact]
+    public async Task OthersWords_DontRideAlongWithATradeTypedLater()
+    {
+        var app = await FakeApp.SeekerAsync();
+        await app.Seeker.SearchForAsync("ayos ng piano");
+
+        await app.Seeker.SearchForAsync("aircon");
+        app.Seeker.Answers.OtherJobText.Should().BeNull();
+
+        // Its "Others" job tapped next starts empty: the search, the first message and a post don't say "ayos ng piano".
+        await app.Seeker.PickServiceAsync("aircon-other");
+        app.Seeker.Request.OtherText.Should().BeNull();
+    }
+
+    [Fact]
     public async Task SearchFor_Blank_ClearsTheSavedWords()
     {
         var app = await FakeApp.SeekerAsync();
