@@ -746,6 +746,7 @@ public static class Copy
     public static readonly LocalizedText BadgeRetakeAgain = new("Take it again", "Ulitin");
     public static readonly LocalizedText BadgeRetakeKeep = new("Keep this photo", "Okay na 'to");
     public static readonly LocalizedText BadgePhotoDenied = new("Tarbaho can't open your camera or photos. Allow it in Settings.", "Di mabuksan ng Tarbaho ang camera o photos mo. I-allow sa Settings.");
+    public static readonly LocalizedText BadgeCameraFailed = new("The camera didn't open. Nothing was sent. Try again.", "Di bumukas ang camera. Walang na-send. Try ulit.");
     public static readonly LocalizedText BadgeFailed = new("Didn't send. Check your internet and try again.", "Di na-send. I-check ang internet mo tapos try ulit.");
     public static readonly LocalizedText BadgeNothingToSend = new("This badge is already sent. Nothing more to do.", "Na-send na ang badge na 'to. Wala ka nang kailangang gawin.");
 
