@@ -475,7 +475,8 @@ common Bisaya, by one shared class both sides run: `SideGigPh.Contracts/Moderati
   never shows or keeps the number** (to make taking the deal offline harder; it can't stop it): `Services/PickedContact`
   is the only reader. Whether a chat may contact comes with its picked jobs (`GET picked-jobs/{otherUid}` answers
   `PickedJobsDto(jobs, canContact)`, `PickedJobStore.WithAsync`: a pick links them, no block either way, and the other
-  person has a number, the same rule as `GET contacts`), so a chat opens on one read, and a pick's first message, which
+  person has a number, the same rule as `GET contacts`), so a chat opens on one read (the app's port answers null when
+  that read failed, `PickedJobs.None` when nothing is picked, so the two are never confused), and a pick's first message, which
   re-reads the jobs, brings Call and Text without reopening; `PickedContact.IsOpenAsync` remains for re-checking after
   calling a job off. Then the page shows **Call** and **Text** (`Components/Shared/ContactButtons`, phone and message icon buttons in `ChatHeader`'s actions, so the name keeps its room); each tap
   reads the number from the server right then (so a block or a cancelled pick since the page opened is honoured:

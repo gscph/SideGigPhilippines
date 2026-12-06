@@ -43,6 +43,6 @@ public sealed record PickedJob(
 /// </summary>
 public sealed record PickedJobs(IReadOnlyList<PickedJob> Jobs, bool CanContact)
 {
-    /// <summary>No pick between the two, or a read that failed.</summary>
+    /// <summary>No pick between the two.</summary>
     public static readonly PickedJobs None = new([], false);
 }

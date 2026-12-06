@@ -86,11 +86,11 @@ public sealed class ApiJobPostRepository(ApiClient api, KeptListings? kept = nul
         (await api.GetAsync("offers/mine", ApiJson.Default.ListMyOfferDto) ?? []).Select(dto => dto.ToModel()).ToList(),
         [], "the worker's offers");
 
-    public Task<PickedJobs> GetPickedJobsAsync(string otherUid) => api.ReadAsync(async () =>
+    public Task<PickedJobs?> GetPickedJobsAsync(string otherUid) => api.ReadAsync(async () =>
         await api.GetAsync($"picked-jobs/{ApiClient.Escape(otherUid)}", ApiJson.Default.PickedJobsDto) is { } answer
             ? new PickedJobs([.. answer.Jobs.Select(dto => dto.ToModel())], answer.CanContact)
-            : PickedJobs.None,
-        PickedJobs.None, "the picked jobs with someone");
+            : null,
+        null, "the picked jobs with someone");
 
     public async Task<PickedJob> MarkDoneAsync(long postId)
     {

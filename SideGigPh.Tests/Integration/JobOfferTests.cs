@@ -243,7 +243,7 @@ public class JobOfferTests(ApiTestHost api)
 
     /// <summary>Whether <paramref name="from"/>'s chat with <paramref name="to"/> shows Call and Text (it comes with the picked jobs).</summary>
     private static async Task<bool> CallAndTextShowAsync(TestPhone from, TestPhone to) =>
-        (await from.Get<JobBoard>().PickedWithAsync(to.Uid)).CanContact;
+        (await from.Get<JobBoard>().PickedWithAsync(to.Uid))!.CanContact;
 
     [IntegrationFact]
     public async Task ABlock_HidesTheOffer_AndStopsNewOnes()

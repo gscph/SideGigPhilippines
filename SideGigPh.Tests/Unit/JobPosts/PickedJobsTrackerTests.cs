@@ -62,10 +62,29 @@ public class PickedJobsTrackerTests
             clock: new ManualClock());
         await tracker.LoadAsync();
 
-        posts.PickedWith["seeker-1"] = [];
+        posts.Fail = true;
         await tracker.RefreshAsync();
 
         tracker.Newest!.PostId.Should().Be(8);
+    }
+
+    [Fact]
+    public async Task AFailedReadAsTheChatOpens_ShowsNoCardAndNoCallOrText_UntilAReadComesBack()
+    {
+        var posts = new FakeJobPosts { Fail = true };
+        posts.PickedWith["seeker-1"] = [Job(8, false, false)];
+        posts.Numbers["seeker-1"] = "+639170000001";
+        using var tracker = new PickedJobsTracker(new JobBoard(posts, new FakePhotoStore()), new AppVisibility(), "seeker-1", Now,
+            clock: new ManualClock());
+
+        await tracker.LoadAsync();
+        tracker.Newest.Should().BeNull();
+        tracker.CanContact.Should().BeFalse();
+
+        posts.Fail = false;
+        await tracker.RefreshAsync();
+        tracker.Newest!.PostId.Should().Be(8);
+        tracker.CanContact.Should().BeTrue();
     }
 
     [Fact]

@@ -27,15 +27,18 @@ public sealed class PickedJobsTracker(JobBoard board, AppVisibility visibility, 
     /// </summary>
     public bool CanContact { get; private set; }
 
-    /// <summary>Reads the picked jobs and whether Call and Text show, and starts watching them (when the chat opens).</summary>
+    /// <summary>
+    /// Reads the picked jobs and whether Call and Text show, and starts watching them (when the chat opens). A failed
+    /// read opens on no card and no Call or Text; the next message or the watch reads again.
+    /// </summary>
     public async Task LoadAsync()
     {
-        var read = await board.PickedWithAsync(otherUid);
+        var read = await board.PickedWithAsync(otherUid) ?? PickedJobs.None;
         CanContact = read.CanContact;
         Set(read.Jobs);
     }
 
-    /// <summary>A new message may come with a pick made meanwhile; an empty answer is a failed read, so the card stays.</summary>
+    /// <summary>A new message may come with a pick made meanwhile; a failed read (null) or no jobs leaves the card as it is.</summary>
     public async Task RefreshAsync()
     {
         if (await board.PickedWithAsync(otherUid) is { Jobs.Count: > 0 } read)

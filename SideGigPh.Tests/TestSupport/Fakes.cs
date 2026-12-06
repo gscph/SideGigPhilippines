@@ -725,7 +725,7 @@ public sealed class FakeJobPosts : IJobPostRepository
 
     public List<long> Reported { get; } = [];
 
-    /// <summary>Every write throws, as with no connection.</summary>
+    /// <summary>Every write throws, as with no connection, and the picked jobs can't be read.</summary>
     public bool Fail { get; set; }
 
     public bool HasListing { get; set; } = true;
@@ -830,10 +830,15 @@ public sealed class FakeJobPosts : IJobPostRepository
     public List<(string SeekerUid, int Rating, string? Comment)> HouseholdRatings { get; } = [];
 
     /// <summary>Like the server: Call and Text show once a pick links the two and the other person has a number (<see cref="Numbers"/>).</summary>
-    public Task<PickedJobs> GetPickedJobsAsync(string otherUid)
+    public Task<PickedJobs?> GetPickedJobsAsync(string otherUid)
     {
+        if (Fail)
+        {
+            return Task.FromResult<PickedJobs?>(null);
+        }
+
         List<PickedJob> jobs = PickedWith.TryGetValue(otherUid, out var picked) ? [.. picked] : [];
-        return Task.FromResult(new PickedJobs(jobs, jobs.Count > 0 && Numbers.ContainsKey(otherUid)));
+        return Task.FromResult<PickedJobs?>(new PickedJobs(jobs, jobs.Count > 0 && Numbers.ContainsKey(otherUid)));
     }
 
     public Task<PickedJob> MarkDoneAsync(long postId)

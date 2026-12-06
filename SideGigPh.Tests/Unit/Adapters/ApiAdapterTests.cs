@@ -636,18 +636,18 @@ public class ApiAdapterTests
 
     // A chat opens on one read: the picked jobs say whether Call and Text show (the number itself is read on a tap).
     [Fact]
-    public async Task PickedJobs_ComeWithWhetherCallAndTextShow_AndAFailedReadShowsNone()
+    public async Task PickedJobs_ComeWithWhetherCallAndTextShow_AndAFailedReadIsNull()
     {
         var server = new StubServer();
         server.Answer("GET picked-jobs/seeker-1", HttpStatusCode.OK, Json(
             new PickedJobsDto([new PickedJobDto(7, "aircon-cleaning", 900, At, false, false, false)], CanContact: true), ApiJson.Default.PickedJobsDto));
 
-        var read = await new ApiJobPostRepository(server.Client()).GetPickedJobsAsync("seeker-1");
+        var read = (await new ApiJobPostRepository(server.Client()).GetPickedJobsAsync("seeker-1"))!;
 
         read.CanContact.Should().BeTrue();
         read.Jobs.Should().ContainSingle().Which.PostId.Should().Be(7);
         server.Requests.Should().ContainSingle();
-        (await new ApiJobPostRepository(new StubServer { Offline = true }.Client()).GetPickedJobsAsync("seeker-1")).Should().Be(PickedJobs.None);
+        (await new ApiJobPostRepository(new StubServer { Offline = true }.Client()).GetPickedJobsAsync("seeker-1")).Should().BeNull();
     }
 
     [Fact]
