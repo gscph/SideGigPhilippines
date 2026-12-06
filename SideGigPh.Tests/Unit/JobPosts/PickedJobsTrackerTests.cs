@@ -86,6 +86,29 @@ public class PickedJobsTrackerTests
     }
 
     [Fact]
+    public async Task APickMadeOrCalledOff_TellsThePageToCheckCallAndText_OnlyThen()
+    {
+        var posts = new FakeJobPosts();
+        posts.PickedWith["seeker-1"] = [];
+        var checks = 0;
+        using var tracker = new PickedJobsTracker(new JobBoard(posts, new FakePhotoStore()), new AppVisibility(), "seeker-1", Now,
+            clock: new ManualClock(), linkChanged: () => { checks++; return Task.CompletedTask; });
+        await tracker.LoadAsync();
+        checks.Should().Be(0, "the page checks Call and Text itself when the chat opens");
+
+        // The pick's first message arrives: Call and Text may show now.
+        posts.PickedWith["seeker-1"] = [Job(8, false, false)];
+        await tracker.RefreshAsync();
+        tracker.Changed(Job(8, false, true));
+        checks.Should().Be(1, "marking done keeps the two linked");
+
+        // The other side calls it off: the numbers hide again, without reopening the chat.
+        posts.PickedWith["seeker-1"] = [];
+        await tracker.RefreshAsync();
+        checks.Should().Be(2);
+    }
+
+    [Fact]
     public async Task TheOtherSidesMarkDone_ReachesTheCard()
     {
         var posts = new FakeJobPosts();
