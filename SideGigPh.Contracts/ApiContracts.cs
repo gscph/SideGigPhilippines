@@ -38,9 +38,6 @@ public static class ApiErrors
     /// <summary>409 on publish: anti-fraud rule 1, the number already has a listing.</summary>
     public const string PhoneTaken = "phone-taken";
 
-    /// <summary>Retired: no longer sent (the account holding the verified number now wins). Kept so the name is never reused.</summary>
-    public const string PhoneUsedBySeeker = "phone-used-by-seeker";
-
     /// <summary>409 on publish: that photo id is already on another listing (a copied id; the same picture uploaded twice is two photos).</summary>
     public const string PhotoInUse = "photo-in-use";
 

@@ -275,7 +275,7 @@ changing that area.**
 ### Anti-Fraud Rules
 
 These are hard business rules — never bypass them:
-1. **1 Phone = 1 GCash = 1 Registration** — unique constraint, no duplicates. The account whose token carries the SMS-verified number holds it: the sign-in provider gives a number to one account at a time, so on publish another account still showing it is stale and loses it (its listing comes down, its profile's number is cleared; `ProfessionalStore.PublishAsync`), never a refusal that leaves the person stuck (`409 phone-used-by-seeker` is retired); `Users.PhoneNumber` is always the token's verified number (`UserFunctions.Save` ignores the body's), so a profile can't claim someone else's
+1. **1 Phone = 1 GCash = 1 Registration** — unique constraint, no duplicates. The account whose token carries the SMS-verified number holds it: the sign-in provider gives a number to one account at a time, so on publish another account still showing it is stale and loses it (its listing comes down, its profile's number is cleared; `ProfessionalStore.PublishAsync`), never a refusal that leaves the person stuck; `Users.PhoneNumber` is always the token's verified number (`UserFunctions.Save` ignores the body's), so a profile can't claim someone else's
 2. **Duplicate image detection was dropped** (owner's call, 21 Nov 2026): every upload gets a new random id and the same picture may be on two accounts, so never add a hash or cross-account photo check back. The resize and clean-up before storing (`PhotoImage`) stays. The tables' unique keys still answer `409 photo-in-use` for a photo id copied onto a second listing.
 
 ## Target Solution Structure
