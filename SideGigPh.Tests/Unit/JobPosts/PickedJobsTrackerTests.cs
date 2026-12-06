@@ -172,7 +172,6 @@ public class PickedJobsTrackerTests
         tracker.Newest.Should().BeNull();
         tracker.CanContact.Should().BeFalse();
     }
-    }
 
     [Fact]
     public async Task TheOtherSidesMarkDone_ReachesTheCard()
