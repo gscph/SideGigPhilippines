@@ -14,7 +14,7 @@
 
        Directory.Build.targets stamps the label and the git commit into the app and the API (StampBuildInfo). -->
   <PropertyGroup>
-    <AppVersionBase>0.1</AppVersionBase>
+    <AppVersionBase>1.0</AppVersionBase>
     <AppVersionNumber Condition="'$(AppVersionNumber)' == ''">$(AppVersionBase).0</AppVersionNumber>
     <AppVersionStage></AppVersionStage>
     <BuildNumber Condition="'$(BuildNumber)' == ''">0</BuildNumber>
