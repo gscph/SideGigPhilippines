@@ -87,6 +87,7 @@ public partial class BadgeProofPage : ComponentBase
                 BadgeSubmitResult.Sent or BadgeSubmitResult.NoPhoto => null,
                 BadgeSubmitResult.AlreadySent => Copy.BadgeAlreadySent,
                 BadgeSubmitResult.PhotoDenied => Copy.BadgePhotoDenied,
+                BadgeSubmitResult.CameraFailed => Copy.BadgeCameraFailed,
                 _ => Copy.BadgeFailed,
             };
             if (_result == BadgeSubmitResult.Sent)

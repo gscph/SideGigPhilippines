@@ -67,8 +67,19 @@ public class BadgeTests
 
         (await badges.SubmitAsync(new Badge(BadgeKind.Clearance), true, PhotoPick.Cancelled)).Should().Be(BadgeSubmitResult.NoPhoto);
         (await badges.SubmitAsync(new Badge(BadgeKind.Clearance), true, PhotoPick.PermissionDenied)).Should().Be(BadgeSubmitResult.PhotoDenied);
+        (await badges.SubmitAsync(new Badge(BadgeKind.Clearance), true, PhotoPick.CameraDenied)).Should().Be(BadgeSubmitResult.PhotoDenied);
         server.Offline = true;
         (await badges.SubmitAsync(new Badge(BadgeKind.Clearance), true, OnePhoto)).Should().Be(BadgeSubmitResult.Failed);
+    }
+
+    [Fact]
+    public async Task ACameraThatFailed_IsNotBlamedOnTheInternet_AndSendsNothing()
+    {
+        var (badges, server) = New();
+
+        (await badges.SubmitAsync(new Badge(BadgeKind.Id), true, PhotoPick.Failed)).Should().Be(BadgeSubmitResult.CameraFailed);
+
+        server.Sent.Should().BeEmpty();
     }
 
     [Fact]
