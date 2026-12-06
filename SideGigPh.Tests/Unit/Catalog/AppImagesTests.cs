@@ -5,8 +5,7 @@ namespace SideGigPh.Tests.Unit.Catalog;
 
 /// <summary>
 /// Every trade, job and answer shows one of the app's own pictures (SVG files shipped in <c>wwwroot/images/icons/</c>),
-/// picked by id. A picture that isn't in the app would show as a broken image on a tile, and a config that still has
-/// emoji (saved by an app version before the pictures) must not be used.
+/// picked by id. A picture that isn't in the app would show as a broken image on a tile.
 /// </summary>
 public class AppImagesTests
 {
@@ -47,16 +46,6 @@ public class AppImagesTests
     public void IdWithoutAPicture_GetsThePlus_NotABrokenImage()
     {
         AppImages.For("a-trade-added-on-the-server").Should().Be(AppImages.More);
-    }
-
-    [Fact]
-    public void ConfigSavedWithEmoji_IsNotUsable_SoItIsFetchedAgain()
-    {
-        var first = BuiltIn.Categories[0];
-        var old = BuiltIn with { Categories = [first with { Icon = "❄️" }, .. BuiltIn.Categories.Skip(1)] };
-
-        ReferenceData.CanUse(old).Should().BeFalse("an emoji would be shown as a broken image");
-        ReferenceData.CanUse(BuiltIn).Should().BeTrue();
     }
 
     private static string AppFolder()

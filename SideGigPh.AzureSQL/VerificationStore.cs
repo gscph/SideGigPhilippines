@@ -18,8 +18,6 @@ public sealed record IdScan(
 /// <summary>What the server's photo check found on a proof (<c>PhotoQuality</c>): <c>PhotoProblems</c> codes and the sharpness number.</summary>
 public sealed record ProofCheck(IReadOnlyList<string> Problems, double Sharpness)
 {
-    public static readonly ProofCheck None = new([], 0);
-
     /// <summary>The codes as stored, comma-separated; null when nothing was found.</summary>
     public string? Stored => Problems.Count == 0 ? null : string.Join(',', Problems);
 
@@ -30,10 +28,9 @@ public sealed record ProofCheck(IReadOnlyList<string> Problems, double Sharpness
 /// <summary>What a worker sends for a badge, as the function read it from the request.</summary>
 public sealed record VerificationSubmission(string Kind, bool Consent);
 
+/// <summary>Why a badge request is refused (<see cref="VerificationStore.RefusalAsync"/>; null there when it may be sent).</summary>
 public enum SubmitOutcome
 {
-    Saved,
-
     /// <summary>The kind isn't one of <see cref="VerificationKinds"/>.</summary>
     Invalid,
 

@@ -90,19 +90,6 @@ public sealed class ProfessionalFunctions(
         return await professionals.GetAsync(id, cancellationToken, withNumber: id == uid) is { } listing ? new OkObjectResult(listing) : new NotFoundResult();
     }
 
-    /// <summary>
-    /// <c>GET professionals/me/references</c>: kept only for apps from before references were dropped. Their restore
-    /// of a live listing on a new phone reads it and fails on a 404, so it answers an empty list and reads nothing.
-    /// Remove it once no installed app calls it (<c>X-App-Version</c> in the logs).
-    /// </summary>
-    [Function("GetMyReferences")]
-    public async Task<IActionResult> MyReferences(
-        [HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "professionals/me/references")] HttpRequest request,
-        CancellationToken cancellationToken) =>
-        await auth.GetUidAsync(request, cancellationToken) is null
-            ? new UnauthorizedResult()
-            : new ContentResult { Content = "[]", ContentType = "application/json", StatusCode = StatusCodes.Status200OK };
-
     /// <summary>Publishes the caller's listing, or replaces it. Needs a verified phone number on the account.</summary>
     [Function("PublishProfessional")]
     public async Task<IActionResult> Publish(

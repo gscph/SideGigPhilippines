@@ -39,15 +39,7 @@ public partial class MeetLocationSection : ComponentBase
     private LocationOutcome? _problem;
     private string? _error;
 
-    private LocalizedText? Problem => _problem switch
-    {
-        LocationOutcome.Denied => Copy.LocationDenied,
-        LocationOutcome.Off => Copy.LocationOff,
-        LocationOutcome.Rough => Copy.LocationRough,
-        LocationOutcome.Abroad => Copy.LocationAbroad,
-        LocationOutcome.Failed => Copy.LocationFailed,
-        _ => null,
-    };
+    private LocalizedText? Problem => LocationText.Problem(_problem);
 
     protected override async Task OnParametersSetAsync()
     {

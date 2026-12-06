@@ -112,8 +112,6 @@ public static class PhotoProblems
     /// <summary>The photo has too few pixels for small print to be read.</summary>
     public const string TooSmall = "too-small";
 
-    public static readonly IReadOnlyList<string> All = [Blurry, Glare, Dark, TooSmall];
-
     /// <summary>
     /// The sharpness below which a photo counts as <see cref="Blurry"/> (the server's check), shown to the operator next
     /// to each photo's number. A first guess: set it from real photos against the operator's decisions.

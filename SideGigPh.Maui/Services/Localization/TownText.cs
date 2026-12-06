@@ -3,7 +3,7 @@ namespace SideGigPh.Maui.Services.Localization;
 /// <summary>The towns and barangays we serve as choices for pickers and filters, and a place as words, in the user's language.</summary>
 public static class TownText
 {
-    /// <summary>Every town (one area, so no <see cref="ChoiceItem.Group"/> headings) for <c>FilterMenu</c>.</summary>
+    /// <summary>Every town, for a picker or filter.</summary>
     public static IReadOnlyList<ChoiceItem> TownChoices(this AppText text) => ChoiceItem.From(ReferenceData.Cities, text);
 
     /// <summary>

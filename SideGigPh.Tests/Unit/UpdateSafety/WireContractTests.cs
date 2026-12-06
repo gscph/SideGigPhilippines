@@ -242,7 +242,6 @@ public class WireContractTests
     public void ErrorCodesAndWireWords_NeverChange()
     {
         ApiErrors.PhoneTaken.Should().Be("phone-taken");
-        ApiErrors.PhoneUsedBySeeker.Should().Be("phone-used-by-seeker");
         ApiErrors.PhotoInUse.Should().Be("photo-in-use");
         ApiErrors.TooLarge.Should().Be("too-large");
         ApiErrors.UnsupportedFormat.Should().Be("unsupported-format");

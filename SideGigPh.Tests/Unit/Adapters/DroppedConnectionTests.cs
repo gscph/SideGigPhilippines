@@ -141,12 +141,7 @@ public class DroppedConnectionTests
     }
 
     private static ApiClient Client(Exception failure) =>
-        new(new ApiOptions("https://api.test/api/", "https://photos.test/", new Throwing(failure)), new FakeIdentity(null), NullLogger<ApiClient>.Instance);
-
-    private sealed class Throwing(Exception failure) : HttpMessageHandler
-    {
-        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) => throw failure;
-    }
+        new(new ApiOptions("https://api.test/api/", "https://photos.test/", new ThrowingHandler(failure)), new FakeIdentity(null), NullLogger<ApiClient>.Instance);
 
     private sealed class FailsFirst(Exception failure) : HttpMessageHandler
     {

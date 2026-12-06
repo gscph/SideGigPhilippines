@@ -79,16 +79,11 @@ public sealed record RankScore(double Reviews, double Responsiveness, double Act
 /// <summary>Ranked results: workers who go to the Seeker's town, then workers from other served towns.</summary>
 public sealed record RankedResult(IReadOnlyList<SearchHitDto> InTown, IReadOnlyList<SearchHitDto> OtherTowns)
 {
-    /// <summary>
-    /// One page of the ranked list, in-town first, with both groups' totals so the app can title them.
-    /// <see cref="SearchPageDto.ServiceFallback"/> is always false now (the job is a hard filter); it stays in the
-    /// contract for app versions that read it.
-    /// </summary>
+    /// <summary>One page of the ranked list, in-town first, with both groups' totals so the app can title them.</summary>
     public SearchPageDto Page(int skip, int take) => new(
         [.. InTown.Concat(OtherTowns).Skip(skip).Take(take)],
         InTown.Count,
-        OtherTowns.Count,
-        ServiceFallback: false);
+        OtherTowns.Count);
 }
 
 /// <summary>

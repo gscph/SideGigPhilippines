@@ -95,23 +95,6 @@ public class PublishingRulesTests(ApiTestHost api)
     }
 
     [IntegrationFact]
-    public async Task OldAppReadingItsReferences_GetsAnEmptyList()
-    {
-        // An app from before references were dropped reads them to restore a live listing on a new phone and fails
-        // on a 404, so the route stays and answers an empty list, even for a worker whose old rows are still stored.
-        var worker = await TestPhone.WorkerReadyToPublishAsync(api, "Lea");
-        await worker.Pro.PublishAsync();
-        await api.AddOldReferenceAsync(worker.Uid, TestPhone.UniqueNumber());
-
-        using var response = await api.Client(api.Tokens.For(worker.Uid, worker.PhoneNumber)).GetAsync("professionals/me/references");
-        using var anonymous = await api.Client().GetAsync("professionals/me/references");
-
-        response.StatusCode.Should().Be(HttpStatusCode.OK);
-        (await response.Content.ReadAsStringAsync()).Should().Be("[]", "stored references are never read back");
-        anonymous.StatusCode.Should().Be(HttpStatusCode.Unauthorized);
-    }
-
-    [IntegrationFact]
     public async Task AccountWithoutVerifiedPhone_CannotPublish()
     {
         var worker = await TestPhone.WorkerReadyToPublishAsync(api, "Quin");

@@ -19,7 +19,7 @@ public class ApiWiringTests(ApiTestHost api)
     public void EveryRouteTheAppCalls_IsServed() =>
         ApiTestHost.Routes.Should().BeEquivalentTo(
             "GET users/me", "PUT users/me", "DELETE users/me", "PUT users/me/devices", "DELETE users/me/account",
-            "GET search/professionals", "GET professionals/{id}", "PUT professionals/me", "DELETE professionals/me", "GET professionals/me/references",
+            "GET search/professionals", "GET professionals/{id}", "PUT professionals/me", "DELETE professionals/me",
             "GET reviews", "PUT reviews", "DELETE reviews/mine",
             "GET chats", "GET chats/{chatId}", "GET chats/{chatId}/messages", "POST chats/{chatId}/messages",
             "POST chats/{chatId}/read", "DELETE chats/mine",
@@ -183,11 +183,5 @@ public class ApiWiringTests(ApiTestHost api)
         reviews.StatusCode.Should().Be(HttpStatusCode.BadRequest);
         inbox.StatusCode.Should().Be(HttpStatusCode.BadRequest);
         read.StatusCode.Should().Be(HttpStatusCode.BadRequest);
-    }
-
-    /// <summary>A body whose length HttpClient can't know, so it goes without a Content-Length.</summary>
-    private sealed class UnknownLengthStream(byte[] bytes) : MemoryStream(bytes)
-    {
-        public override bool CanSeek => false;
     }
 }
