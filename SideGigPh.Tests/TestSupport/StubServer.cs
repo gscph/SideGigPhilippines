@@ -45,3 +45,9 @@ public sealed class StubServer : HttpMessageHandler
         return _answers.TryGetValue(route, out var answer) ? answer() : new HttpResponseMessage(HttpStatusCode.NotFound);
     }
 }
+
+/// <summary>Fails every request with the given exception before any answer, like a lost connection.</summary>
+public sealed class ThrowingHandler(Exception failure) : HttpMessageHandler
+{
+    protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) => throw failure;
+}

@@ -184,10 +184,4 @@ public class ApiWiringTests(ApiTestHost api)
         inbox.StatusCode.Should().Be(HttpStatusCode.BadRequest);
         read.StatusCode.Should().Be(HttpStatusCode.BadRequest);
     }
-
-    /// <summary>A body whose length HttpClient can't know, so it goes without a Content-Length.</summary>
-    private sealed class UnknownLengthStream(byte[] bytes) : MemoryStream(bytes)
-    {
-        public override bool CanSeek => false;
-    }
 }
