@@ -119,7 +119,7 @@ for Android).
   **worked out from the PRs squashed into `main`**: a PR with the label **`minor`** (or a `feat: …` title) is the next
   minor (`0.1.4` → `0.2.0`), **`major`** (or `feat!: …`, any `type!:`) the next major (→ `1.0.0`), any other PR the
   next patch (`0.2.0` → `0.2.1`). `.github/scripts/app-version.sh` walks the merges from the last commit that changed
-  `AppVersionBase` (`major.minor`, now `0.1`; editing it sets the version by hand), asking GitHub for each one's PR
+  `AppVersionBase` (`major.minor`, now `1.0`, set for the 1.0.0 launch; editing it sets the version by hand), asking GitHub for each one's PR
   labels (`GH_TOKEN`; titles only without it), and the app build (`build.yml`, full history checked out) passes the
   result as `AppVersionNumber`, so each build knows the version it ships. **App only:** the API deploy doesn't pass
   it, so the API (and a PC build) is `AppVersionBase.0`.
