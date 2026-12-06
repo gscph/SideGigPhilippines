@@ -19,7 +19,7 @@ Big marketplaces (Airbnb, Thumbtack, Yelp, Google Local Services) split search i
 
 | Rule | Behaviour |
 |---|---|
-| **Job** | Only workers who list the exact job (`ServiceId`). If nobody lists it, there are no results. There's no fallback to the whole trade (`SearchPageDto.ServiceFallback` is always `false` and stays in the contract only for older apps). |
+| **Job** | Only workers who list the exact job (`ServiceId`). If nobody lists it, there are no results. There's no fallback to the whole trade. |
 | **Town** (forgiving) | Workers who go to the Seeker's town make up the first group, `InTown`. Workers from other towns we serve come after as "Other towns nearby". Workers who only go to towns we don't serve are left out. A great worker from a nearby town never jumps above a worker from the Seeker's own town. |
 
 ## 2. The score (0–100, plus up to 7 for badges and 3 for work photos, within each group)
