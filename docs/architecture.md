@@ -342,7 +342,7 @@ common Bisaya, by one shared class both sides run: `SideGigPh.Contracts/Moderati
   (each line's words), tested in `Unit/JobPosts/RequestRowsTests`. The Requests tab's title has no explainer line,
   and a 2-way switch (`RequestsSwitch`, `MudToggleGroup`) moves between **New** (`ProPostsPage`) and **My offers**
   (`MyOffersPage`).
-- **A request's own page** (`RequestDetailPage`, `ProRoutes.Request(id)` = `JobPostRoutes.Request(id)` =
+- **A request's own page** (`RequestDetailPage`, `JobPostRoutes.Request(id)` =
   `/professional/requests/{id}`), modelled on Airbnb's **"Review and continue"** booking screen
   (`docs/ux/airbnb-2026-11-18/airbnb-20…22`). **Full screen, outside `ProLayout`** (no top bar or tabs, so the button
   has room; it calls `ProWorkspace.EnsureLoadedAsync` itself, `/` when that fails): ✕ (back to Requests) and 🚩 in a

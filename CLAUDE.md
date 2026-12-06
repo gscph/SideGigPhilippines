@@ -204,7 +204,7 @@ changing that area.**
   `Reports` queue (`job-post:{id}`); the operator hides it with `Status = 'hidden'`. Copy calls it "what you need
   done" / "Requests", never a job. The worker sees each request as a short row (`Components/JobPosts/RequestRow`: picture, service + green budget,
   place · distance, time · state, one "Offer" / "My offer" button look; rules `Services/RequestItem`, `RequestText`; in
-  the feed, My offers and Pro home) that opens **its own page** (`RequestDetailPage`, `ProRoutes.Request(id)` =
+  the feed, My offers and Pro home) that opens **its own page** (`RequestDetailPage`, `JobPostRoutes.Request(id)` =
   `/professional/requests/{id}`, full screen outside the tab shell, Airbnb "Review and continue" layout: a title that
   says what to do, one card (`RequestSummary` + `DetailRow`s: your price [Change], their budget, what they need +
   photos), `PriceChoice` radios and one pinned button (`RequestFooter`); read from `JobBoard.FindRequestAsync`, feed then own offers, no single-post endpoint); the tab's
