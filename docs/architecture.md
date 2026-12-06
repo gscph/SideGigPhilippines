@@ -536,7 +536,8 @@ the table, empty, until a drop script the owner approves.
   an ID or a clearance is photographed now with the back camera, never picked from the gallery
   (`IPhotoPicker.TakeDocumentPhotoAsync`, skeleton port: at most `DocumentMaxSide` 2000px, JPEG 85; Android
   `AndroidPhotoPicker` and iOS `IosPhotoPicker` both hand it to the skeleton `DevicePhotoPicker`: MAUI's camera, the
-  phone's camera app, after the camera permission), with `ProofPhotoGuide` ("How the photo should
+  phone's camera app, after the camera permission; on Android 11+ only with the manifest's `android.media.action.IMAGE_CAPTURE`
+  `<queries>` entry, else MAUI says the camera isn't supported and nothing opens), with `ProofPhotoGuide` ("How the photo should
   look": whole card, good light, no flash, held still) above the consent box. The server stores proofs at 2000px
   (`PhotoImage.ToStoredProofJpeg`) and measures every one (`PhotoQuality.Measure`, Magick.NET, no vendor: edge variance
   on a 1000px grey copy, clipped-white share, dark share, size; cut-offs `BlurryBelow`, `GlareAbove`, `DarkAbove`,
