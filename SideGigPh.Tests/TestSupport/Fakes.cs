@@ -712,7 +712,7 @@ public sealed class FakeJobPosts : IJobPostRepository
 
     public List<long> Reported { get; } = [];
 
-    /// <summary>Every write throws, as with no connection.</summary>
+    /// <summary>Every write throws, as with no connection, and the picked jobs can't be read.</summary>
     public bool Fail { get; set; }
 
     public bool HasListing { get; set; } = true;
@@ -810,14 +810,14 @@ public sealed class FakeJobPosts : IJobPostRepository
 
     public Task<string?> GetContactNumberAsync(string otherUid) => Task.FromResult(Numbers.GetValueOrDefault(otherUid));
 
-    /// <summary>The picked jobs <see cref="GetPickedJobsAsync"/> gives, by the other person's uid.</summary>
+    /// <summary>The picked jobs <see cref="GetPickedJobsAsync"/> gives, by the other person's uid (none while <see cref="Fail"/>: a failed read).</summary>
     public Dictionary<string, List<PickedJob>> PickedWith { get; } = [];
 
     /// <summary>The household ratings sent: household uid, stars, comment.</summary>
     public List<(string SeekerUid, int Rating, string? Comment)> HouseholdRatings { get; } = [];
 
-    public Task<IReadOnlyList<PickedJob>> GetPickedJobsAsync(string otherUid) =>
-        Task.FromResult<IReadOnlyList<PickedJob>>(PickedWith.TryGetValue(otherUid, out var jobs) ? [.. jobs] : []);
+    public Task<IReadOnlyList<PickedJob>?> GetPickedJobsAsync(string otherUid) =>
+        Task.FromResult<IReadOnlyList<PickedJob>?>(Fail ? null : PickedWith.TryGetValue(otherUid, out var jobs) ? [.. jobs] : []);
 
     public Task<PickedJob> MarkDoneAsync(long postId)
     {

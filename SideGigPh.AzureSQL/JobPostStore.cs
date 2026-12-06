@@ -61,7 +61,7 @@ public sealed class JobPostStore(SideGigPhDb db, PhotoLinks photoLinks, ConfigSt
             return new JobPostOutcome(null, field);
         }
 
-        if (!JobPostRules.IsNeededOn(request.NeededOn, ServerToday()))
+        if (!IsNeededOnNow(request.NeededOn))
         {
             return new JobPostOutcome(null, "neededOn");
         }
@@ -127,7 +127,7 @@ public sealed class JobPostStore(SideGigPhDb db, PhotoLinks photoLinks, ConfigSt
         }
 
         // A day already on the post may have passed: keeping it is fine, a new one must be from today.
-        if (request.NeededOn != row.NeededOn && !JobPostRules.IsNeededOn(request.NeededOn, ServerToday()))
+        if (request.NeededOn != row.NeededOn && !IsNeededOnNow(request.NeededOn))
         {
             return new JobPostOutcome(null, "neededOn");
         }
@@ -401,7 +401,9 @@ public sealed class JobPostStore(SideGigPhDb db, PhotoLinks photoLinks, ConfigSt
     /// <summary>
     /// The caller picks an offer on their own open post: the offer becomes picked and the post closes (workers stop
     /// seeing it), and a chat the two already have moves to this post's service and town. Answers with the picked offer,
-    /// or null when the post isn't the caller's and open, or the offer isn't waiting on it.
+    /// or null when the post isn't the caller's and open, or the offer isn't waiting on it or is one
+    /// <see cref="OffersAsync"/> no longer shows (the worker's listing is down, or one blocked the other since the
+    /// household's list was read): picking it would close the post on a pick nobody can see or call off.
     /// </summary>
     public async Task<JobOfferDto?> PickAsync(string uid, long postId, long offerId, CancellationToken cancellationToken)
     {
@@ -409,7 +411,10 @@ public sealed class JobPostStore(SideGigPhDb db, PhotoLinks photoLinks, ConfigSt
         {
             var now = DateTimeOffset.UtcNow;
             var closed = await db.JobPosts.Where(p => p.Id == postId && p.SeekerUid == uid && p.Status == JobPostStatuses.Open
-                                                      && db.JobOffers.Any(o => o.Id == offerId && o.PostId == postId && o.Status == JobOfferStatuses.Sent))
+                                                      && db.JobOffers.Any(o => o.Id == offerId && o.PostId == postId && o.Status == JobOfferStatuses.Sent
+                                                                               && db.Professionals.Any(l => l.Id == o.ProUid)
+                                                                               && !db.Blocks.Any(b => (b.BlockerUid == o.ProUid && b.BlockedUid == uid)
+                                                                                                      || (b.BlockerUid == uid && b.BlockedUid == o.ProUid))))
                 .ExecuteUpdateAsync(set => set.SetProperty(p => p.Status, JobPostStatuses.Closed).SetProperty(p => p.ClosedAt, now), ct);
             if (closed == 0)
             {
@@ -599,10 +604,15 @@ public sealed class JobPostStore(SideGigPhDb db, PhotoLinks photoLinks, ConfigSt
     public static int? DistanceKm(double? meters) => meters is { } m ? Math.Max(1, (int)Math.Round(m / 1000.0)) : null;
 
     /// <summary>
-    /// Today in the Philippines, one day early: a phone whose clock or midnight runs a little ahead of the server's still
-    /// gets its "today" accepted.
+    /// A day the household may pick, from today in the Philippines to <see cref="JobPostRules.MaxDaysAhead"/> days ahead
+    /// (the calendar's last day included), and yesterday too: a phone whose clock or midnight runs a little behind the
+    /// server's still gets its "today" accepted.
     /// </summary>
-    private static DateOnly ServerToday() => JobPostRules.PhilippineToday(DateTimeOffset.UtcNow).AddDays(-1);
+    private static bool IsNeededOnNow(DateOnly? day)
+    {
+        var today = JobPostRules.PhilippineToday(DateTimeOffset.UtcNow);
+        return day == today.AddDays(-1) || JobPostRules.IsNeededOn(day, today);
+    }
 
     /// <summary>The barangay when it is one we serve in <paramref name="cityId"/>, else null.</summary>
     internal static string? ServedBarangay(ConfigDto served, string cityId, string? barangayId) =>

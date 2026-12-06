@@ -5,8 +5,8 @@ using SideGigPh.Tests.TestSupport;
 namespace SideGigPh.Tests.Unit.JobPosts;
 
 /// <summary>
-/// An open chat's picked-job card follows the other side's Mark done: marking done sends no chat message, so the card
-/// re-reads the job while it waits, and stops once the job is completed.
+/// An open chat's picked-job card follows the other side's Mark done or cancel: marking done sends no chat message, so
+/// the card re-reads the job while it waits, and stops once the job is completed.
 /// </summary>
 public class PickedJobWatchTests
 {
@@ -39,6 +39,24 @@ public class PickedJobWatchTests
 
         var jobs = await heard.Task.WaitAsync(TimeSpan.FromSeconds(5));
         jobs.Single().IsCompleted.Should().BeTrue();
+    }
+
+    [Fact]
+    public async Task WhenTheOtherSideCallsItOff_TheCardHearsOfIt()
+    {
+        var posts = new FakeJobPosts();
+        var board = new JobBoard(posts, new FakePhotoStore());
+        var clock = new ManualClock();
+        var waiting = Job(household: false, worker: true);
+        posts.PickedWith["seeker-1"] = [waiting];
+        var heard = new TaskCompletionSource<IReadOnlyList<PickedJob>>();
+
+        using var watch = PickedJobWatch.Start(board, new AppVisibility(), "seeker-1", [waiting],
+            jobs => { heard.TrySetResult(jobs); return Task.CompletedTask; }, clock);
+        posts.PickedWith["seeker-1"] = [];
+        clock.Advance(PickedJobWatch.Interval);
+
+        (await heard.Task.WaitAsync(TimeSpan.FromSeconds(5))).Should().BeEmpty();
     }
 
     [Fact]
