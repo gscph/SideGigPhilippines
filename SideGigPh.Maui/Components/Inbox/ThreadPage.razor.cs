@@ -21,7 +21,6 @@ public partial class ThreadPage : ComponentBase, IDisposable
     [Inject] private ILogger<ThreadPage> Logger { get; set; } = default!;
     [Inject] private ChatAlerts Alerts { get; set; } = default!;
     [Inject] private JobBoard Board { get; set; } = default!;
-    [Inject] private PickedContact Contact { get; set; } = default!;
     [Inject] private AppVisibility Visibility { get; set; } = default!;
     [Inject] private SignInGate Gate { get; set; } = default!;
     [Inject] private INetworkStatus Network { get; set; } = default!;
@@ -37,8 +36,11 @@ public partial class ThreadPage : ComponentBase, IDisposable
     /// </summary>
     private bool _failed;
 
-    /// <summary>Call and Text show: the Seeker picked their offer on a post. The page never holds the number (<see cref="PickedContact"/>).</summary>
-    private bool _canContact;
+    /// <summary>
+    /// Call and Text show: the Seeker picked their offer on a post (it comes with each read of the picked jobs). The page
+    /// never holds the number (<see cref="PickedContact"/>).
+    /// </summary>
+    private bool CanContact => _jobs?.CanContact ?? false;
 
     /// <summary>The picked jobs with this pro, watched while the newest waits on the worker (marking done sends no message).</summary>
     private PickedJobsTracker? _jobs;
@@ -87,7 +89,6 @@ public partial class ThreadPage : ComponentBase, IDisposable
     private async Task LoadAsync()
     {
         _pro = Workspace.ThreadWith(Id)?.Pro ?? await Workspace.GetProAsync(Id);
-        _canContact = false;
         if (_pro is not null)
         {
             // Any completed job (an earlier one too) lets the Seeker review at once.
@@ -105,7 +106,6 @@ public partial class ThreadPage : ComponentBase, IDisposable
             }
 
             await jobs;
-            _canContact = _jobs.CanContact;
             await read;
         }
     }
@@ -174,13 +174,12 @@ public partial class ThreadPage : ComponentBase, IDisposable
     private void JobChanged(PickedJob job) => _jobs?.Changed(job);
 
     /// <summary>
-    /// The card called the job off: drop it, check again whether Call and Text show (only while a pick links the two) and send
-    /// the worker the reason in this chat.
+    /// The card called the job off: drop it (Call and Text go with the last pick) and send the worker the reason in this
+    /// chat.
     /// </summary>
     private async Task JobCancelledAsync(string message)
     {
         _jobs?.Cancelled();
-        _canContact = await Contact.IsOpenAsync(Id);
         _message = message;
         await SendAsync();
     }
@@ -227,7 +226,6 @@ public partial class ThreadPage : ComponentBase, IDisposable
         if (_jobs is not null)
         {
             await _jobs.RefreshAsync();
-            _canContact = _jobs.CanContact;
         }
 
         StateHasChanged();

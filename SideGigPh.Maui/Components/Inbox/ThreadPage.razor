@@ -7,7 +7,7 @@
             <ChatHeader BackHref="@SeekerRoutes.Inbox" Name="@_pro.DisplayName" PhotoUrl="@_pro.PhotoUrl" Detail="@T.Trades(_pro)"
                         ProfileHref="@SeekerRoutes.Pro(_pro.Id, SeekerRoutes.Thread(_pro.Id))" ProfileLabel="@T.Get(Copy.ViewProfile)">
                 <Actions>
-                    @if (_canContact)
+                    @if (CanContact)
                     {
                         <ContactButtons OtherUid="@_pro.Id" OtherName="@_pro.DisplayName" OnCalled="CalledAsync" OnProblem="ShowProblem" />
                     }
@@ -44,7 +44,7 @@
         {
             <MudText Typo="Typo.caption" Color="Color.Secondary" Align="Align.Center" Class="px-6">
                 @T.Format(Copy.ThreadHowItWorks, _pro.DisplayName)
-                @T.Get(!_canContact ? Copy.NumberAfterPick : Copy.NumberShared)
+                @T.Get(!CanContact ? Copy.NumberAfterPick : Copy.NumberShared)
             </MudText>
 
             @if (_history.Count == 0)

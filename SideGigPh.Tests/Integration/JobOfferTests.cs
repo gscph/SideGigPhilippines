@@ -262,6 +262,33 @@ public class JobOfferTests(ApiTestHost api)
     }
 
     [IntegrationFact]
+    public async Task AnOfferStillOnScreen_AfterABlockOrTheListingCameDown_IsNotPicked_AndThePostStaysOpen()
+    {
+        var household = await TestPhone.SeekerAsync(api, "Huli na");
+        var blocker = await PlumberAsync(api, "Nag-block");
+        var leaver = await PlumberAsync(api, "Umalis");
+        var post = await PostAsync(household, Tag());
+        await OfferAsync(blocker, post.Id, 750);
+        await OfferAsync(leaver, post.Id, 700);
+        var onScreen = await household.Get<JobBoard>().LoadOffersAsync(post.Id);
+        onScreen.Should().HaveCount(2);
+
+        // While the household looks at the offers, one worker blocks them and the other takes their listing down.
+        await blocker.Pro.BlockAsync(household.Uid);
+        using var removed = await api.Client(api.Tokens.For(leaver.Uid, leaver.PhoneNumber)).DeleteAsync("professionals/me");
+        removed.StatusCode.Should().Be(HttpStatusCode.NoContent);
+
+        foreach (var offer in onScreen)
+        {
+            (await household.Get<JobBoard>().PickAsync(offer)).Should().Be(OfferResult.Gone);
+        }
+
+        var mine = await MineAsync(household, post.Id);
+        mine.IsOpen.Should().BeTrue("a pick nobody can see or call off would close the post for good");
+        mine.PickedProId.Should().BeNull();
+    }
+
+    [IntegrationFact]
     public async Task DeleteAccount_RemovesTheWorkersOffers()
     {
         var household = await TestPhone.SeekerAsync(api, "Naghihintay");

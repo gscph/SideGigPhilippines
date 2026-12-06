@@ -374,7 +374,8 @@ common Bisaya, by one shared class both sides run: `SideGigPh.Contracts/Moderati
   they are from the post (whole km) and their note, with "See profile" (Back returns to the offers:
   `SeekerRoutes.Pro(id, back)`) and **"Pick"**, which asks once more. Order: the picked one first, then the lowest
   price, then the earliest. Picking (`POST job-posts/{id}/offers/{offerId}/pick`, one transaction) marks the offer
-  `picked` and closes the post, so it leaves every feed; the app then sends the worker a first message ("I picked
+  `picked` and closes the post, so it leaves every feed (an offer the list no longer shows, its worker's listing down
+  or a block since, answers `404` and leaves the post open); the app then sends the worker a first message ("I picked
   your offer of ₱…") and opens the chat: the Seeker still starts every chat, and a customer's message rings the
   worker. The household's card then says "You picked a worker" with **Open chat** (`pickedProId`).
 - **A worker's own offers:** Requests → **My offers** (`JobPostRoutes.MyOffers`, `MyOffersPage`, one `RequestRow`
@@ -395,7 +396,7 @@ common Bisaya, by one shared class both sides run: `SideGigPh.Contracts/Moderati
   `PickedJob`, `Review.VerifiedJob`, `ProfessionalListing.CompletedJobs`, `JobPost.HouseholdStars`. Screens: both chat
   pages (`ThreadPage`, `ProChatPage`) show the newest picked job as `Components/JobPosts/PickedJobCard` (title, service
   and price, where each side stands, **Mark done** until this person did; then the household's Leave a review link, or
-  the worker's stars and note for the household right on the card). Marking done sends no chat message, so while the newest job waits on the other side both pages re-read it every `PickedJobWatch.Interval` (10 s, paused while the app is hidden), through one shared `Services/PickedJobsTracker` (the newest job, the card's own changes, a stale re-read never undoing a newer state). Both chat pages, both tab layouts and the worker's profile page check sign-in, then the side's workspace, with `Services/PageEntry`. A completed job (any of them, an earlier one too) seen on the Seeker's chat page
+  the worker's stars and note for the household right on the card). Marking done sends no chat message, so while the newest job waits on the other side both pages re-read it every `PickedJobWatch.Interval` (10 s, paused while the app is hidden), through one shared `Services/PickedJobsTracker` (the newest job, the card's own changes, a stale re-read never undoing a newer state; an empty answer, the other side having called the pick off, takes the card away, while a failed read, `JobBoard.PickedWithAsync` null, keeps it; every read also carries `canContact`, so `PickedJobsTracker.CanContact`, which both pages show, makes Call and Text and the "you can call or text" note come and go with the card without reopening the chat and without a `contacts` read). Both chat pages, both tab layouts and the worker's profile page check sign-in, then the side's workspace, with `Services/PageEntry`. A completed job (any of them, an earlier one too) seen on the Seeker's chat page
   tells `SeekerWorkspace.CompletedJobWith`, so `CanRate` opens the review page at once. `ReviewRow` shows a green
   "Verified service" chip (`Review.VerifiedJob`; copy says service, never job), `ListingFacts` a "Done through Tarbaho:
   N" fact, and a worker's `JobPostCard` the household's stars.
@@ -477,8 +478,8 @@ common Bisaya, by one shared class both sides run: `SideGigPh.Contracts/Moderati
   `PickedJobsDto(jobs, canContact)`, `PickedJobStore.WithAsync`: a pick links them, no block either way, and the other
   person has a number, the same rule as `GET contacts`), so a chat opens on one read (the app's port answers null when
   that read failed, `PickedJobs.None` when nothing is picked, so the two are never confused), and a pick's first message, which
-  re-reads the jobs, brings Call and Text without reopening; `PickedContact.IsOpenAsync` remains for re-checking after
-  calling a job off. Then the page shows **Call** and **Text** (`Components/Shared/ContactButtons`, phone and message icon buttons in `ChatHeader`'s actions, so the name keeps its room); each tap
+  re-reads the jobs, brings Call and Text without reopening, and a pick called off on either phone takes them away with
+  the card (`PickedJobsTracker.CanContact`, no `contacts` read). Then the page shows **Call** and **Text** (`Components/Shared/ContactButtons`, phone and message icon buttons in `ChatHeader`'s actions, so the name keeps its room); each tap
   reads the number from the server right then (so a block or a cancelled pick since the page opened is honoured:
   `ContactOutcome.NotLinked` → `Copy.ContactClosed`) and passes it straight to `IContactLauncher` (dialer, or the SMS
   app with `Copy.TextHello` written in). The phone's own app still shows the number, and `ContactDto` still carries it

@@ -18,7 +18,6 @@ public class PickedContactTests
     [Fact]
     public async Task NoPick_NoCallOrText_AndNothingOpens()
     {
-        (await _contact.IsOpenAsync("worker")).Should().BeFalse();
         (await _contact.CallAsync("worker")).Should().Be(ContactOutcome.NotLinked);
         (await _contact.TextAsync("worker", "Hi")).Should().Be(ContactOutcome.NotLinked);
         _phone.Called.Should().BeEmpty();
@@ -30,7 +29,6 @@ public class PickedContactTests
     {
         _posts.Numbers["worker"] = TestData.WorkerNumber;
 
-        (await _contact.IsOpenAsync("worker")).Should().BeTrue();
         (await _contact.CallAsync("worker")).Should().Be(ContactOutcome.Opened);
         (await _contact.TextAsync("worker", "Hi po")).Should().Be(ContactOutcome.Opened);
 
@@ -42,7 +40,7 @@ public class PickedContactTests
     public async Task PickCancelledSinceThePageOpened_TheTapOpensNothing()
     {
         _posts.Numbers["worker"] = TestData.WorkerNumber;
-        (await _contact.IsOpenAsync("worker")).Should().BeTrue();
+        (await _contact.TextAsync("worker", "Hi")).Should().Be(ContactOutcome.Opened);
 
         _posts.Numbers.Remove("worker"); // cancelled or blocked meanwhile
 

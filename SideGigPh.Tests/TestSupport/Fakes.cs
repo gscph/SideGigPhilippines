@@ -821,9 +821,16 @@ public sealed class FakeJobPosts : IJobPostRepository
     /// <summary>The numbers <see cref="GetContactNumberAsync"/> gives, by the other person's uid (a pick linked them).</summary>
     public Dictionary<string, string> Numbers { get; } = [];
 
-    public Task<string?> GetContactNumberAsync(string otherUid) => Task.FromResult(Numbers.GetValueOrDefault(otherUid));
+    /// <summary>How many times <see cref="GetContactNumberAsync"/> was asked (the number is read only on a Call or Text tap).</summary>
+    public int ContactReads { get; private set; }
 
-    /// <summary>The picked jobs <see cref="GetPickedJobsAsync"/> gives, by the other person's uid.</summary>
+    public Task<string?> GetContactNumberAsync(string otherUid)
+    {
+        ContactReads++;
+        return Task.FromResult(Numbers.GetValueOrDefault(otherUid));
+    }
+
+    /// <summary>The picked jobs <see cref="GetPickedJobsAsync"/> gives, by the other person's uid (none while <see cref="Fail"/>: a failed read).</summary>
     public Dictionary<string, List<PickedJob>> PickedWith { get; } = [];
 
     /// <summary>The household ratings sent: household uid, stars, comment.</summary>

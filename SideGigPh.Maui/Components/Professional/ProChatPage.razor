@@ -12,7 +12,7 @@
         {
             <ChatHeader BackHref="@ProRoutes.Inbox" Name="@T.SeekerName(_chat)" Detail="@T.WhatAndWhere(_chat)">
                 <Actions>
-                    @if (_canContact)
+                    @if (CanContact)
                     {
                         <ContactButtons OtherUid="@_chat.SeekerId" OtherName="@T.SeekerName(_chat)" OnProblem="ShowProblem" />
                     }
@@ -35,7 +35,7 @@
         }
         else
         {
-            @if (_canContact)
+            @if (CanContact)
             {
                 <MudText Typo="Typo.caption" Color="Color.Secondary" Align="Align.Center" Class="px-6">@T.Get(Copy.CustomerNumberShared)</MudText>
             }
