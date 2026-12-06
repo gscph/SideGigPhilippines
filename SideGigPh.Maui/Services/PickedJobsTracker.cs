@@ -24,10 +24,13 @@ public sealed class PickedJobsTracker(JobBoard board, AppVisibility visibility, 
     /// <summary>Reads the picked jobs and starts watching them (when the chat opens).</summary>
     public async Task LoadAsync() => Set(await board.PickedJobsAsync(otherUid));
 
-    /// <summary>A new message may come with a pick made meanwhile; an empty answer is a failed read, so the card stays.</summary>
+    /// <summary>
+    /// A new message may come with a pick made or called off meanwhile (a cancel sends its reason in the chat): the card
+    /// follows the answer, an empty one too; a failed read leaves it as it is.
+    /// </summary>
     public async Task RefreshAsync()
     {
-        if (await board.PickedJobsAsync(otherUid) is { Count: > 0 } jobs)
+        if (await board.ReadPickedJobsAsync(otherUid) is { } jobs)
         {
             Set(jobs);
         }

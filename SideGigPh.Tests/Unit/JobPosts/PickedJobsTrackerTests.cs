@@ -6,7 +6,8 @@ namespace SideGigPh.Tests.Unit.JobPosts;
 
 /// <summary>
 /// Both chat pages' picked-job card: it shows the newest job, follows the card's own changes, keeps the card on a failed
-/// read, and a watch replaced by a newer state never brings back what it read before.
+/// read but drops it when the other side called the pick off, and a watch replaced by a newer state never brings back
+/// what it read before.
 /// </summary>
 public class PickedJobsTrackerTests
 {
@@ -62,10 +63,26 @@ public class PickedJobsTrackerTests
             clock: new ManualClock());
         await tracker.LoadAsync();
 
-        posts.PickedWith["seeker-1"] = [];
+        posts.Fail = true; // offline: the read comes back with nothing to go on
         await tracker.RefreshAsync();
 
         tracker.Newest!.PostId.Should().Be(8);
+    }
+
+    [Fact]
+    public async Task APickTheOtherSideCalledOff_TakesTheCardAway()
+    {
+        var posts = new FakeJobPosts();
+        posts.PickedWith["seeker-1"] = [Job(8, false, false)];
+        using var tracker = new PickedJobsTracker(new JobBoard(posts, new FakePhotoStore()), new AppVisibility(), "seeker-1", Now,
+            clock: new ManualClock());
+        await tracker.LoadAsync();
+
+        // Their cancel's reason arrives in the chat, and the server answers that no pick links the two any more.
+        posts.PickedWith["seeker-1"] = [];
+        await tracker.RefreshAsync();
+
+        tracker.Newest.Should().BeNull("the card's Mark done and Cancel would only fail now");
     }
 
     [Fact]

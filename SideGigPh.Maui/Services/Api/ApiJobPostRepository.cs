@@ -75,9 +75,9 @@ public sealed class ApiJobPostRepository(ApiClient api) : IJobPostRepository
         (await api.GetAsync("offers/mine", ApiJson.Default.ListMyOfferDto) ?? []).Select(dto => dto.ToModel()).ToList(),
         [], "the worker's offers");
 
-    public Task<IReadOnlyList<PickedJob>> GetPickedJobsAsync(string otherUid) => api.ReadAsync<IReadOnlyList<PickedJob>>(async () =>
+    public Task<IReadOnlyList<PickedJob>?> GetPickedJobsAsync(string otherUid) => api.ReadAsync<IReadOnlyList<PickedJob>?>(async () =>
         (await api.GetAsync($"picked-jobs/{ApiClient.Escape(otherUid)}", ApiJson.Default.ListPickedJobDto) ?? []).Select(dto => dto.ToModel()).ToList(),
-        [], "the picked jobs with someone");
+        null, "the picked jobs with someone");
 
     public async Task<PickedJob> MarkDoneAsync(long postId)
     {
