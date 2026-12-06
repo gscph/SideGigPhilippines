@@ -269,7 +269,7 @@ changing that area.**
   reports are answered within 5 business days. **Copy uses service words, never job/hire/employment or "minimum
   wage"** (Tarbaho is a directory, not an employer or recruiter), and never vouches for a worker ("What we checked").
   **References were dropped** (18 Nov 2026): the app never asks for a third person's details; the server ignores an
-  old app's `references` and answers its `GET professionals/me/references` with `[]`; the `ProfessionalReferences`
+  old app's `references`; the `ProfessionalReferences`
   table stays (read by nothing, purged by Delete account) until a guarded drop script the owner approves.
 
 ### Anti-Fraud Rules
