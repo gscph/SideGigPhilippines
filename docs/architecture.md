@@ -374,7 +374,8 @@ common Bisaya, by one shared class both sides run: `SideGigPh.Contracts/Moderati
   they are from the post (whole km) and their note, with "See profile" (Back returns to the offers:
   `SeekerRoutes.Pro(id, back)`) and **"Pick"**, which asks once more. Order: the picked one first, then the lowest
   price, then the earliest. Picking (`POST job-posts/{id}/offers/{offerId}/pick`, one transaction) marks the offer
-  `picked` and closes the post, so it leaves every feed; the app then sends the worker a first message ("I picked
+  `picked` and closes the post, so it leaves every feed (an offer the list no longer shows, its worker's listing down
+  or a block since, answers `404` and leaves the post open); the app then sends the worker a first message ("I picked
   your offer of ₱…") and opens the chat: the Seeker still starts every chat, and a customer's message rings the
   worker. The household's card then says "You picked a worker" with **Open chat** (`pickedProId`).
 - **A worker's own offers:** Requests → **My offers** (`JobPostRoutes.MyOffers`, `MyOffersPage`, one `RequestRow`

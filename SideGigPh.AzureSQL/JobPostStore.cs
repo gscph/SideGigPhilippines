@@ -401,7 +401,9 @@ public sealed class JobPostStore(SideGigPhDb db, PhotoLinks photoLinks, ConfigSt
     /// <summary>
     /// The caller picks an offer on their own open post: the offer becomes picked and the post closes (workers stop
     /// seeing it), and a chat the two already have moves to this post's service and town. Answers with the picked offer,
-    /// or null when the post isn't the caller's and open, or the offer isn't waiting on it.
+    /// or null when the post isn't the caller's and open, or the offer isn't waiting on it or is one
+    /// <see cref="OffersAsync"/> no longer shows (the worker's listing is down, or one blocked the other since the
+    /// household's list was read): picking it would close the post on a pick nobody can see or call off.
     /// </summary>
     public async Task<JobOfferDto?> PickAsync(string uid, long postId, long offerId, CancellationToken cancellationToken)
     {
@@ -409,7 +411,10 @@ public sealed class JobPostStore(SideGigPhDb db, PhotoLinks photoLinks, ConfigSt
         {
             var now = DateTimeOffset.UtcNow;
             var closed = await db.JobPosts.Where(p => p.Id == postId && p.SeekerUid == uid && p.Status == JobPostStatuses.Open
-                                                      && db.JobOffers.Any(o => o.Id == offerId && o.PostId == postId && o.Status == JobOfferStatuses.Sent))
+                                                      && db.JobOffers.Any(o => o.Id == offerId && o.PostId == postId && o.Status == JobOfferStatuses.Sent
+                                                                               && db.Professionals.Any(l => l.Id == o.ProUid)
+                                                                               && !db.Blocks.Any(b => (b.BlockerUid == o.ProUid && b.BlockedUid == uid)
+                                                                                                      || (b.BlockerUid == uid && b.BlockedUid == o.ProUid))))
                 .ExecuteUpdateAsync(set => set.SetProperty(p => p.Status, JobPostStatuses.Closed).SetProperty(p => p.ClosedAt, now), ct);
             if (closed == 0)
             {
