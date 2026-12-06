@@ -83,7 +83,7 @@ public sealed class ProBadges(IVerificationRepository repository, ILogger<ProBad
             case PhotoPickStatus.PermissionDenied or PhotoPickStatus.CameraDenied:
                 return BadgeSubmitResult.PhotoDenied;
             case PhotoPickStatus.Failed:
-                return BadgeSubmitResult.Failed;
+                return BadgeSubmitResult.CameraFailed;
             default:
                 return BadgeSubmitResult.NoPhoto;
         }

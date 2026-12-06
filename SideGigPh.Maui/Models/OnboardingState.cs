@@ -1,5 +1,3 @@
-using System.Text.Json.Serialization;
-
 namespace SideGigPh.Maui.Models;
 
 /// <summary>
@@ -28,13 +26,6 @@ public sealed class OnboardingState
 
     /// <summary>Set when the user finishes the worker interview; kept when they switch to the household side.</summary>
     public DateTimeOffset? ProFinishedAt { get; set; }
-
-    /// <summary>
-    /// Only in files saved before one account could be both sides: when the then-current side's interview was finished.
-    /// <c>OnboardingCleanup.MoveOldFinishDate</c> moves it to that side's date as the file loads; never written again.
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public DateTimeOffset? CompletedAt { get; set; }
 
     /// <summary>When that side's interview was finished, or null while it isn't.</summary>
     public DateTimeOffset? FinishedAt(UserRole role) => role == UserRole.Seeker ? SeekerFinishedAt : ProFinishedAt;

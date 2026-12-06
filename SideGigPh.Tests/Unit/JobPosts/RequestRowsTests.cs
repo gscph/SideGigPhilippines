@@ -1,3 +1,4 @@
+using SideGigPh.Maui.Components.JobPosts;
 using SideGigPh.Maui.Components.Professional;
 using SideGigPh.Maui.Models;
 using SideGigPh.Maui.Services;
@@ -209,5 +210,5 @@ public class RequestRowsTests
 
     [Fact]
     public void ARequestsPage_SitsUnderTheRequestsTab() =>
-        ProRoutes.Request(42).Should().Be("/professional/requests/42").And.StartWith(ProRoutes.Requests);
+        JobPostRoutes.Request(42).Should().Be("/professional/requests/42").And.StartWith(ProRoutes.Requests);
 }

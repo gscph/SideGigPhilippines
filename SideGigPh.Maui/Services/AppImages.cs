@@ -5,7 +5,7 @@ namespace SideGigPh.Maui.Services;
 /// (<c>wwwroot/images/icons/</c>), so they show offline and never depend on the phone's emoji font. All share one look:
 /// a 48-unit box, ink outlines, a light brand tint and one brand-color detail (the colors are written in the files and
 /// must match <c>AppTheme</c>). <see cref="For"/> picks the picture by id, because ids are stable; the emoji the
-/// server's config still carries is for app versions before these pictures and is not shown.
+/// server's config still carries is not shown.
 /// </summary>
 public static class AppImages
 {
@@ -52,9 +52,6 @@ public static class AppImages
 
     /// <summary>The picture for a trade, job or answer id; "Others" jobs and ids without their own picture get <see cref="More"/>.</summary>
     public static string For(string id) => ById.TryGetValue(id, out var name) ? File(name) : More;
-
-    /// <summary>No picture, or one of the app's: false for the emoji in a config saved by an app version before these pictures.</summary>
-    public static bool IsImage(string? icon) => icon is null || icon.StartsWith(Folder, StringComparison.Ordinal);
 
     private static string File(string name) => $"{Folder}{name}.svg";
 

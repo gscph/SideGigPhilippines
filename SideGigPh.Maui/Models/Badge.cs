@@ -83,6 +83,9 @@ public enum BadgeSubmitResult
     /// <summary>The phone said no to reading photos.</summary>
     PhotoDenied,
 
+    /// <summary>The camera didn't open or gave back no usable photo: nothing was sent, the internet isn't to blame.</summary>
+    CameraFailed,
+
     /// <summary>This badge is already waiting to be checked, or already approved.</summary>
     AlreadySent,
 

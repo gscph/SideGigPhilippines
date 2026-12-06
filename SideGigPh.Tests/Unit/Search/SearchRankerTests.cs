@@ -162,7 +162,6 @@ public class SearchRankerTests
         var page = Rank(pros, Request(service: "aircon-freon")).Page(0, Paging.Search);
 
         page.Hits.Should().BeEmpty();
-        page.ServiceFallback.Should().BeFalse("kept in the contract for older apps, never set now");
     }
 
     [Fact]

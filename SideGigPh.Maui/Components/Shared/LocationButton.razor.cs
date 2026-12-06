@@ -34,15 +34,7 @@ public partial class LocationButton : ComponentBase
     private bool _busy;
     private LocationOutcome? _problem;
 
-    private LocalizedText? Problem => _problem switch
-    {
-        LocationOutcome.Denied => Copy.LocationDenied,
-        LocationOutcome.Off => Copy.LocationOff,
-        LocationOutcome.Rough => Copy.LocationRough,
-        LocationOutcome.Abroad => Copy.LocationAbroad,
-        LocationOutcome.Failed => Copy.LocationFailed,
-        _ => null,
-    };
+    private LocalizedText? Problem => LocationText.Problem(_problem);
 
     private async Task FindAsync()
     {

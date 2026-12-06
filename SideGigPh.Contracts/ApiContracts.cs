@@ -38,9 +38,6 @@ public static class ApiErrors
     /// <summary>409 on publish: anti-fraud rule 1, the number already has a listing.</summary>
     public const string PhoneTaken = "phone-taken";
 
-    /// <summary>Retired: no longer sent (the account holding the verified number now wins). Kept so the name is never reused.</summary>
-    public const string PhoneUsedBySeeker = "phone-used-by-seeker";
-
     /// <summary>409 on publish: that photo id is already on another listing (a copied id; the same picture uploaded twice is two photos).</summary>
     public const string PhotoInUse = "photo-in-use";
 
@@ -521,9 +518,8 @@ public sealed record SearchHitDto(ListingDto Listing, bool OffersService, bool S
 /// <c>GET search/professionals</c>: one page of results, ranked on the server. <paramref name="Hits"/> run in ranked
 /// order across both groups, in-town first: the first <paramref name="InTownCount"/> results of the whole list go to the
 /// Seeker's town, the next <paramref name="OtherTownsCount"/> come from other towns nearby.
-/// <paramref name="ServiceFallback"/>: always false now (the job is a hard filter); kept for app versions that read it.
 /// </summary>
-public sealed record SearchPageDto(List<SearchHitDto> Hits, int InTownCount, int OtherTownsCount, bool ServiceFallback);
+public sealed record SearchPageDto(List<SearchHitDto> Hits, int InTownCount, int OtherTownsCount);
 
 /// <summary>What a report is about (<see cref="ReportRequest.Kind"/>).</summary>
 public static class ReportKinds

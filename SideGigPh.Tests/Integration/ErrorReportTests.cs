@@ -132,10 +132,4 @@ public class ErrorReportTests(ApiTestHost api)
         await using var command = new SqlCommand(sql, connection);
         await command.ExecuteNonQueryAsync();
     }
-
-    /// <summary>A body whose length HttpClient can't know, so it goes without a Content-Length.</summary>
-    private sealed class UnknownLengthStream(byte[] bytes) : MemoryStream(bytes)
-    {
-        public override bool CanSeek => false;
-    }
 }
