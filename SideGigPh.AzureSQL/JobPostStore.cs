@@ -61,7 +61,7 @@ public sealed class JobPostStore(SideGigPhDb db, PhotoLinks photoLinks, ConfigSt
             return new JobPostOutcome(null, field);
         }
 
-        if (!JobPostRules.IsNeededOn(request.NeededOn, ServerToday()))
+        if (!IsNeededOnNow(request.NeededOn))
         {
             return new JobPostOutcome(null, "neededOn");
         }
@@ -127,7 +127,7 @@ public sealed class JobPostStore(SideGigPhDb db, PhotoLinks photoLinks, ConfigSt
         }
 
         // A day already on the post may have passed: keeping it is fine, a new one must be from today.
-        if (request.NeededOn != row.NeededOn && !JobPostRules.IsNeededOn(request.NeededOn, ServerToday()))
+        if (request.NeededOn != row.NeededOn && !IsNeededOnNow(request.NeededOn))
         {
             return new JobPostOutcome(null, "neededOn");
         }
@@ -599,10 +599,15 @@ public sealed class JobPostStore(SideGigPhDb db, PhotoLinks photoLinks, ConfigSt
     public static int? DistanceKm(double? meters) => meters is { } m ? Math.Max(1, (int)Math.Round(m / 1000.0)) : null;
 
     /// <summary>
-    /// Today in the Philippines, one day early: a phone whose clock or midnight runs a little ahead of the server's still
-    /// gets its "today" accepted.
+    /// A day the household may pick, from today in the Philippines to <see cref="JobPostRules.MaxDaysAhead"/> days ahead
+    /// (the calendar's last day included), and yesterday too: a phone whose clock or midnight runs a little behind the
+    /// server's still gets its "today" accepted.
     /// </summary>
-    private static DateOnly ServerToday() => JobPostRules.PhilippineToday(DateTimeOffset.UtcNow).AddDays(-1);
+    private static bool IsNeededOnNow(DateOnly? day)
+    {
+        var today = JobPostRules.PhilippineToday(DateTimeOffset.UtcNow);
+        return day == today.AddDays(-1) || JobPostRules.IsNeededOn(day, today);
+    }
 
     /// <summary>The barangay when it is one we serve in <paramref name="cityId"/>, else null.</summary>
     internal static string? ServedBarangay(ConfigDto served, string cityId, string? barangayId) =>

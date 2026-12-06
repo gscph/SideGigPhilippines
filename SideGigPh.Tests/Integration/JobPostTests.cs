@@ -370,6 +370,30 @@ public class JobPostTests(ApiTestHost api)
     }
 
     [IntegrationFact]
+    public async Task TheCalendarsLastDay_IsTaken_OnANewPost_AndOnAnEdit()
+    {
+        var tag = Tag();
+        var household = await TestPhone.SeekerAsync(api, "Huling araw");
+        var board = household.Get<JobBoard>();
+        var today = JobPostRules.PhilippineToday(DateTimeOffset.UtcNow);
+        var lastDay = PostDay.LastDay(today);
+        var draft = Draft(tag);
+        draft.NeededOn = lastDay;
+
+        var posted = await PostAsync(household, draft);
+
+        posted.NeededOn.Should().Be(lastDay, "the calendar offers it, so the server takes it");
+
+        var edit = JobBoard.EditDraft(posted);
+        edit.NeededOn = today;
+        (await board.SaveEditAsync(edit)).Should().Be(JobPostResult.Posted);
+        edit = JobBoard.EditDraft(board.Mine.Single(p => p.Id == posted.Id));
+        edit.NeededOn = lastDay;
+        (await board.SaveEditAsync(edit)).Should().Be(JobPostResult.Posted, "a new day on an edit may be the calendar's last day too");
+        board.Mine.Single(p => p.Id == posted.Id).NeededOn.Should().Be(lastDay);
+    }
+
+    [IntegrationFact]
     public async Task ABarangayOfAnotherTown_OrNotServed_IsLeftOff_AndThePostStillGoesThrough()
     {
         var tag = Tag();
