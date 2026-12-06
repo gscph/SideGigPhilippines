@@ -115,9 +115,8 @@ public static class ReferenceData
     /// <summary>
     /// A config the app can run on: every list has answers, every trade has jobs and every job a price guide (more than
     /// ₱0, low to average to high), no trade takes the "Others" tile's id, and the ids
-    /// the code depends on (<see cref="TopExperienceId"/>, the urgencies) are there, and every picture is one of the
-    /// app's (<see cref="AppImages"/>). Anything else (e.g. a copy saved before price guides, or with emoji for
-    /// pictures) is never used or saved.
+    /// the code depends on (<see cref="TopExperienceId"/>, the urgencies) are there. Anything else (e.g. a copy saved
+    /// before price guides) is never used or saved.
     /// </summary>
     public static bool CanUse(AppConfig config) =>
         config.Prices is not null  // a copy saved before price guides reads back with none
@@ -127,9 +126,7 @@ public static class ReferenceData
             && services.All(service => config.Prices.TryGetValue(service.Id, out var price) && IsSound(price)))
         && config.Cities.Count > 0
         && Find(config.Experience, TopExperienceId) is not null
-        && new[] { UrgencyToday, UrgencyThisWeek, UrgencyCanvassing }.All(id => Find(config.Urgencies, id) is not null)
-        && config.Categories.Concat(config.ServicesByCategory.Values.SelectMany(services => services))
-            .Concat(config.Experience).Concat(config.Urgencies).All(option => AppImages.IsImage(option.Icon));
+        && new[] { UrgencyToday, UrgencyThisWeek, UrgencyCanvassing }.All(id => Find(config.Urgencies, id) is not null);
 
     private static bool IsSound(PriceGuide price) =>
         price.Min > 0 && price.Min <= price.Average && price.Average <= price.High;

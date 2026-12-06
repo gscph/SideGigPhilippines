@@ -87,7 +87,6 @@ public static class Copy
     /// <summary>{0} = an honorific (<see cref="Honorifics"/>), e.g. "Find a Manong…" / "Hanap ng Kuya…".</summary>
     public static readonly LocalizedText SearchPlaceholder = new("Find a {0}…", "Hanap ng {0}…");
     public static readonly LocalizedText SearchAllJobs = new("All {0} services", "Lahat ng {0}");
-    public static readonly LocalizedText FilterTown = new("Town", "Bayan");
     public static readonly LocalizedText FilterBudget = new("Budget", "Budget");
     public static readonly LocalizedText FilterSort = new("Sort", "Sort");
     public static readonly LocalizedText SortBestMatch = new("Best match", "Best match");

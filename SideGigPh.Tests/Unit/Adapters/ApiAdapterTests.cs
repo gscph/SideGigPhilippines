@@ -32,7 +32,7 @@ public class ApiAdapterTests
     private static ProfessionalSearchQuery Query(string? areaId = null, string? cityId = null) => new("aircon", areaId, null, cityId, null);
 
     private static string Page(params SearchHitDto[] hits) =>
-        Json(new SearchPageDto([.. hits], hits.Count(h => h.ServesTown), hits.Count(h => !h.ServesTown), false), ApiJson.Default.SearchPageDto);
+        Json(new SearchPageDto([.. hits], hits.Count(h => h.ServesTown), hits.Count(h => !h.ServesTown)), ApiJson.Default.SearchPageDto);
 
     private static SearchHitDto Hit(string id = "pro-1", bool inTown = true) => new(ListingDto(id), true, inTown, true, false);
 

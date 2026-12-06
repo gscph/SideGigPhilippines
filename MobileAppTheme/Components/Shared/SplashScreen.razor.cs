@@ -18,6 +18,4 @@ public partial class SplashScreen : ComponentBase
     [Parameter] public string? Line { get; set; }
 
     [Parameter] public string? SubLine { get; set; }
-
-    [Parameter] public string? Class { get; set; } = "full-screen";
 }

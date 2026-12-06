@@ -14,6 +14,4 @@ public partial class SheetPage : ComponentBase
     [Parameter] public RenderFragment? ChildContent { get; set; }
 
     [Parameter] public EventCallback OnBack { get; set; }
-
-    [Parameter] public EventCallback OnClose { get; set; }
 }

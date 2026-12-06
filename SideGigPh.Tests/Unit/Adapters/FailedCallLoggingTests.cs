@@ -105,12 +105,7 @@ public class FailedCallLoggingTests
     }
 
     private static ApiClient Client(Exception failure, ILogger<ApiClient> logger) =>
-        new(new ApiOptions("https://api.test/api/", "https://photos.test/", new Throwing(failure)), new FakeIdentity(null), logger);
-
-    private sealed class Throwing(Exception failure) : HttpMessageHandler
-    {
-        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) => throw failure;
-    }
+        new(new ApiOptions("https://api.test/api/", "https://photos.test/", new ThrowingHandler(failure)), new FakeIdentity(null), logger);
 
     private sealed class Answers(HttpStatusCode status, string body = "{\"error\":\"exception\"}") : HttpMessageHandler
     {
