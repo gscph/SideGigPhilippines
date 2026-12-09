@@ -57,10 +57,10 @@ public static class AdminMask
 
 /// <summary>
 /// The operator site's reads (<c>ops/…</c>): the dashboard's numbers and the lists of accounts, households, workers,
-/// error reports and what people typed under "Others", a page at a time. Read only, no tracking. Contact details leave here masked
+/// job posts, error reports and what people typed under "Others", a page at a time. Read only, no tracking. Contact details leave here masked
 /// (<see cref="AdminMask"/>); review counts include blind reviews still hidden from the public.
 /// </summary>
-public sealed class AdminStore(SideGigPhDb db)
+public sealed class AdminStore(SideGigPhDb db, PhotoLinks photoLinks)
 {
     /// <summary>Philippine time, for "today" and the sign-ups per day.</summary>
     public static readonly TimeSpan Manila = TimeSpan.FromHours(8);
@@ -482,6 +482,93 @@ public sealed class AdminStore(SideGigPhDb db)
             total);
     }
 
+    /// <summary>
+    /// The households' posts, newest first by default, hidden ones included, with who posted, what, where, by when, the
+    /// budget, the photos and the offers. <see cref="AdminListQuery.Filter"/>: a status (<c>open</c> / <c>closed</c> /
+    /// <c>hidden</c>) or a trade id. Search looks in the title, the description, the household's uid and name, and the post id.
+    /// Trade and job names are the post's own copy (an operator's rename never rewrites a post), else today's label.
+    /// </summary>
+    public async Task<AdminJobPostPageDto> JobPostsAsync(AdminListQuery query, CancellationToken cancellationToken)
+    {
+        var rows =
+            from p in db.JobPosts.AsNoTracking()
+            join u in db.Users.AsNoTracking() on p.SeekerUid equals u.Uid into account
+            from u in account.DefaultIfEmpty()
+            select new JobPostLine
+            {
+                Id = p.Id,
+                Status = p.Status,
+                Title = p.Title,
+                Description = p.Description,
+                TradeId = p.CategoryId,
+                TradeLabel = p.TradeLabelEnglish,
+                ServiceId = p.ServiceId,
+                ServiceLabel = p.ServiceLabelEnglish,
+                TownId = p.CityId,
+                BarangayId = p.BarangayId,
+                NeededOn = p.NeededOn,
+                BudgetPesos = p.BudgetPesos,
+                BudgetMinPesos = p.BudgetMinPesos,
+                SeekerUid = p.SeekerUid,
+                SeekerName = u != null ? u.DisplayName : null,
+                Phone = u != null ? u.PhoneNumber : null,
+                Offers = db.JobOffers.Count(o => o.PostId == p.Id),
+                Picked = db.JobOffers.Any(o => o.PostId == p.Id && o.Status == JobOfferStatuses.Picked),
+                CreatedAt = p.CreatedAt,
+                ClosedAt = p.ClosedAt,
+            };
+
+        rows = query.Filter switch
+        {
+            null or "" => rows,
+            JobPostStatuses.Open or JobPostStatuses.Closed or JobPostStatuses.Hidden => rows.Where(p => p.Status == query.Filter),
+            var trade => rows.Where(p => p.TradeId == trade),
+        };
+
+        if (query.Words is { } words)
+        {
+            var id = long.TryParse(words, out var number) ? number : -1;
+            rows = rows.Where(p => p.Id == id || p.Description.Contains(words) || (p.Title != null && p.Title.Contains(words))
+                                   || p.SeekerUid.Contains(words) || (p.SeekerName != null && p.SeekerName.Contains(words)));
+        }
+
+        rows = (query.Sort, query.Desc) switch
+        {
+            (AdminLists.SortNeeded, false) => rows.OrderBy(p => p.NeededOn == null).ThenBy(p => p.NeededOn).ThenByDescending(p => p.Id),
+            (AdminLists.SortNeeded, true) => rows.OrderByDescending(p => p.NeededOn).ThenByDescending(p => p.Id),
+            (AdminLists.SortBudget, false) => rows.OrderBy(p => p.BudgetPesos).ThenByDescending(p => p.Id),
+            (AdminLists.SortBudget, true) => rows.OrderByDescending(p => p.BudgetPesos).ThenByDescending(p => p.Id),
+            (AdminLists.SortOffers, false) => rows.OrderBy(p => p.Offers).ThenByDescending(p => p.Id),
+            (AdminLists.SortOffers, true) => rows.OrderByDescending(p => p.Offers).ThenByDescending(p => p.Id),
+            (_, false) => rows.OrderBy(p => p.Id),
+            _ => rows.OrderByDescending(p => p.Id),
+        };
+
+        var total = await rows.CountAsync(cancellationToken);
+        var page = await rows.Skip(query.SafeSkip).Take(query.SafeTake).ToListAsync(cancellationToken);
+
+        var ids = page.Select(p => p.Id).ToList();
+        var photos = (await db.JobPostPhotos.AsNoTracking().Where(f => ids.Contains(f.PostId)).ToListAsync(cancellationToken))
+            .ToLookup(f => f.PostId);
+        var trades = await db.Categories.AsNoTracking().ToDictionaryAsync(c => c.Id, c => c.LabelEnglish, cancellationToken);
+        var serviceIds = page.Select(p => p.ServiceId).Distinct().ToList();
+        var services = await db.Services.AsNoTracking().Where(s => serviceIds.Contains(s.Id)).ToDictionaryAsync(s => s.Id, s => s.LabelEnglish, cancellationToken);
+        var towns = await TownLabelsAsync(cancellationToken);
+        var barangayIds = page.Where(p => p.BarangayId != null).Select(p => p.BarangayId!).Distinct().ToList();
+        var barangays = await db.Barangays.AsNoTracking().Where(b => barangayIds.Contains(b.Id)).ToDictionaryAsync(b => b.Id, b => b.LabelEnglish, cancellationToken);
+
+        return new AdminJobPostPageDto(
+            page.Select(p => new AdminJobPostDto(p.Id, p.Status, p.Title, p.Description,
+                p.TradeId, p.TradeLabel ?? TradeLabel(trades, p.TradeId),
+                p.ServiceId, p.ServiceLabel ?? services.GetValueOrDefault(p.ServiceId, p.ServiceId == OtherWork.TradeId ? "Others" : p.ServiceId),
+                p.TownId, towns.GetValueOrDefault(p.TownId, p.TownId),
+                p.BarangayId is { } barangay ? barangays.GetValueOrDefault(barangay, barangay) : null,
+                p.NeededOn, p.BudgetPesos, p.BudgetMinPesos,
+                [.. photos[p.Id].OrderBy(f => f.Position).Select(f => photoLinks.For(f.PhotoId))],
+                p.SeekerUid, p.SeekerName, AdminMask.Phone(p.Phone), p.Offers, p.Picked, p.CreatedAt, p.ClosedAt)).ToList(),
+            total);
+    }
+
     /// <summary>A trade's English label; "Others" for the interviews' own "Others" tile, the id when it has none.</summary>
     private static string TradeLabel(IReadOnlyDictionary<string, string> trades, string id) =>
         trades.GetValueOrDefault(id, id == OtherWork.TradeId ? "Others" : id);
@@ -502,6 +589,30 @@ public sealed class AdminStore(SideGigPhDb db)
         public string? Uid { get; init; }
         public string? Name { get; init; }
         public DateTimeOffset CreatedAt { get; init; }
+    }
+
+    private sealed class JobPostLine
+    {
+        public long Id { get; init; }
+        public required string Status { get; init; }
+        public string? Title { get; init; }
+        public required string Description { get; init; }
+        public required string TradeId { get; init; }
+        public string? TradeLabel { get; init; }
+        public required string ServiceId { get; init; }
+        public string? ServiceLabel { get; init; }
+        public required string TownId { get; init; }
+        public string? BarangayId { get; init; }
+        public DateOnly? NeededOn { get; init; }
+        public int BudgetPesos { get; init; }
+        public int? BudgetMinPesos { get; init; }
+        public required string SeekerUid { get; init; }
+        public string? SeekerName { get; init; }
+        public string? Phone { get; init; }
+        public int Offers { get; init; }
+        public bool Picked { get; init; }
+        public DateTimeOffset CreatedAt { get; init; }
+        public DateTimeOffset? ClosedAt { get; init; }
     }
 
     private sealed class UserLine

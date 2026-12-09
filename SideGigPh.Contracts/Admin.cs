@@ -22,6 +22,10 @@ public static class AdminLists
     public const string SortRate = "rate";
     public const string SortLast = "last";
     public const string SortCount = "count";
+    public const string SortPosted = "posted";
+    public const string SortNeeded = "needed";
+    public const string SortBudget = "budget";
+    public const string SortOffers = "offers";
 
     /// <summary><c>?role=none</c>: accounts that signed in but never picked a side.</summary>
     public const string NoRole = "none";
@@ -171,6 +175,35 @@ public sealed record AdminOtherJobDto(
     string? Name,
     DateTimeOffset CreatedAt);
 
+/// <summary>
+/// <c>GET ops/job-posts</c>: one household's post: who posted it (<see cref="Phone"/> masked), what they need (the
+/// names the post was made with, like an order line), where, by when, their budget, the photos and how it went.
+/// <see cref="SeekerName"/> is null when the account saved no name.
+/// </summary>
+public sealed record AdminJobPostDto(
+    long Id,
+    string Status,
+    string? Title,
+    string Description,
+    string TradeId,
+    string Trade,
+    string ServiceId,
+    string Service,
+    string TownId,
+    string Town,
+    string? Barangay,
+    DateOnly? NeededOn,
+    int BudgetPesos,
+    int? BudgetMinPesos,
+    List<string> PhotoUrls,
+    string SeekerUid,
+    string? SeekerName,
+    string? Phone,
+    int Offers,
+    bool Picked,
+    DateTimeOffset CreatedAt,
+    DateTimeOffset? ClosedAt);
+
 public sealed record AdminUserPageDto(List<AdminUserDto> Items, int Total);
 
 public sealed record AdminSeekerPageDto(List<AdminSeekerDto> Items, int Total);
@@ -180,3 +213,5 @@ public sealed record AdminWorkerPageDto(List<AdminWorkerDto> Items, int Total);
 public sealed record AdminErrorReportPageDto(List<AdminErrorReportDto> Items, int Total);
 
 public sealed record AdminOtherJobPageDto(List<AdminOtherJobDto> Items, int Total);
+
+public sealed record AdminJobPostPageDto(List<AdminJobPostDto> Items, int Total);

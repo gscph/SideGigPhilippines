@@ -111,3 +111,28 @@
     min-width: 200px;
     max-width: 260px;
 }
+
+/* A post's first photo in the Posts list: a small square, cropped to fill. */
+.admin-post-thumb {
+    width: 56px;
+    height: 56px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid var(--mud-palette-lines-default);
+}
+
+/* The Posts list's "What they need" column: wide enough to read, never the whole row. */
+.admin-post-what {
+    min-width: 220px;
+    max-width: 420px;
+}
+
+/* A post's photos when its row is opened: all at the same height, in their own shape. */
+.admin-post-photo {
+    height: 200px;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    border-radius: 8px;
+    border: 1px solid var(--mud-palette-lines-default);
+}
