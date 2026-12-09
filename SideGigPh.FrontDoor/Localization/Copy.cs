@@ -64,9 +64,9 @@ public static class Copy
 
     public static class Stores
     {
-        public static readonly Say Soon = new("Soon", "Malapit na");
+        public static readonly Say AndroidPlay = new("On Google Play", "Nasa Google Play");
         public static readonly Say IosBeta = new("Beta on TestFlight", "Beta sa TestFlight");
-        public static readonly Say AndroidLabel = new("Android app, coming soon", "Android app, malapit na");
+        public static readonly Say AndroidLabel = new("Android app on Google Play", "Android app sa Google Play");
         public static readonly Say IosLabel = new("iPhone beta on TestFlight", "iPhone beta sa TestFlight");
     }
 
@@ -120,13 +120,14 @@ public static class Copy
         public static readonly Say PhoneLabel = new("Which phone do you use?", "Anong phone mo?");
         public static readonly Say PhoneAndroid = new("Android", "Android");
         public static readonly Say PhoneIphone = new("iPhone", "iPhone");
-        public static readonly Say PhoneMissing = new("Pick your phone, so we send the right invite.", "Piliin ang phone mo, para tama ang invite na ipapadala namin.");
+        public static readonly Say PhoneMissing = new("Pick your phone, so we show you the right app.", "Piliin ang phone mo, para tamang app ang maipakita namin.");
         public static readonly Say EmailLabel = new("Email", "Email");
-        public static readonly Say EmailLabelAndroid = new("Gmail on your Play Store", "Gmail sa Play Store mo");
-        public static readonly Say EmailHelpAndroid = new("Open Play Store, tap your picture (top right): use that email.", "Buksan ang Play Store, i-tap ang picture mo (taas, kanan): iyon ang email.");
+        public static readonly Say EmailHelpAndroid = new("We'll email you when Tarbaho opens. The Android app is ready now on Google Play.", "I-email ka namin pag bukas na ang Tarbaho. Ready na ngayon ang Android app sa Google Play.");
         public static readonly Say EmailHelpIphone = new("We'll email you when Tarbaho opens. The iPhone beta is ready now on TestFlight.", "I-email ka namin pag bukas na ang Tarbaho. Ready na ngayon ang iPhone beta sa TestFlight.");
         public static readonly Say TestFlightNote = new("On iPhone you can try it now: install Apple's free TestFlight app, then open our beta.", "Sa iPhone, pwede mo nang subukan: i-install ang libreng TestFlight app ng Apple, tapos buksan ang beta namin.");
         public static readonly Say TestFlightButton = new("Open the iPhone beta", "Buksan ang iPhone beta");
+        public static readonly Say PlayNote = new("On Android you can get it now, free on Google Play.", "Sa Android, pwede mo nang i-download, libre sa Google Play.");
+        public static readonly Say PlayButton = new("Get it on Google Play", "I-download sa Google Play");
         public static readonly Say Button = new("Get early access", "Mag-early access");
         public static readonly Say Sending = new("Sending…", "Sine-send…");
         public static readonly Say Privacy = new("Only to tell you about Tarbaho. No spam. Leave anytime.", "Para lang sa balita ng Tarbaho. Walang spam. Pwede kang umalis kahit kailan.");
@@ -137,7 +138,7 @@ public static class Copy
         public static readonly Say DidYouMean = new("Did you mean {0}?", "{0} ba?");
 
         public static readonly Say SuccessTitle = new("Salamat! You're on the list.", "Salamat! Nasa listahan ka na.");
-        public static readonly Say SuccessAndroid = new("We'll email your Play Store invite when Tarbaho is ready in Angono.", "I-email namin ang Play Store invite mo pag ready na ang Tarbaho sa Angono.");
+        public static readonly Say SuccessAndroid = new("The Android app is ready now. We'll also email you when Tarbaho opens in Angono.", "Ready na ang Android app. I-email ka rin namin pag bukas na ang Tarbaho sa Angono.");
         public static readonly Say SuccessIphone = new("The iPhone beta is ready now. We'll also email you when Tarbaho opens in Angono.", "Ready na ang iPhone beta. I-email ka rin namin pag bukas na ang Tarbaho sa Angono.");
         public static readonly Say ShareNudge = new("Know a Kuya, Ate or neighbor who'd use it? Send them the link.", "May kakilalang Kuya, Ate o kapitbahay na gagamit nito? I-send ang link.");
         public static readonly Say AlreadyText = new("You're already on the list. We'll email you soon.", "Nasa listahan ka na. I-email ka namin agad.");
@@ -190,13 +191,13 @@ public static class Copy
             (new("Where does it work?", "Saan ito pwede?"),
              new("Angono first, then Antipolo and Taytay in Rizal.", "Angono muna, tapos Antipolo at Taytay sa Rizal.")),
             (new("When can I use it?", "Kailan ko magagamit?"),
-             new("iPhone: the beta is open now on TestFlight. Android: soon; join the early access list and we'll email your invite.", "iPhone: bukas na ang beta sa TestFlight. Android: malapit na; sumali sa early access at i-email namin ang invite mo.")),
+             new("Now. Android: free on Google Play. iPhone: the beta is open on TestFlight. Join the early access list and we'll tell you when Tarbaho opens in your town.", "Ngayon na. Android: libre sa Google Play. iPhone: bukas na ang beta sa TestFlight. Sumali sa early access at sasabihan ka namin pag bukas na ang Tarbaho sa bayan mo.")),
             (new("How are workers checked?", "Paano chine-check ang workers?"),
              new("Workers can send a government ID or an NBI or police clearance. A person looks at each one; AI helps read IDs. Each profile shows what we checked, and reviews come after the work.",
                  "Pwedeng magpadala ang workers ng government ID o NBI o police clearance. Tao ang tumitingin sa bawat isa; tumutulong ang AI sa pagbasa ng ID. Makikita sa profile ang na-check namin, at may reviews pagkatapos ng gawa.")),
             (new("What do you do with my email?", "Ano'ng gagawin n'yo sa email ko?"),
-             new("Only to send your early access invite (Play Store testing or TestFlight) and tell you when Tarbaho opens. No spam, never sold. Message our Facebook Page and we delete it.",
-                 "Para lang ipadala ang early access invite mo (Play Store testing o TestFlight) at sabihan ka pag bukas na ang Tarbaho. Walang spam, hindi ibinebenta. Mag-message sa Facebook Page namin at buburahin namin.")),
+             new("Only to tell you when Tarbaho opens in your town. No spam, never sold. Message our Facebook Page and we delete it.",
+                 "Para lang sabihan ka pag bukas na ang Tarbaho sa bayan mo. Walang spam, hindi ibinebenta. Mag-message sa Facebook Page namin at buburahin namin.")),
         ];
     }
 
@@ -209,6 +210,7 @@ public static class Copy
         public static readonly Say ThanksSub = new("Know a Kuya, Ate or neighbor in Angono? Send them the link.", "May kakilalang Kuya, Ate o kapitbahay sa Angono? I-send ang link.");
         public static readonly Say Share = new("Share", "I-share");
         public static readonly Say Iphone = new("iPhone beta", "iPhone beta");
+        public static readonly Say Android = new("Android app", "Android app");
     }
 
     public static class NotFound

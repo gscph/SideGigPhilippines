@@ -15,6 +15,11 @@
             <MudButton Href="@Sections.TestFlightUrl" Target="_blank" rel="noopener" Variant="Variant.Filled" Color="Color.Primary"
                        StartIcon="@Icons.Custom.Brands.Apple" FullWidth="true" Class="fd-cta">@T(Copy.Join.TestFlightButton)</MudButton>
         }
+        else if (_justJoined && IsAndroid)
+        {
+            <MudButton Href="@Sections.PlayStoreUrl" Target="_blank" rel="noopener" Variant="Variant.Filled" Color="Color.Primary"
+                       StartIcon="@Icons.Material.Filled.Android" FullWidth="true" Class="fd-cta">@T(Copy.Join.PlayButton)</MudButton>
+        }
         <MudText Typo="Typo.body2" Align="Align.Center">@T(Copy.Join.ShareNudge)</MudText>
         <MudButton Variant="Variant.Outlined" Color="Color.Dark" StartIcon="@Icons.Material.Filled.Share" FullWidth="true" Class="fd-cta" OnClick="ShareAsync">
             @T(_copied ? Copy.Join.Copied : Copy.Join.Share)
@@ -54,6 +59,16 @@ else
                             <MudText Typo="Typo.body2">@T(Copy.Join.TestFlightNote)</MudText>
                             <MudButton Href="@Sections.TestFlightUrl" Target="_blank" rel="noopener" Variant="Variant.Outlined" Color="Color.Dark"
                                        StartIcon="@Icons.Custom.Brands.Apple" Class="fd-cta align-self-start">@T(Copy.Join.TestFlightButton)</MudButton>
+                        </MudStack>
+                    </MudPaper>
+                }
+                else if (IsAndroid)
+                {
+                    <MudPaper Outlined="true" Class="pa-3 mt-1">
+                        <MudStack Spacing="2">
+                            <MudText Typo="Typo.body2">@T(Copy.Join.PlayNote)</MudText>
+                            <MudButton Href="@Sections.PlayStoreUrl" Target="_blank" rel="noopener" Variant="Variant.Outlined" Color="Color.Dark"
+                                       StartIcon="@Icons.Material.Filled.Android" Class="fd-cta align-self-start">@T(Copy.Join.PlayButton)</MudButton>
                         </MudStack>
                     </MudPaper>
                 }

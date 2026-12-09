@@ -697,8 +697,9 @@ households and skilled workers, the badge review (the same as the phone's `Badge
 ## Landing page (`SideGigPh.FrontDoor`)
 
 Tarbaho's public page, **tarbaho.com**: who it is for, how it works for each side, the trades and towns, what is
-checked, questions, and the **Early Access** form right in the hero, beside the app screens. Android says "Soon"; iPhone
-links the public TestFlight beta.
+checked, questions, and the **Early Access** form right in the hero, beside the app screens. Android links the Google Play
+listing (`Sections.PlayStoreUrl`); iPhone links the public TestFlight beta (`Sections.TestFlightUrl`). Picking a phone in
+the form shows that phone's link, and after signing up the same link is the filled button.
 
 - **Project:** standalone **Blazor WebAssembly** (`Microsoft.NET.Sdk.BlazorWebAssembly`), MudBlazor only, the same
   version as the app; references only `SideGigPh.Contracts`. No server of its own: an **Azure Static Web App** (Free)

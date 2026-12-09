@@ -26,6 +26,9 @@ public static class Sections
     /// <summary>The public TestFlight link: anyone on an iPhone can install the beta now, no invite needed.</summary>
     public const string TestFlightUrl = "https://testflight.apple.com/join/1CNn1Ywt";
 
+    /// <summary>The Android app on Google Play (package com.tarbaho.app).</summary>
+    public const string PlayStoreUrl = "https://play.google.com/store/apps/details?id=com.tarbaho.app";
+
     /// <summary>The page's own address, shared by the Share buttons.</summary>
     public const string SiteUrl = "https://tarbaho.com/";
 }
