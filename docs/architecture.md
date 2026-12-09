@@ -764,8 +764,8 @@ the form shows that phone's link, and after signing up the same link is the fill
 - **Language:** every string is a `Say(English, Taglish)` in `Localization/Copy.cs`; `PageLanguage` picks it from
   `?lang=tl|en`, then the visitor's last pick (localStorage `tarbaho.lang`), then the browser. Copy follows the
   marketing rules: service words, Kuya / Ate, never vouching, never "0% commission" / "walang komisyon".
-- **Early Access:** phone type (required: an Android tester is invited by the Gmail on their Play Store, an iPhone gets
-  the TestFlight link right away), household or Skilled Worker (optional), email (`EarlyAccessRules`: one shape check,
+- **Early Access:** phone type (required: it picks the link shown, Google Play for Android, the TestFlight beta
+  for an iPhone), household or Skilled Worker (optional), email (`EarlyAccessRules`: one shape check,
   a "Did you mean gmail.com?" fix for common typos), a hidden `website` field for bots. `HttpEarlyAccessSignup` posts
   `EarlyAccessRequest` to the API (`ApiUrl` in `appsettings.json`); the page remembers it joined (localStorage
   `tarbaho.early-access`) and then offers Share.
