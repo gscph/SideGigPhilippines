@@ -1,6 +1,6 @@
 # Tarbaho Privacy Policy
 
-**Effective date:** November 14, 2026 · **Last updated:** December 4, 2026
+**Effective date:** November 14, 2026 · **Last updated:** December 9, 2026
 
 ---
 
@@ -160,12 +160,11 @@ tick a box before your phone's camera opens. Without the tick, nothing is sent.
 
 On our web page **tarbaho.com** you can ask for early access to the App. You give us:
 
-- your **email address** (for Android, the Gmail on your Play Store, because that is how Google lets us invite you to
-  the test);
+- your **email address**;
 - **which phone you use** (Android or iPhone), and if you choose, whether you would use Tarbaho as a household or a
   Skilled Worker, and the page's language.
 
-We use them **only to invite you to the App and to tell you when it opens near you**. They are **kept in our team's list
+We use them **only to tell you when the App opens near you** (and, for iPhone, about the beta). They are **kept in our team's list
 in our database** (Microsoft Azure, Southeast Asia), one entry per email address; they are not linked to
 an App account. Your IP address is used **only in our server's memory** to limit how many sign-ups
 come from one place in an hour, and is never stored. Each email we send you says how to be taken off the list.

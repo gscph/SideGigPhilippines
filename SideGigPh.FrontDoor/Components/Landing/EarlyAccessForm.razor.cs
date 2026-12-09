@@ -7,7 +7,7 @@ using SideGigPh.FrontDoor.Localization;
 namespace SideGigPh.FrontDoor.Components.Landing;
 
 /// <summary>
-/// The Early Access form: which phone (Android or iPhone: it decides the invite and which email to ask for), "I am a"
+/// The Early Access form: which phone (Android or iPhone: it decides which app link to show), "I am a"
 /// (optional, filled from "How it works"), the email, one button. The email is checked on the phone first (empty, wrong
 /// shape, a "did you mean @gmail.com?" for common typos), then sent once. Every outcome has its own words: sending, done,
 /// already on the list (this browser's memory), didn't go through, too many tries, no internet; nothing typed is lost.
@@ -51,11 +51,7 @@ public partial class EarlyAccessForm
     /// <summary>The visitor's own pick here, else what they picked in "How it works".</summary>
     private string? Role => _roleChangedHere ? _role : Signup.SuggestedRole;
 
-    private string EmailLabel => T(_phone switch
-    {
-        EarlyAccessRules.Android => Copy.Join.EmailLabelAndroid,
-        _ => Copy.Join.EmailLabel,
-    });
+    private string EmailLabel => T(Copy.Join.EmailLabel);
 
     private string? EmailHelp => _phone switch
     {
@@ -65,6 +61,7 @@ public partial class EarlyAccessForm
     };
 
     private bool IsIphone => _phone == EarlyAccessRules.IPhone;
+    private bool IsAndroid => _phone == EarlyAccessRules.Android;
 
     private string? Suggestion =>_busy ? null : EarlyAccessRules.SuggestFix(_email);
 

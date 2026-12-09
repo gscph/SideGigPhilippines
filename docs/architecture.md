@@ -697,8 +697,9 @@ households and skilled workers, the badge review (the same as the phone's `Badge
 ## Landing page (`SideGigPh.FrontDoor`)
 
 Tarbaho's public page, **tarbaho.com**: who it is for, how it works for each side, the trades and towns, what is
-checked, questions, and the **Early Access** form right in the hero, beside the app screens. Android says "Soon"; iPhone
-links the public TestFlight beta.
+checked, questions, and the **Early Access** form right in the hero, beside the app screens. Android links the Google Play
+listing (`Sections.PlayStoreUrl`); iPhone links the public TestFlight beta (`Sections.TestFlightUrl`). Picking a phone in
+the form shows that phone's link, and after signing up the same link is the filled button.
 
 - **Project:** standalone **Blazor WebAssembly** (`Microsoft.NET.Sdk.BlazorWebAssembly`), MudBlazor only, the same
   version as the app; references only `SideGigPh.Contracts`. No server of its own: an **Azure Static Web App** (Free)
@@ -763,8 +764,8 @@ links the public TestFlight beta.
 - **Language:** every string is a `Say(English, Taglish)` in `Localization/Copy.cs`; `PageLanguage` picks it from
   `?lang=tl|en`, then the visitor's last pick (localStorage `tarbaho.lang`), then the browser. Copy follows the
   marketing rules: service words, Kuya / Ate, never vouching, never "0% commission" / "walang komisyon".
-- **Early Access:** phone type (required: an Android tester is invited by the Gmail on their Play Store, an iPhone gets
-  the TestFlight link right away), household or Skilled Worker (optional), email (`EarlyAccessRules`: one shape check,
+- **Early Access:** phone type (required: it picks the link shown, Google Play for Android, the TestFlight beta
+  for an iPhone), household or Skilled Worker (optional), email (`EarlyAccessRules`: one shape check,
   a "Did you mean gmail.com?" fix for common typos), a hidden `website` field for bots. `HttpEarlyAccessSignup` posts
   `EarlyAccessRequest` to the API (`ApiUrl` in `appsettings.json`); the page remembers it joined (localStorage
   `tarbaho.early-access`) and then offers Share.
