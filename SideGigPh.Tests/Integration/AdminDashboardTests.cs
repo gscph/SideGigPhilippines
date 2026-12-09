@@ -10,7 +10,7 @@ namespace SideGigPh.Tests.Integration;
 
 /// <summary>
 /// The operator site's reads on the real API and database (<c>ops/stats</c>, <c>ops/users</c>, <c>ops/seekers</c>,
-/// <c>ops/workers</c>, <c>ops/error-reports</c>, <c>ops/other-jobs</c>): new people show up in the lists and the counts, contact details
+/// <c>ops/workers</c>, <c>ops/error-reports</c>, <c>ops/other-jobs</c>, <c>ops/job-posts</c>): new people show up in the lists and the counts, contact details
 /// come masked, and nobody but an operator gets anything.
 /// </summary>
 [Collection(ApiCollection.Name)]
@@ -141,6 +141,52 @@ public class AdminDashboardTests(ApiTestHost api)
             .Items[0].Text.Should().EndWith("sliding gate");
     }
 
+    [IntegrationFact]
+    public async Task JobPosts_ShowWhoWhatWhenAndThePhotos_NewestFirst()
+    {
+        var marker = $"post-{Guid.NewGuid():N}"[..30];
+        var uid = await SeekerProfileAsync("Luz");
+        var client = api.Client(api.Tokens.For(uid));
+        var photo = Convert.ToHexStringLower(Guid.NewGuid().ToByteArray()) + Convert.ToHexStringLower(Guid.NewGuid().ToByteArray());
+        var needed = JobPostRules.PhilippineToday(DateTimeOffset.UtcNow).AddDays(3);
+        var posts = new List<JobPostDto>();
+        foreach (var request in new[]
+                 {
+                     new NewJobPostRequest("aircon", "aircon-cleaning", $"{marker} tumutulo ang aircon", 1500, "angono",
+                         PhotoIds: [photo], BudgetMinPesos: 800, NeededOn: needed, Title: "Aircon leaking"),
+                     new NewJobPostRequest("aircon", "aircon-cleaning", $"{marker} linis lang", 900, "taytay", Title: "Linis aircon"),
+                 })
+        {
+            using var posted = await client.PostAsJsonAsync("job-posts", request, ApiJson.Default.NewJobPostRequest);
+            posted.StatusCode.Should().Be(HttpStatusCode.OK, await posted.Content.ReadAsStringAsync());
+            posts.Add((await posted.Content.ReadFromJsonAsync(ApiJson.Default.JobPostDto))!);
+        }
+
+        var page = (await Operator.GetFromJsonAsync($"ops/job-posts?search={marker}", ApiJson.Default.AdminJobPostPageDto))!;
+
+        page.Total.Should().Be(2);
+        page.Items.Select(p => p.Id).Should().Equal(posts[1].Id, posts[0].Id);
+        var first = page.Items[1];
+        (first.Title, first.Status, first.TradeId, first.TownId, first.NeededOn, first.BudgetPesos, first.BudgetMinPesos)
+            .Should().Be(("Aircon leaking", JobPostStatuses.Open, "aircon", "angono", (DateOnly?)needed, 1500, (int?)800));
+        (first.SeekerUid, first.SeekerName, first.Offers, first.Picked).Should().Be((uid, "Luz", 0, false));
+        first.Description.Should().Contain("tumutulo");
+        first.Trade.Should().NotBeNullOrEmpty();
+        first.Service.Should().NotBeNullOrEmpty();
+        first.Town.Should().Be("Angono");
+        first.PhotoUrls.Should().ContainSingle().Which.Should().Be(posts[0].Photos[0].Url);
+        page.Items[0].PhotoUrls.Should().BeEmpty();
+
+        (await Operator.GetFromJsonAsync($"ops/job-posts?search={marker}&filter={JobPostStatuses.Hidden}", ApiJson.Default.AdminJobPostPageDto))!
+            .Items.Should().BeEmpty();
+        (await Operator.GetFromJsonAsync($"ops/job-posts?search={marker}&filter=aircon", ApiJson.Default.AdminJobPostPageDto))!
+            .Total.Should().Be(2);
+        (await Operator.GetFromJsonAsync($"ops/job-posts?search={marker}&sort=budget&desc=false", ApiJson.Default.AdminJobPostPageDto))!
+            .Items[0].BudgetPesos.Should().Be(900);
+        (await Operator.GetFromJsonAsync($"ops/job-posts?search={posts[0].Id}", ApiJson.Default.AdminJobPostPageDto))!
+            .Items.Should().Contain(p => p.Id == posts[0].Id);
+    }
+
     [IntegrationTheory]
     [InlineData("ops/stats")]
     [InlineData("ops/users")]
@@ -148,6 +194,7 @@ public class AdminDashboardTests(ApiTestHost api)
     [InlineData("ops/workers")]
     [InlineData("ops/error-reports")]
     [InlineData("ops/other-jobs")]
+    [InlineData("ops/job-posts")]
     public async Task OnlyOperators_GetAnything(string route)
     {
         using var signedOut = await api.Client().GetAsync(route);

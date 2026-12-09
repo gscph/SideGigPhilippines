@@ -80,6 +80,8 @@ namespace SideGigPh.Contracts;
 [JsonSerializable(typeof(List<AdminErrorReportDto>))]
 [JsonSerializable(typeof(AdminOtherJobPageDto))]
 [JsonSerializable(typeof(List<AdminOtherJobDto>))]
+[JsonSerializable(typeof(AdminJobPostPageDto))]
+[JsonSerializable(typeof(List<AdminJobPostDto>))]
 [JsonSerializable(typeof(List<AdminDayDto>))]
 [JsonSerializable(typeof(List<AdminCountDto>))]
 [JsonSerializable(typeof(CatalogNameDto))]

@@ -1,0 +1,46 @@
+<MudStack Spacing="3" Class="pa-2">
+    <MudText Typo="Typo.body2" Color="Color.Secondary">
+        Post #@Post.Id · posted @Post.CreatedAt.ToManila()@(Post.ClosedAt is { } closed ? $" · closed {closed.ToManila()}" : "")
+    </MudText>
+    <MudStack Spacing="0">
+        <MudText Typo="Typo.subtitle2">@(Post.Title ?? "(no title)")</MudText>
+        <MudText Typo="Typo.caption" Color="Color.Secondary">@Post.Service · @Post.Trade</MudText>
+    </MudStack>
+    <MudPaper Outlined="true" Class="pa-3">
+        <MudText Typo="Typo.body2" Class="admin-wrap">@Post.Description</MudText>
+    </MudPaper>
+    <MudStack Row="true" Spacing="6" Wrap="Wrap.Wrap">
+        <MudStack Spacing="0">
+            <MudText Typo="Typo.caption" Color="Color.Secondary">When</MudText>
+            <MudText Typo="Typo.body2">@JobPostService.Needed(Post.NeededOn)</MudText>
+        </MudStack>
+        <MudStack Spacing="0">
+            <MudText Typo="Typo.caption" Color="Color.Secondary">Where</MudText>
+            <MudText Typo="Typo.body2">@JobPostService.Place(Post)</MudText>
+        </MudStack>
+        <MudStack Spacing="0">
+            <MudText Typo="Typo.caption" Color="Color.Secondary">Budget</MudText>
+            <MudText Typo="Typo.body2" Color="Color.Success">@JobPostService.Budget(Post)</MudText>
+        </MudStack>
+        <MudStack Spacing="0">
+            <MudText Typo="Typo.caption" Color="Color.Secondary">Offers</MudText>
+            <MudText Typo="Typo.body2">@Post.Offers@(Post.Picked ? " · one picked" : "")</MudText>
+        </MudStack>
+    </MudStack>
+    @if (Post.PhotoUrls.Count > 0)
+    {
+        <MudText Typo="Typo.subtitle2">Photos (@Post.PhotoUrls.Count) · click one to open it full size</MudText>
+        <MudStack Row="true" Spacing="2" Wrap="Wrap.Wrap">
+            @foreach (var (url, i) in Post.PhotoUrls.Select((u, i) => (u, i)))
+            {
+                <MudLink Href="@url" Target="_blank">
+                    <MudImage Src="@url" Alt="@($"Photo {i + 1} of post #{Post.Id}")" Class="admin-post-photo" />
+                </MudLink>
+            }
+        </MudStack>
+    }
+    else
+    {
+        <MudText Typo="Typo.body2" Color="Color.Secondary">No photos.</MudText>
+    }
+</MudStack>

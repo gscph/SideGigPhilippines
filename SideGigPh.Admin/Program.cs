@@ -6,6 +6,7 @@ using SideGigPh.Admin.Components.Badge;
 using SideGigPh.Admin.Components.Catalog;
 using SideGigPh.Admin.Components.Dashboard;
 using SideGigPh.Admin.Components.ErrorReport;
+using SideGigPh.Admin.Components.JobPost;
 using SideGigPh.Admin.Components.OtherJob;
 using SideGigPh.Admin.Components.Seeker;
 using SideGigPh.Admin.Components.Shared;
@@ -42,6 +43,7 @@ builder.Services.AddSingleton<WorkerService>();
 builder.Services.AddSingleton<BadgeService>();
 builder.Services.AddSingleton<ErrorReportService>();
 builder.Services.AddSingleton<OtherJobService>();
+builder.Services.AddSingleton<JobPostService>();
 builder.Services.AddSingleton<CatalogService>();
 
 await builder.Build().RunAsync();

@@ -1,0 +1,98 @@
+@if (_error is not null)
+{
+    <MudAlert Severity="Severity.Error" Class="mb-3">@_error</MudAlert>
+}
+<MudDataGrid @ref="_grid" T="AdminJobPostDto" ServerData="LoadAsync" Hover="true" Dense="true" SortMode="SortMode.Single"
+             RowsPerPage="AdminLists.DefaultTake" Elevation="0" Outlined="true">
+    <ToolBarContent>
+        <ListToolbar Search="@_search" SearchChanged="OnSearchAsync" SearchHint="Title, description, household, uid or post #"
+                     Filter="@_filter" FilterChanged="OnFilterAsync" FilterLabel="Show" Filters="_filters" Total="_total" />
+    </ToolBarContent>
+    <Columns>
+        <HierarchyColumn T="AdminJobPostDto" />
+        <TemplateColumn T="AdminJobPostDto" Title="Photo" Sortable="false">
+            <CellTemplate>
+                @if (context.Item.PhotoUrls.Count > 0)
+                {
+                    <MudBadge Content="context.Item.PhotoUrls.Count" Visible="context.Item.PhotoUrls.Count > 1" Color="Color.Dark" Overlap="true" Bordered="true">
+                        <MudImage Src="@context.Item.PhotoUrls[0]" Alt="Post photo" Class="admin-post-thumb" />
+                    </MudBadge>
+                }
+                else
+                {
+                    <MudIcon Icon="@Icons.Material.Outlined.HideImage" Color="Color.Secondary" Title="No photos" />
+                }
+            </CellTemplate>
+        </TemplateColumn>
+        <PropertyColumn Property="x => x.Title" Title="What they need" Sortable="false">
+            <CellTemplate>
+                <MudStack Spacing="0" Class="admin-post-what">
+                    <MudText Typo="Typo.subtitle2">@(context.Item.Title ?? context.Item.Service)</MudText>
+                    <MudText Typo="Typo.caption" Color="Color.Secondary">@context.Item.Service · @context.Item.Trade</MudText>
+                    <MudText Typo="Typo.caption" Class="admin-clip">@context.Item.Description</MudText>
+                </MudStack>
+            </CellTemplate>
+        </PropertyColumn>
+        <PropertyColumn Property="x => x.SeekerName" Title="Household" Sortable="false">
+            <CellTemplate>
+                <MudStack Spacing="0">
+                    <MudLink Href="@SeekerLink(context.Item)" Typo="Typo.body2">@(context.Item.SeekerName ?? "(no name)")</MudLink>
+                    <MudText Typo="Typo.caption" Color="Color.Secondary">@(context.Item.Phone ?? "no number")</MudText>
+                    <MudText Typo="Typo.caption" Color="Color.Secondary">@context.Item.SeekerUid</MudText>
+                </MudStack>
+            </CellTemplate>
+        </PropertyColumn>
+        <PropertyColumn Property="x => x.NeededOn" Title="When">
+            <CellTemplate>
+                <MudStack Spacing="0">
+                    <MudText Typo="Typo.body2">@JobPostService.Needed(context.Item.NeededOn)</MudText>
+                    @if (JobPostService.NeededIn(context.Item.NeededOn, _now) is { } inDays)
+                    {
+                        <MudText Typo="Typo.caption" Color="Color.Secondary">@inDays</MudText>
+                    }
+                </MudStack>
+            </CellTemplate>
+        </PropertyColumn>
+        <PropertyColumn Property="x => x.Town" Title="Where" Sortable="false">
+            <CellTemplate>@JobPostService.Place(context.Item)</CellTemplate>
+        </PropertyColumn>
+        <PropertyColumn Property="x => x.BudgetPesos" Title="Budget">
+            <CellTemplate>
+                <MudText Typo="Typo.body2" Color="Color.Success">@JobPostService.Budget(context.Item)</MudText>
+            </CellTemplate>
+        </PropertyColumn>
+        <PropertyColumn Property="x => x.Offers" Title="Offers">
+            <CellTemplate>
+                <MudStack Row="true" Spacing="1" AlignItems="AlignItems.Center">
+                    <MudText Typo="Typo.body2">@context.Item.Offers</MudText>
+                    @if (context.Item.Picked)
+                    {
+                        <MudChip T="string" Size="Size.Small" Variant="Variant.Outlined" Color="Color.Success">picked</MudChip>
+                    }
+                </MudStack>
+            </CellTemplate>
+        </PropertyColumn>
+        <PropertyColumn Property="x => x.Status" Title="Status" Sortable="false">
+            <CellTemplate>
+                <MudChip T="string" Size="Size.Small" Variant="Variant.Outlined" Color="JobPostService.StatusColor(context.Item.Status)">@context.Item.Status</MudChip>
+            </CellTemplate>
+        </PropertyColumn>
+        <PropertyColumn Property="x => x.CreatedAt" Title="Posted">
+            <CellTemplate>
+                <MudStack Spacing="0">
+                    <MudText Typo="Typo.body2">@(((DateTimeOffset?)context.Item.CreatedAt).Ago(_now))</MudText>
+                    <MudText Typo="Typo.caption" Color="Color.Secondary">@context.Item.CreatedAt.ToManila()</MudText>
+                </MudStack>
+            </CellTemplate>
+        </PropertyColumn>
+    </Columns>
+    <ChildRowContent>
+        <JobPostDetail Post="context.Item" />
+    </ChildRowContent>
+    <NoRecordsContent>
+        <MudText Typo="Typo.body2" Color="Color.Secondary">No posts match.</MudText>
+    </NoRecordsContent>
+    <PagerContent>
+        <MudDataGridPager T="AdminJobPostDto" PageSizeOptions="ListPaging.PageSizes" />
+    </PagerContent>
+</MudDataGrid>

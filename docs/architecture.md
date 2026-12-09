@@ -593,13 +593,13 @@ households and skilled workers, the badge review (the same as the phone's `Badge
   service per feature); `Components/` holds `App.razor` (router), `_Imports.razor`, `Layout/` (`MainLayout`: the
   operator gets `TopNav` + `SideNav` + the page inside an `ErrorBoundary`, anyone else `Auth/Views/OperatorGate`;
   `ProfileDisplay` (Sign out), `SiteErrorPanel`, `AppBrand`), `Pages/` (thin routable pages that compose a feature's
-  view: `Home` → dashboard, `Users`, `Seekers`, `Workers`, `Badges`, `ErrorReports`, `OtherJobs`, `Catalog`; list pages take `?search=` and
+  view: `Home` → dashboard, `Users`, `Seekers`, `Workers`, `Posts`, `Badges`, `ErrorReports`, `OtherJobs`, `Catalog`; list pages take `?search=` and
   their filter with `[SupplyParameterFromQuery]`), `Shared/` (`PageHeader`, `ListToolbar` (search + one filter + count),
   `YesNoIcon`, `FilterChoice`, `ListPaging`, `AdminRoutes` (relative paths, no leading slash, because of the base href),
   `ReferenceService` (the public `GET config` once per visit: trade and town filters, experience labels)), and one
   folder per feature: `<Feature>/<Feature>Service.cs` (what to ask the API, the grid's column → sort word map, labels)
   plus `<Feature>/Views/` (`Dashboard/Views/DashboardView`, `StatTile`, `SignUpChart`, `CountTable`;
-  `User/Views/UserListView`; `Seeker/Views/SeekerListView`; `Worker/Views/WorkerListView`;
+  `User/Views/UserListView`; `Seeker/Views/SeekerListView`; `Worker/Views/WorkerListView`; `JobPost/Views/JobPostListView`, `JobPostDetail`;
   `Badge/Views/BadgeRequestListView`, `BadgeRequestCard` (+ `BadgeText`); `ErrorReport/Views/ErrorReportListView`,
   `ErrorReportDetail`; `OtherJob/Views/OtherJobListView`; `Catalog/Views/CatalogView`, `TradePanel`, `TradeDialog`,
   `ServiceDialog`). Cross-cutting code sits outside `Components/`: `Services/` (`AdminApi` transport, `AuthService`
@@ -621,10 +621,18 @@ households and skilled workers, the badge review (the same as the phone's `Badge
   `GET ops/workers?filter=live|not-live|{tradeId}` (every live listing, even one whose account profile was never
   saved, then worker accounts not live yet; rating and review counts include blind reviews still hidden from the
   public), `GET ops/error-reports?filter={kind}|{channel}`, `GET ops/other-jobs?filter=seeker|professional|{tradeId}`
-  (`OtherJobNotes`, newest first; `other` = typed as their own trade; the writer's name joined from `Users`). Each list takes `search` (name, number, email, uid; error
+  (`OtherJobNotes`, newest first; `other` = typed as their own trade; the writer's name joined from `Users`),
+  `GET ops/job-posts?filter=open|closed|hidden|{tradeId}` (every post, hidden ones too, newest first; sorts `posted`,
+  `needed`, `budget`, `offers`; search also matches the title, the description and a post number). Each list takes `search` (name, number, email, uid; error
   reports: message, source, page, version, install), `sort` (`AdminLists`), `desc`, `skip`, `take`, and answers
   `{ items, total }`. **Contact details leave the server masked** (`AdminMask`: `+63 9•• ••• 4567`, `j•••@gmail.com`,
   the install id cut to 8): the dashboard is for counting and spotting problems, not for contacting people.
+- **Posts** (`Components/JobPost/`, `JobPostService`, page `/posts`, side menu "Activity"): every household post, newest
+  first: the first photo (a count when there are more), the title over the job · trade and the start of the description,
+  who posted (name linked to their row in All users, masked number, uid), when they need it ("in 3 days", "passed"),
+  town · barangay, the budget range, offers (with "picked") and the status; a row opens (`JobPostDetail`) to the whole
+  description and every photo, each opening full size in a new tab (the public `photos` URLs, `PhotoLinks`). Trade and
+  job names are the post's own copy, like the app's. Read only: hiding a reported post is still `Status = 'hidden'` in SQL.
 - **"Others" typed** (`Components/OtherJob/`, `OtherJobService`, page `/other-jobs`, side menu "Insights", linked from
   the dashboard's "Others" tile): every note people typed after picking "Others", newest first, with the trade it was
   under ("Own trade" for the interviews' Others tile), the side and who; filter by side, the Others trade or a trade,
