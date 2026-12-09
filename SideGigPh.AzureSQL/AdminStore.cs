@@ -512,7 +512,7 @@ public sealed class AdminStore(SideGigPhDb db, PhotoLinks photoLinks)
                 SeekerUid = p.SeekerUid,
                 SeekerName = u != null ? u.DisplayName : null,
                 Phone = u != null ? u.PhoneNumber : null,
-                Offers = db.JobOffers.Count(o => o.PostId == p.Id),
+                Offers = db.JobOffers.Count(o => o.PostId == p.Id && o.Status != JobOfferStatuses.Withdrawn), // like the app's OfferCount
                 Picked = db.JobOffers.Any(o => o.PostId == p.Id && o.Status == JobOfferStatuses.Picked),
                 CreatedAt = p.CreatedAt,
                 ClosedAt = p.ClosedAt,
