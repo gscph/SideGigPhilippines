@@ -23,8 +23,8 @@ public static class Sections
     public const string DataUrl = "/data";
     public const string HelpUrl = "/help";
 
-    /// <summary>The public TestFlight link: anyone on an iPhone can install the beta now, no invite needed.</summary>
-    public const string TestFlightUrl = "https://testflight.apple.com/join/1CNn1Ywt";
+    /// <summary>The iPhone app on the App Store (bundle id com.tarbaho.app, Apple id 6837705349); opens the visitor's own storefront.</summary>
+    public const string AppStoreUrl = "https://apps.apple.com/app/id6837705349";
 
     /// <summary>The Android app on Google Play (package com.tarbaho.app).</summary>
     public const string PlayStoreUrl = "https://play.google.com/store/apps/details?id=com.tarbaho.app";

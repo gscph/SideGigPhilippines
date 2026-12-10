@@ -4,7 +4,7 @@ namespace SideGigPh.Contracts;
 
 /// <summary>
 /// The landing page's Early Access sign-up (<c>POST early-access</c>, public). The email is where we tell the person when
-/// Tarbaho opens in their town; any address works (the Android app is on Google Play, the iPhone beta on TestFlight).
+/// Tarbaho opens in their town; any address works (the app is on Google Play and the App Store).
 /// <see cref="Website"/> is the hidden bot trap: people never see it, so a filled one is a bot (answered "ok", nothing kept).
 /// </summary>
 public sealed record EarlyAccessRequest(string Email, string Phone, string? Role, string? Language, string? Website = null);

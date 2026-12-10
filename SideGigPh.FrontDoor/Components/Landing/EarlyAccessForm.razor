@@ -12,8 +12,8 @@
         </MudText>
         @if (_justJoined && IsIphone)
         {
-            <MudButton Href="@Sections.TestFlightUrl" Target="_blank" rel="noopener" Variant="Variant.Filled" Color="Color.Primary"
-                       StartIcon="@Icons.Custom.Brands.Apple" FullWidth="true" Class="fd-cta">@T(Copy.Join.TestFlightButton)</MudButton>
+            <MudButton Href="@Sections.AppStoreUrl" Target="_blank" rel="noopener" Variant="Variant.Filled" Color="Color.Primary"
+                       StartIcon="@Icons.Custom.Brands.Apple" FullWidth="true" Class="fd-cta">@T(Copy.Join.AppStoreButton)</MudButton>
         }
         else if (_justJoined && IsAndroid)
         {
@@ -56,9 +56,9 @@ else
                 {
                     <MudPaper Outlined="true" Class="pa-3 mt-1">
                         <MudStack Spacing="2">
-                            <MudText Typo="Typo.body2">@T(Copy.Join.TestFlightNote)</MudText>
-                            <MudButton Href="@Sections.TestFlightUrl" Target="_blank" rel="noopener" Variant="Variant.Outlined" Color="Color.Dark"
-                                       StartIcon="@Icons.Custom.Brands.Apple" Class="fd-cta align-self-start">@T(Copy.Join.TestFlightButton)</MudButton>
+                            <MudText Typo="Typo.body2">@T(Copy.Join.AppStoreNote)</MudText>
+                            <MudButton Href="@Sections.AppStoreUrl" Target="_blank" rel="noopener" Variant="Variant.Outlined" Color="Color.Dark"
+                                       StartIcon="@Icons.Custom.Brands.Apple" Class="fd-cta align-self-start">@T(Copy.Join.AppStoreButton)</MudButton>
                         </MudStack>
                     </MudPaper>
                 }

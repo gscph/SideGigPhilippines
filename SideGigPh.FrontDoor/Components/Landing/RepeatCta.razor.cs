@@ -5,7 +5,7 @@ namespace SideGigPh.FrontDoor.Components.Landing;
 
 /// <summary>
 /// The last call, centered under the logo: back up to the form (or, once this browser signed up, a thank-you and Share),
-/// and the Android app and iPhone beta for anyone who would rather start now.
+/// and the Android and iPhone apps for anyone who would rather start now.
 /// </summary>
 public partial class RepeatCta
 {
