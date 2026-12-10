@@ -705,9 +705,9 @@ households and skilled workers, the badge review (the same as the phone's `Badge
 ## Landing page (`SideGigPh.FrontDoor`)
 
 Tarbaho's public page, **tarbaho.com**: who it is for, how it works for each side, the trades and towns, what is
-checked, questions, and the **Early Access** form right in the hero, beside the app screens. Android links the Google Play
-listing (`Sections.PlayStoreUrl`); iPhone links the App Store listing (`Sections.AppStoreUrl`). Picking a phone in
-the form shows that phone's link, and after signing up the same link is the filled button.
+checked, questions, and a **Download** card right in the hero, beside the app screens: "Download for Android" links the
+Google Play listing (`Sections.PlayStoreUrl`), "Download for iPhone" the App Store listing (`Sections.AppStoreUrl`).
+Both apps are live (9 Dec 2026), so the page has no sign-up form and makes no calls of its own.
 
 - **Project:** standalone **Blazor WebAssembly** (`Microsoft.NET.Sdk.BlazorWebAssembly`), MudBlazor only, the same
   version as the app; references only `SideGigPh.Contracts`. No server of its own: an **Azure Static Web App** (Free)
@@ -733,20 +733,20 @@ the form shows that phone's link, and after signing up the same link is the fill
   when the HTML names none, and browser calls stay in `OnAfterRenderAsync` (none run while prerendering). Until Blazor
   has started, `index.html`'s small click handler scrolls for any button with `data-scroll-to` (a `Sections` id, or
   `Sections.Top`); `frontdoor.js` sets `window.fdReady` and it stands down. The prerender is English: a Taglish visitor
-  sees it switch when Blazor starts, and the toggle and form work only from then.
+  sees it switch when Blazor starts, and the toggle works only from then (the store links work at once).
 - **Brand, linked not copied:** the csproj links the app's DM Sans font, every `SideGigPh.Maui/wwwroot/images/icons/*.svg`
   (`LinkBase`) and `docs/store-assets/feature-graphic.png` as `images/og.png`, so a new icon or font reaches both.
   `Theme/FrontDoorTheme` builds the `MudTheme` with `AppTheme`'s colors and the same Folded T path (`Logo`): change
   them together. Helper classes are `fd-…` in `wwwroot/frontdoor.css`, colors only through `--mud-palette-*`.
 - **Layout:** `Pages/Home` composes one component per section in `Components/Landing/` (`SiteHeader`, `Hero` +
-  `HeroPhones` + `EarlyAccessForm`, `TwoSides`, `Promises`, `TradesAndTowns`, `NumbersSection`,
+  `HeroPhones` + `DownloadCard`, `TwoSides`, `Promises`, `TradesAndTowns`, `NumbersSection`,
   `TrustSection`, `FaqSection`, `RepeatCta`, `SiteFooter`; shared parts `SectionTitle`, `FeatureRow`, `IconCircle`,
   `BrandMark`, `StoreBadges`), each `.razor` + `.razor.cs`, all inheriting `LandingComponent` (the language and `T(say)`).
 - **Look:** the Tivo landing template the owner picked (Bootstrap, not used: rebuilt in MudBlazor), in Tarbaho's brand.
-  A purple header (white logo, links, language toggle, white pill "Early access") runs into the purple hero band (a soft
+  A purple header (white logo, links, language toggle, white pill "Download") runs into the purple hero band (a soft
   ring and dot grid, `fd-hero-band`): on one side the logo with the "Powered by AI" chip beside it, the headline and
-  the Early Access form on a white card (`fd-hero-form`, id `Sections.EarlyAccess`, so every "Early access" button scrolls
-  up to it; no other buttons in the hero), and two tilted app screens on the other (`HeroPhones`: the store
+  the `DownloadCard` on a white card (`fd-hero-form`, id `Sections.Download`, so the header's "Download" pill scrolls
+  up to it and hides while it is on screen; no other buttons in the hero), and two tilted app screens on the other (`HeroPhones`: the store
   screenshots `docs/store-assets/phone/2-search-results.png` and `5-request-offer.png`, linked as `images/app/` and
   cropped to the phone by `fd-phone-shot`); sections alternate white and tint; titles are uppercase purple with the last
   word on a tint highlight (`SectionTitle`, `Copy.Titles` as Lead + Mark); pill buttons (`fd-pill`) and pill tabs
@@ -772,20 +772,13 @@ the form shows that phone's link, and after signing up the same link is the fill
 - **Language:** every string is a `Say(English, Taglish)` in `Localization/Copy.cs`; `PageLanguage` picks it from
   `?lang=tl|en`, then the visitor's last pick (localStorage `tarbaho.lang`), then the browser. Copy follows the
   marketing rules: service words, Kuya / Ate, never vouching, never "0% commission" / "walang komisyon".
-- **Early Access:** phone type (required: it picks the link shown, Google Play for Android, the App Store
-  for an iPhone), household or Skilled Worker (optional), email (`EarlyAccessRules`: one shape check,
-  a "Did you mean gmail.com?" fix for common typos), a hidden `website` field for bots. `HttpEarlyAccessSignup` posts
-  `EarlyAccessRequest` to the API (`ApiUrl` in `appsettings.json`); the page remembers it joined (localStorage
-  `tarbaho.early-access`) and then offers Share.
-- **Server:** `POST early-access` (`EarlyAccessFunctions`, public): 400 `invalid-email` / `invalid-phone`, a filled bot
-  field answers 204 and sends nothing, `CallerLimits` `EarlyAccess` (20 an hour per IP, since phones share carrier addresses, `ClientAddress`) and
-  `EarlyAccessTotal` (300 an hour in all) answer 429. **Kept in Azure SQL:** `EarlyAccessStore` upserts
-  `dbo.EarlyAccessSignups` (`030-schema-early-access.sql`), one row per lower-cased email, so the same address again
-  (a repeat, another visit) updates its row (phone, and side / language when given) and answers 204. The team reads
-  the list in SQL (portal Query editor) and deletes a row on request. No sign-up address is ever logged. Privacy
-  policy §3.6.
-- **CORS:** the page and the API are on different origins, so the Function App's CORS lists `https://tarbaho.com`,
-  `https://www.tarbaho.com` and the Static Web App's own address (`azure/cloudshell-landing-cors.sh`).
+- **Download:** the hero's `DownloadCard` and `RepeatCta` at the bottom are two filled buttons each, Android (Google
+  Play) and iPhone (App Store); the footer repeats them as `StoreBadges`. Nothing to fill in.
+- **The old Early Access sign-up (retired from the page, 10 Dec 2026):** before the store launch the hero held a form
+  posting to `POST early-access`. The page no longer calls it; the API route (`EarlyAccessFunctions`, `CallerLimits`
+  `EarlyAccess` / `EarlyAccessTotal`), its table `dbo.EarlyAccessSignups` (`030-schema-early-access.sql`, the rows
+  kept, read in SQL, deleted on request, never logged) and the landing CORS (`azure/cloudshell-landing-cors.sh`)
+  stay until the owner decides to remove them. Privacy policy §3.6.
 - **App screens:** the hero and each How it works step show real app screens, the store's phone screenshots
   (`docs/store-assets/phone/`, linked by the csproj as `images/app/`) cropped to the phone by `PhoneShot`.
 - **Browser calls:** `PageScript` has two helpers with different names, `RunAsync` (no answer) and

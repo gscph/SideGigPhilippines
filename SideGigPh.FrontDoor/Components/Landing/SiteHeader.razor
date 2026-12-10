@@ -13,10 +13,10 @@
     </MudHidden>
     <MudStack Row Spacing="2" AlignItems="AlignItems.Center">
         <LanguageToggle />
-        @if (!_formOnScreen)
+        @if (!_cardOnScreen)
         {
-            <MudButton Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small" Class="fd-pill fd-pill-light fd-header-cta" OnClick="ToFormAsync" data-scroll-to="@Sections.EarlyAccess">
-                @T(Copy.Header.EarlyAccess)
+            <MudButton Variant="Variant.Filled" Color="Color.Inherit" Size="Size.Small" Class="fd-pill fd-pill-light fd-header-cta" OnClick="ToDownloadAsync" data-scroll-to="@Sections.Download">
+                @T(Copy.Header.Download)
             </MudButton>
         }
     </MudStack>

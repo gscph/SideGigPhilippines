@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
 
   <!-- Tarbaho's public landing page (tarbaho.com): a standalone Blazor WebAssembly site hosted on an Azure Static Web App
-       (deploy-website.yml). Its one call is the Early Access sign-up to SideGigPh.Api (POST early-access). -->
+       (deploy-website.yml). It makes no calls: it points people to the apps on Google Play and the App Store. -->
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
@@ -26,7 +26,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <!-- The sign-up request and its rules, shared with the API. -->
+    <!-- The app's side ids (household / worker) for "How it works". -->
     <ProjectReference Include="..\SideGigPh.Contracts\SideGigPh.Contracts.csproj" />
   </ItemGroup>
 

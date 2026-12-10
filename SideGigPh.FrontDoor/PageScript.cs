@@ -3,14 +3,13 @@ using Microsoft.JSInterop;
 namespace SideGigPh.FrontDoor;
 
 /// <summary>
-/// The page's browser calls (wwwroot/frontdoor.js): scrolling to a section, remembering the language and the sign-up,
+/// The page's browser calls (wwwroot/frontdoor.js): scrolling to a section, remembering the language,
 /// the share sheet. Call only after the first render (there is no browser while the server prerenders); every call
 /// swallows a failed interop, since none of these may break the page.
 /// </summary>
 public sealed class PageScript(IJSRuntime js) : IAsyncDisposable
 {
     public const string LanguageKey = "tarbaho.lang";
-    public const string JoinedKey = "tarbaho.early-access";
 
     private Task<IJSObjectReference>? _module;
 
@@ -24,12 +23,7 @@ public sealed class PageScript(IJSRuntime js) : IAsyncDisposable
 
     public Task SetHtmlLangAsync(string language) => RunAsync("setHtmlLang", language);
 
-    /// <summary>The side ("worker") a visitor picked with a tap before Blazor had started, or null.</summary>
-    public Task<string?> EarlyRoleAsync() => ReadValueAsync<string?>("earlyRole", null);
-
-    public Task<bool> IsOnlineAsync() => ReadValueAsync("isOnline", true);
-
-    public Task ScrollToAsync(string sectionId, string? focusSelector = null) => RunAsync("scrollToSection", sectionId, focusSelector);
+    public Task ScrollToAsync(string sectionId, bool center = false) => RunAsync("scrollToSection", sectionId, center);
 
     public Task ScrollToTopAsync() => RunAsync("scrollToTop");
 
@@ -37,10 +31,7 @@ public sealed class PageScript(IJSRuntime js) : IAsyncDisposable
 
     public Task UnwatchAsync(string sectionId) => RunAsync("unwatchSection", sectionId);
 
-    /// <summary>"shared", "copied" or "none".</summary>
-    public Task<string> ShareAsync(string title, string text, string url) => ReadValueAsync("share", "none", title, text, url);
-
-    // Two names, never one overloaded: with one name, a call like ("scrollToSection", id, selector) bound to the
+    // Two names, never one overloaded: with one name, a call like ("scrollToSection", id, center) bound to the
     // generic one and took the id as its fallback, so the browser got the wrong arguments.
     private async Task RunAsync(string name, params object?[] args)
     {

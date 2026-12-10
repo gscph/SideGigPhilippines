@@ -19,7 +19,7 @@ public static class Copy
         public static readonly Say HowItWorks = new("How it works", "Paano gumagana");
         public static readonly Say Trades = new("Trades", "Mga serbisyo");
         public static readonly Say Faq = new("FAQ", "Mga tanong");
-        public static readonly Say EarlyAccess = new("Early access", "Early access");
+        public static readonly Say Download = new("Download", "I-download");
         public static readonly Say LanguageLabel = new("Choose language", "Pumili ng wika");
         public static readonly Say English = new("EN", "EN");
         public static readonly Say Taglish = new("Taglish", "Taglish");
@@ -29,7 +29,7 @@ public static class Copy
     public static class Hero
     {
         // The Facebook page's words, so the page and the posts say the same thing.
-        public static readonly Say Eyebrow = new("Powered by AI · Early access", "Powered by AI · Early access");
+        public static readonly Say Eyebrow = new("Powered by AI · Android & iPhone", "Powered by AI · Android at iPhone");
         public static readonly Say Headline = new("Finding skilled workers has never been easier.", "Mas madali na ngayong humanap ng skilled worker.");
         public static readonly Say Sub = new(
             "Tarbaho connects homes in Angono, Antipolo and Taytay with skilled workers nearby: Aircon, Construction, Pasabay, Driver, Auto and Pest Control. See their prices, chat in the app.",
@@ -110,46 +110,14 @@ public static class Copy
         public static readonly Say NearbyText = new("Kuya and Ate from your town. You pay after the work is done.", "Kuya at Ate na taga-bayan mo. Bayad pagkatapos ng gawa.");
     }
 
-    public static class Join
+    /// <summary>The hero's download card and the store buttons at the bottom of the page.</summary>
+    public static class Download
     {
-        public static readonly Say WorkerPerk = new("Workers on the list set up their profile first and see Requests first.", "Ang workers na nasa listahan, unang makakapag-setup at unang makakakita ng Requests.");
-
-        public static readonly Say RoleLabel = new("I am a… (optional)", "Ako ay… (optional)");
-        public static readonly Say RoleHousehold = new("Household", "Nagpapagawa");
-        public static readonly Say RoleWorker = new("Kuya / Ate (worker)", "Kuya / Ate (worker)");
-        public static readonly Say PhoneLabel = new("Which phone do you use?", "Anong phone mo?");
-        public static readonly Say PhoneAndroid = new("Android", "Android");
-        public static readonly Say PhoneIphone = new("iPhone", "iPhone");
-        public static readonly Say PhoneMissing = new("Pick your phone, so we show you the right app.", "Piliin ang phone mo, para tamang app ang maipakita namin.");
-        public static readonly Say EmailLabel = new("Email", "Email");
-        public static readonly Say EmailHelpAndroid = new("We'll email you when Tarbaho opens. The Android app is ready now on Google Play.", "I-email ka namin pag bukas na ang Tarbaho. Ready na ngayon ang Android app sa Google Play.");
-        public static readonly Say EmailHelpIphone = new("We'll email you when Tarbaho opens. The iPhone app is ready now on the App Store.", "I-email ka namin pag bukas na ang Tarbaho. Ready na ngayon ang iPhone app sa App Store.");
-        public static readonly Say AppStoreNote = new("On iPhone you can get it now, free on the App Store.", "Sa iPhone, pwede mo nang i-download, libre sa App Store.");
-        public static readonly Say AppStoreButton = new("Get it on the App Store", "I-download sa App Store");
-        public static readonly Say PlayNote = new("On Android you can get it now, free on Google Play.", "Sa Android, pwede mo nang i-download, libre sa Google Play.");
-        public static readonly Say PlayButton = new("Get it on Google Play", "I-download sa Google Play");
-        public static readonly Say Button = new("Get early access", "Mag-early access");
-        public static readonly Say Sending = new("Sending…", "Sine-send…");
-        public static readonly Say Privacy = new("Only to tell you about Tarbaho. No spam. Leave anytime.", "Para lang sa balita ng Tarbaho. Walang spam. Pwede kang umalis kahit kailan.");
-        public static readonly Say PrivacyLink = new("Privacy Policy", "Privacy Policy");
-
-        public static readonly Say Empty = new("Please type your email.", "Pakilagay ang email mo.");
-        public static readonly Say Invalid = new("That email looks wrong. Check it again.", "Mukhang mali ang email. Pakicheck ulit.");
-        public static readonly Say DidYouMean = new("Did you mean {0}?", "{0} ba?");
-
-        public static readonly Say SuccessTitle = new("Salamat! You're on the list.", "Salamat! Nasa listahan ka na.");
-        public static readonly Say SuccessAndroid = new("The Android app is ready now. We'll also email you when Tarbaho opens in Angono.", "Ready na ang Android app. I-email ka rin namin pag bukas na ang Tarbaho sa Angono.");
-        public static readonly Say SuccessIphone = new("The iPhone app is ready now. We'll also email you when Tarbaho opens in Angono.", "Ready na ang iPhone app. I-email ka rin namin pag bukas na ang Tarbaho sa Angono.");
-        public static readonly Say ShareNudge = new("Know a Kuya, Ate or neighbor who'd use it? Send them the link.", "May kakilalang Kuya, Ate o kapitbahay na gagamit nito? I-send ang link.");
-        public static readonly Say AlreadyText = new("You're already on the list. We'll email you soon.", "Nasa listahan ka na. I-email ka namin agad.");
-        public static readonly Say Share = new("Share with a friend", "I-share sa kaibigan");
-        public static readonly Say Copied = new("Link copied", "Na-copy ang link");
-        public static readonly Say AnotherEmail = new("Use another email", "Ibang email");
-        public static readonly Say ShareText = new("Tarbaho: find a Kuya or Ate nearby. Get early access:", "Tarbaho: may Kuya o Ate na malapit. Mag-early access:");
-
-        public static readonly Say Error = new("That didn't send. Please try again.", "Hindi na-send. Pakisubukan ulit.");
-        public static readonly Say TooMany = new("Too many tries. Wait a few minutes and try again.", "Sobrang dami ng try. Maghintay ng ilang minuto at subukan ulit.");
-        public static readonly Say Offline = new("No internet. Your email is kept here; tap again when you're back.", "Walang internet. Nandito pa ang email mo; i-tap ulit pag may connection na.");
+        public static readonly Say Title = new("Get the free app", "I-download ang libreng app");
+        public static readonly Say Sub = new("For households and for Kuya / Ate. Pick your phone:", "Para sa nagpapagawa at kay Kuya / Ate. Piliin ang phone mo:");
+        public static readonly Say Android = new("Download for Android", "I-download sa Android");
+        public static readonly Say Iphone = new("Download for iPhone", "I-download sa iPhone");
+        public static readonly Say Note = new("Free on Google Play and the App Store.", "Libre sa Google Play at App Store.");
     }
 
     public static class Trades
@@ -163,7 +131,7 @@ public static class Copy
         public static readonly Say TownsSub = new("We start in one town, then grow barangay by barangay.", "Isang bayan muna, tapos isa-isang barangay.");
         public static readonly Say First = new("Starting here", "Dito muna");
         public static readonly Say Next = new("Next", "Susunod");
-        public static readonly Say TownsFootnote = new("Not in these towns yet? Join the list anyway and we'll let you know.", "Wala ka sa mga bayang ito? Sumali pa rin, sasabihan ka namin.");
+        public static readonly Say TownsFootnote = new("Not in these towns yet? Get the app anyway: we grow town by town.", "Wala ka sa mga bayang ito? I-download pa rin: isa-isang bayan kami lumalaki.");
     }
 
     public static class Trust
@@ -191,26 +159,17 @@ public static class Copy
             (new("Where does it work?", "Saan ito pwede?"),
              new("Angono first, then Antipolo and Taytay in Rizal.", "Angono muna, tapos Antipolo at Taytay sa Rizal.")),
             (new("When can I use it?", "Kailan ko magagamit?"),
-             new("Now. Android: free on Google Play. iPhone: free on the App Store. Join the early access list and we'll tell you when Tarbaho opens in your town.", "Ngayon na. Android: libre sa Google Play. iPhone: libre sa App Store. Sumali sa early access at sasabihan ka namin pag bukas na ang Tarbaho sa bayan mo.")),
+             new("Now. Android: free on Google Play. iPhone: free on the App Store.", "Ngayon na. Android: libre sa Google Play. iPhone: libre sa App Store.")),
             (new("How are workers checked?", "Paano chine-check ang workers?"),
              new("Workers can send a government ID or an NBI or police clearance. A person looks at each one; AI helps read IDs. Each profile shows what we checked, and reviews come after the work.",
                  "Pwedeng magpadala ang workers ng government ID o NBI o police clearance. Tao ang tumitingin sa bawat isa; tumutulong ang AI sa pagbasa ng ID. Makikita sa profile ang na-check namin, at may reviews pagkatapos ng gawa.")),
-            (new("What do you do with my email?", "Ano'ng gagawin n'yo sa email ko?"),
-             new("Only to tell you when Tarbaho opens in your town. No spam, never sold. Message our Facebook Page and we delete it.",
-                 "Para lang sabihan ka pag bukas na ang Tarbaho sa bayan mo. Walang spam, hindi ibinebenta. Mag-message sa Facebook Page namin at buburahin namin.")),
         ];
     }
 
     public static class Repeat
     {
-        public static readonly Say Headline = new("Ready when Angono is", "Handa na pag bukas sa Angono");
-        public static readonly Say Sub = new("Households and workers: get on the list now.", "Nagpapagawa man o worker: sumali na sa listahan.");
-        public static readonly Say Button = new("Get early access", "Mag-early access");
-        public static readonly Say ThanksHeadline = new("You're on the list. Salamat!", "Nasa listahan ka na. Salamat!");
-        public static readonly Say ThanksSub = new("Know a Kuya, Ate or neighbor in Angono? Send them the link.", "May kakilalang Kuya, Ate o kapitbahay sa Angono? I-send ang link.");
-        public static readonly Say Share = new("Share", "I-share");
-        public static readonly Say Iphone = new("iPhone app", "iPhone app");
-        public static readonly Say Android = new("Android app", "Android app");
+        public static readonly Say Headline = new("Get Tarbaho today", "I-download na ang Tarbaho");
+        public static readonly Say Sub = new("Free for households and workers, on Android and iPhone.", "Libre para sa nagpapagawa at sa workers, sa Android at iPhone.");
     }
 
     public static class NotFound

@@ -1,10 +1,10 @@
 namespace SideGigPh.FrontDoor.Components.Landing;
 
-/// <summary>The page's anchors (header links and every "Get early access" button scroll to them) and its outside links.</summary>
+/// <summary>The page's anchors (the header's links and its "Download" button scroll to them) and its outside links.</summary>
 public static class Sections
 {
     public const string HowItWorks = "how";
-    public const string EarlyAccess = "early-access";
+    public const string Download = "download";
     public const string Trades = "trades";
     public const string Faq = "faq";
 
@@ -13,9 +13,6 @@ public static class Sections
     /// prerendered page's own script (index.html) can scroll before Blazor has started.
     /// </summary>
     public const string Top = "top";
-
-    /// <summary>What gets focus (wide screens only) when a button scrolls to the form.</summary>
-    public const string EmailFieldSelector = "input[type=email]";
 
     /// <summary>The site's own text pages (docs/legal/, Pages/PrivacyPage… → DocumentView).</summary>
     public const string PrivacyUrl = "/privacy";
