@@ -1,0 +1,11 @@
+@inherits LandingComponent
+
+<MudStack Spacing="3">
+    <MudText Typo="Typo.h5" HtmlTag="h2">@T(Copy.Download.Title)</MudText>
+    <MudText Typo="Typo.body1" Color="Color.Secondary">@T(Copy.Download.Sub)</MudText>
+    <MudButton Href="@Sections.PlayStoreUrl" Target="_blank" rel="noopener" Variant="Variant.Filled" Color="Color.Primary" Size="Size.Large"
+               StartIcon="@Icons.Material.Filled.Android" FullWidth="true" Class="fd-cta" aria-label="@T(Copy.Stores.AndroidLabel)">@T(Copy.Download.Android)</MudButton>
+    <MudButton Href="@Sections.AppStoreUrl" Target="_blank" rel="noopener" Variant="Variant.Filled" Color="Color.Primary" Size="Size.Large"
+               StartIcon="@Icons.Material.Filled.PhoneIphone" FullWidth="true" Class="fd-cta" aria-label="@T(Copy.Stores.IosLabel)">@T(Copy.Download.Iphone)</MudButton>
+    <MudText Typo="Typo.caption" Color="Color.Secondary">@T(Copy.Download.Note)</MudText>
+</MudStack>

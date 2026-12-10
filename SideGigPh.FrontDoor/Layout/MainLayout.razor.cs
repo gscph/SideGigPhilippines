@@ -1,17 +1,15 @@
 using Microsoft.AspNetCore.Components;
-using SideGigPh.FrontDoor.EarlyAccess;
 using SideGigPh.FrontDoor.Localization;
 
 namespace SideGigPh.FrontDoor.Layout;
 
 /// <summary>
 /// The page frame: theme, header, body, footer. On the first render it picks the language (<c>?lang=tl</c> from a Taglish
-/// post's link, else the visitor's last pick, else the browser's language) and recalls a sign-up from this browser.
+/// post's link, else the visitor's last pick, else the browser's language).
 /// </summary>
 public partial class MainLayout
 {
     [Inject] private PageLanguage Language { get; set; } = default!;
-    [Inject] private SignupState Signup { get; set; } = default!;
     [Inject] private PageScript Script { get; set; } = default!;
     [Inject] private NavigationManager Navigation { get; set; } = default!;
 
@@ -27,14 +25,6 @@ public partial class MainLayout
             ?? await Script.BrowserLanguageAsync();
         Language.Set(language); // Set cleans it too: anything else is English
         await Script.SetHtmlLangAsync(Language.Current);
-
-        Signup.SetJoined(await Script.ReadAsync(PageScript.JoinedKey));
-
-        // The hero's worker link tapped while the page was still prerendered: apply its side now.
-        if (await Script.EarlyRoleAsync() is { } role)
-        {
-            Signup.SuggestRole(role);
-        }
     }
 
     /// <summary>The <c>lang</c> in the page's address (<c>tarbaho.com/?lang=tl</c>), or null.</summary>
