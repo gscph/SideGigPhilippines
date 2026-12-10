@@ -125,7 +125,7 @@ public static class Copy
         public static readonly Say EmailHelpAndroid = new("We'll email you when Tarbaho opens. The Android app is ready now on Google Play.", "I-email ka namin pag bukas na ang Tarbaho. Ready na ngayon ang Android app sa Google Play.");
         public static readonly Say EmailHelpIphone = new("We'll email you when Tarbaho opens. The iPhone app is ready now on the App Store.", "I-email ka namin pag bukas na ang Tarbaho. Ready na ngayon ang iPhone app sa App Store.");
         public static readonly Say AppStoreNote = new("On iPhone you can get it now, free on the App Store.", "Sa iPhone, pwede mo nang i-download, libre sa App Store.");
-        public static readonly Say AppStoreButton = new("Download on the App Store", "I-download sa App Store");
+        public static readonly Say AppStoreButton = new("Get it on the App Store", "I-download sa App Store");
         public static readonly Say PlayNote = new("On Android you can get it now, free on Google Play.", "Sa Android, pwede mo nang i-download, libre sa Google Play.");
         public static readonly Say PlayButton = new("Get it on Google Play", "I-download sa Google Play");
         public static readonly Say Button = new("Get early access", "Mag-early access");
