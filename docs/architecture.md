@@ -706,7 +706,7 @@ households and skilled workers, the badge review (the same as the phone's `Badge
 
 Tarbaho's public page, **tarbaho.com**: who it is for, how it works for each side, the trades and towns, what is
 checked, questions, and the **Early Access** form right in the hero, beside the app screens. Android links the Google Play
-listing (`Sections.PlayStoreUrl`); iPhone links the public TestFlight beta (`Sections.TestFlightUrl`). Picking a phone in
+listing (`Sections.PlayStoreUrl`); iPhone links the App Store listing (`Sections.AppStoreUrl`). Picking a phone in
 the form shows that phone's link, and after signing up the same link is the filled button.
 
 - **Project:** standalone **Blazor WebAssembly** (`Microsoft.NET.Sdk.BlazorWebAssembly`), MudBlazor only, the same
@@ -754,7 +754,7 @@ the form shows that phone's link, and after signing up the same link is the fill
   `NumbersSection` counts only what is real (trades, Construction services, towns from `TradeList`, the 2 badges); a
   `MudScrollToTop` button. The page may be rounder and bolder than the app (pills, shadows, several filled buttons per
   screen), never another color, font or logo.
-  Anchors and outside links (privacy, terms, TestFlight) are in `Sections`.
+  Anchors and outside links (privacy, terms, Google Play, App Store) are in `Sections`.
 - **Search (SEO):** the words people in Rizal search are in [`marketing/seo/keywords.md`](../marketing/seo/keywords.md)
   and go into the page's own text: the title (`Copy.Meta.Title`, written into the published `index.html` by the prerender; under 60 characters so Google shows it whole), the one meta description
   (`index.html` only, so the page has exactly one), the plain-HTML hero, the FAQ "What can I find on Tarbaho?", and `ServiceList` (in `TradesAndTowns`: one card per trade naming every
@@ -772,7 +772,7 @@ the form shows that phone's link, and after signing up the same link is the fill
 - **Language:** every string is a `Say(English, Taglish)` in `Localization/Copy.cs`; `PageLanguage` picks it from
   `?lang=tl|en`, then the visitor's last pick (localStorage `tarbaho.lang`), then the browser. Copy follows the
   marketing rules: service words, Kuya / Ate, never vouching, never "0% commission" / "walang komisyon".
-- **Early Access:** phone type (required: it picks the link shown, Google Play for Android, the TestFlight beta
+- **Early Access:** phone type (required: it picks the link shown, Google Play for Android, the App Store
   for an iPhone), household or Skilled Worker (optional), email (`EarlyAccessRules`: one shape check,
   a "Did you mean gmail.com?" fix for common typos), a hidden `website` field for bots. `HttpEarlyAccessSignup` posts
   `EarlyAccessRequest` to the API (`ApiUrl` in `appsettings.json`); the page remembers it joined (localStorage

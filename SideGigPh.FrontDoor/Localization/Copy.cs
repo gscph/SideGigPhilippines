@@ -65,9 +65,9 @@ public static class Copy
     public static class Stores
     {
         public static readonly Say AndroidPlay = new("On Google Play", "Nasa Google Play");
-        public static readonly Say IosBeta = new("Beta on TestFlight", "Beta sa TestFlight");
+        public static readonly Say IosAppStore = new("On the App Store", "Nasa App Store");
         public static readonly Say AndroidLabel = new("Android app on Google Play", "Android app sa Google Play");
-        public static readonly Say IosLabel = new("iPhone beta on TestFlight", "iPhone beta sa TestFlight");
+        public static readonly Say IosLabel = new("iPhone app on the App Store", "iPhone app sa App Store");
     }
 
     public static class Sides
@@ -123,9 +123,9 @@ public static class Copy
         public static readonly Say PhoneMissing = new("Pick your phone, so we show you the right app.", "Piliin ang phone mo, para tamang app ang maipakita namin.");
         public static readonly Say EmailLabel = new("Email", "Email");
         public static readonly Say EmailHelpAndroid = new("We'll email you when Tarbaho opens. The Android app is ready now on Google Play.", "I-email ka namin pag bukas na ang Tarbaho. Ready na ngayon ang Android app sa Google Play.");
-        public static readonly Say EmailHelpIphone = new("We'll email you when Tarbaho opens. The iPhone beta is ready now on TestFlight.", "I-email ka namin pag bukas na ang Tarbaho. Ready na ngayon ang iPhone beta sa TestFlight.");
-        public static readonly Say TestFlightNote = new("On iPhone you can try it now: install Apple's free TestFlight app, then open our beta.", "Sa iPhone, pwede mo nang subukan: i-install ang libreng TestFlight app ng Apple, tapos buksan ang beta namin.");
-        public static readonly Say TestFlightButton = new("Open the iPhone beta", "Buksan ang iPhone beta");
+        public static readonly Say EmailHelpIphone = new("We'll email you when Tarbaho opens. The iPhone app is ready now on the App Store.", "I-email ka namin pag bukas na ang Tarbaho. Ready na ngayon ang iPhone app sa App Store.");
+        public static readonly Say AppStoreNote = new("On iPhone you can get it now, free on the App Store.", "Sa iPhone, pwede mo nang i-download, libre sa App Store.");
+        public static readonly Say AppStoreButton = new("Get it on the App Store", "I-download sa App Store");
         public static readonly Say PlayNote = new("On Android you can get it now, free on Google Play.", "Sa Android, pwede mo nang i-download, libre sa Google Play.");
         public static readonly Say PlayButton = new("Get it on Google Play", "I-download sa Google Play");
         public static readonly Say Button = new("Get early access", "Mag-early access");
@@ -139,7 +139,7 @@ public static class Copy
 
         public static readonly Say SuccessTitle = new("Salamat! You're on the list.", "Salamat! Nasa listahan ka na.");
         public static readonly Say SuccessAndroid = new("The Android app is ready now. We'll also email you when Tarbaho opens in Angono.", "Ready na ang Android app. I-email ka rin namin pag bukas na ang Tarbaho sa Angono.");
-        public static readonly Say SuccessIphone = new("The iPhone beta is ready now. We'll also email you when Tarbaho opens in Angono.", "Ready na ang iPhone beta. I-email ka rin namin pag bukas na ang Tarbaho sa Angono.");
+        public static readonly Say SuccessIphone = new("The iPhone app is ready now. We'll also email you when Tarbaho opens in Angono.", "Ready na ang iPhone app. I-email ka rin namin pag bukas na ang Tarbaho sa Angono.");
         public static readonly Say ShareNudge = new("Know a Kuya, Ate or neighbor who'd use it? Send them the link.", "May kakilalang Kuya, Ate o kapitbahay na gagamit nito? I-send ang link.");
         public static readonly Say AlreadyText = new("You're already on the list. We'll email you soon.", "Nasa listahan ka na. I-email ka namin agad.");
         public static readonly Say Share = new("Share with a friend", "I-share sa kaibigan");
@@ -191,7 +191,7 @@ public static class Copy
             (new("Where does it work?", "Saan ito pwede?"),
              new("Angono first, then Antipolo and Taytay in Rizal.", "Angono muna, tapos Antipolo at Taytay sa Rizal.")),
             (new("When can I use it?", "Kailan ko magagamit?"),
-             new("Now. Android: free on Google Play. iPhone: the beta is open on TestFlight. Join the early access list and we'll tell you when Tarbaho opens in your town.", "Ngayon na. Android: libre sa Google Play. iPhone: bukas na ang beta sa TestFlight. Sumali sa early access at sasabihan ka namin pag bukas na ang Tarbaho sa bayan mo.")),
+             new("Now. Android: free on Google Play. iPhone: free on the App Store. Join the early access list and we'll tell you when Tarbaho opens in your town.", "Ngayon na. Android: libre sa Google Play. iPhone: libre sa App Store. Sumali sa early access at sasabihan ka namin pag bukas na ang Tarbaho sa bayan mo.")),
             (new("How are workers checked?", "Paano chine-check ang workers?"),
              new("Workers can send a government ID or an NBI or police clearance. A person looks at each one; AI helps read IDs. Each profile shows what we checked, and reviews come after the work.",
                  "Pwedeng magpadala ang workers ng government ID o NBI o police clearance. Tao ang tumitingin sa bawat isa; tumutulong ang AI sa pagbasa ng ID. Makikita sa profile ang na-check namin, at may reviews pagkatapos ng gawa.")),
@@ -209,7 +209,7 @@ public static class Copy
         public static readonly Say ThanksHeadline = new("You're on the list. Salamat!", "Nasa listahan ka na. Salamat!");
         public static readonly Say ThanksSub = new("Know a Kuya, Ate or neighbor in Angono? Send them the link.", "May kakilalang Kuya, Ate o kapitbahay sa Angono? I-send ang link.");
         public static readonly Say Share = new("Share", "I-share");
-        public static readonly Say Iphone = new("iPhone beta", "iPhone beta");
+        public static readonly Say Iphone = new("iPhone app", "iPhone app");
         public static readonly Say Android = new("Android app", "Android app");
     }
 
